@@ -287,7 +287,7 @@ export function NotificationOnboarding() {
       {showPush && !popupClosed && (
         <div className={popupVisible ? 'push-pop' : 'push-pop is-hidden'} aria-hidden={!popupVisible}>
           <span className="push-pop-icon"><Bell size={15} strokeWidth={1.6} /></span>
-          <span className="push-pop-text">Sois avertie de mes prochaines sorties ✨</span>
+          <span className="push-pop-text">Soyez avertie de nos prochaines sorties ✨</span>
           <button className="push-pop-button" onClick={openFlow} tabIndex={popupVisible ? 0 : -1}>
             Être avertie
           </button>

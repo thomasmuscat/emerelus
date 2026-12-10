@@ -1,5 +1,5 @@
 import { FormEvent, ReactNode, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Check,
   ChevronDown,
@@ -8,7 +8,6 @@ import {
   Mail,
   MapPin,
   Menu,
-  Search,
   ShoppingBag,
   UserRound,
   X,
@@ -16,12 +15,16 @@ import {
 import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import LotusIcon from '@/components/LotusIcon';
+import { CONTACT_EMAIL, NEWSLETTER_ENDPOINT, POLICY_LINKS, SOCIAL_LINKS } from '@/lib/links';
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'error'>('idle');
+  const honeypot = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
   const { cart } = useCart();
   const { favorites } = useFavorites();
   const previousQuantity = useRef<number>(cart?.totalQuantity ?? 0);
@@ -35,11 +38,23 @@ export default function Layout({ children }: { children: ReactNode }) {
     previousQuantity.current = quantity;
   }, [cart?.totalQuantity]);
 
-  const submitNewsletter = (event: FormEvent<HTMLFormElement>): void => {
+  const submitNewsletter = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
+    if (!email.trim() || newsletterStatus === 'loading') return;
+    setNewsletterStatus('loading');
+    try {
+      const response = await fetch(NEWSLETTER_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), website: honeypot.current?.value ?? '' }),
+      });
+      if (!response.ok) throw new Error(`Erreur ${response.status}`);
+      setSubscribed(true);
+      setEmail('');
+      setNewsletterStatus('idle');
+    } catch {
+      setNewsletterStatus('error');
+    }
   };
 
   return (
@@ -61,11 +76,11 @@ export default function Layout({ children }: { children: ReactNode }) {
             <LotusIcon size={14} className={favorites.length > 0 ? 'nav-lotus-active' : ''} /> Favoris
           </Link>
           <Link to="/#journal" onClick={() => setMenuOpen(false)}>Le journal</Link>
-          <Link to="/#contact" onClick={() => setMenuOpen(false)}>Me contacter</Link>
+          <Link to="/informations#contact" onClick={() => setMenuOpen(false)}>Me contacter</Link>
+          <Link to="/compte" onClick={() => setMenuOpen(false)} className="nav-account">Mon compte</Link>
         </nav>
         <div className="header-actions">
-          <button className="icon-button desktop-only" aria-label="Rechercher"><Search size={18} strokeWidth={1.6} /></button>
-          <button className="icon-button desktop-only" aria-label="Mon compte" onClick={() => { window.location.href = '/compte'; }}><UserRound size={18} strokeWidth={1.6} /></button>
+          <button className="icon-button desktop-only" aria-label="Mon compte" onClick={() => navigate('/compte')}><UserRound size={18} strokeWidth={1.6} /></button>
           <Link className="bag-button" to="/panier" aria-label="Voir le panier">
             <ShoppingBag size={18} strokeWidth={1.6} />
             <span>{cart?.totalQuantity ?? 0}</span>
@@ -80,11 +95,11 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       <footer className="site-footer" id="contact">
         <div className="footer-main">
-          <div className="footer-brand"><Link className="wordmark footer-wordmark" to="/"><LotusIcon size={30} strokeWidth={2} filled className="wordmark-lotus" />EMERELYS</Link><p>Des bijoux faits main<br />pour celles qui aiment l’unique.</p><div className="socials"><a href="#contact" aria-label="Instagram"><Instagram size={17} /></a><a href="#contact" aria-label="Facebook"><Facebook size={17} /></a><a href="#contact" aria-label="Email"><Mail size={17} /></a></div></div>
-          <div className="footer-links"><div><h4>Découvrir</h4><Link to="/boutique">Toutes les créations</Link><Link to="/boutique">Nouveautés</Link><Link to="/boutique">Pièces uniques</Link><Link to="/#journal">Le carnet</Link></div><div><h4>À votre écoute</h4><a href="#contact">Livraison & retours</a><a href="#contact">Prendre soin de vos bijoux</a><a href="#contact">Guide des tailles</a><a href="#contact">Me contacter</a></div></div>
-          <div className="newsletter"><h4>Les nouvelles de l’atelier</h4><p>Recevez les nouveautés, les coulisses<br />et les histoires derrière chaque pièce.</p>{subscribed ? <div className="subscribed"><Check size={16} /> Vous êtes bien inscrite.</div> : <form onSubmit={submitNewsletter}><label className="sr-only" htmlFor="email">Votre adresse e-mail</label><input id="email" type="email" placeholder="Votre adresse e-mail" value={email} onChange={(event) => setEmail(event.target.value)} required /><button aria-label="S’inscrire"><Check size={17} /></button></form>}<div className="footer-address"><MapPin size={14} /> Créations depuis mon atelier, en France</div></div>
+          <div className="footer-brand"><Link className="wordmark footer-wordmark" to="/"><LotusIcon size={30} strokeWidth={2} filled className="wordmark-lotus" />EMERELYS</Link><p>Des bijoux faits main<br />pour celles qui aiment l’unique.</p><div className="socials">{SOCIAL_LINKS.instagram && <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17} /></a>}{SOCIAL_LINKS.facebook && <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={17} /></a>}<a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email"><Mail size={17} /></a></div></div>
+          <div className="footer-links"><div><h4>Découvrir</h4><Link to="/boutique">Toutes les créations</Link><Link to="/collections">Les collections</Link><Link to="/atelier">L’atelier</Link><Link to="/#journal">Le carnet</Link></div><div><h4>À votre écoute</h4><Link to="/informations#livraison">Livraison &amp; retours</Link><Link to="/informations#entretien">Prendre soin de vos bijoux</Link><Link to="/informations#tailles">Guide des tailles</Link><Link to="/informations#contact">Me contacter</Link></div></div>
+          <div className="newsletter"><h4>Les nouvelles de l’atelier</h4><p>Recevez les nouveautés, les coulisses<br />et les histoires derrière chaque pièce.</p>{subscribed ? <div className="subscribed"><Check size={16} /> Vous êtes bien inscrite.</div> : <form onSubmit={submitNewsletter}><label className="sr-only" htmlFor="email">Votre adresse e-mail</label><input id="email" type="email" placeholder="Votre adresse e-mail" value={email} onChange={(event) => setEmail(event.target.value)} required /><input ref={honeypot} type="text" name="website" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" /><button aria-label="S’inscrire" disabled={newsletterStatus === 'loading'}><Check size={17} /></button></form>}{!subscribed && newsletterStatus === 'error' && <p className="newsletter-error">L’inscription n’a pas abouti. Réessayez dans un instant.</p>}{!subscribed && <p className="newsletter-note">En vous inscrivant, vous acceptez de recevoir mes e-mails. Vous pouvez vous désinscrire à tout moment.</p>}<div className="footer-address"><MapPin size={14} /> Créations depuis mon atelier, en France</div></div>
         </div>
-        <div className="footer-bottom"><span>© 2026 Emerelys — Bijoux faits main</span><span>Imaginés avec soin, portés avec émotion.</span><span>Confidentialité &nbsp; Conditions</span></div>
+        <div className="footer-bottom"><span>© 2026 Emerelys — Bijoux faits main</span><span>Imaginés avec soin, portés avec émotion.</span><span><a href={POLICY_LINKS.privacy}>Confidentialité</a> &nbsp; <a href={POLICY_LINKS.terms}>Conditions</a></span></div>
       </footer>
     </div>
   );

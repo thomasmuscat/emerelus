@@ -23,15 +23,20 @@
     <script>
       window.OneSignalDeferred = window.OneSignalDeferred || [];
       OneSignalDeferred.push(async function(OneSignal) {
-        await OneSignal.init({
-          appId: "9404dccc-7dbe-455c-9dfc-a513a4ae72a9",
-          serviceWorkerPath: "/sw.js",
-          serviceWorkerParam: { scope: "/" },
-          promptOptions: {
-            slidedown: { enabled: false },
-          },
-          notifyButton: { enable: false },
-        });
+        try {
+          await OneSignal.init({
+            appId: "9404dccc-7dbe-455c-9dfc-a513a4ae72a9",
+            serviceWorkerPath: "/sw.js",
+            serviceWorkerParam: { scope: "/" },
+            promptOptions: {
+              slidedown: { enabled: false },
+            },
+            notifyButton: { enable: false },
+          });
+          window.__oneSignalReady = true;
+        } catch (e) {
+          window.__oneSignalInitError = (e && e.message) ? e.message : String(e);
+        }
       });
     </script>
   </head>

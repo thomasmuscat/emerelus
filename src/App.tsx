@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,6 +23,7 @@ import FavoritesPage from '@/pages/FavoritesPage';
 import NotificationSettingsPage from '@/pages/NotificationSettingsPage';
 import AdminNotificationsPage from '@/pages/AdminNotificationsPage';
 import PushDiagnosticsPage from '@/pages/PushDiagnosticsPage';
+import InformationsPage from '@/pages/InformationsPage';
 
 const editorialImages = {
   hero: 'https://imgur.com/gq7gc1C.jpeg',
@@ -44,6 +45,30 @@ function BotanicalMark({ className = '' }: { className?: string }) {
       
     </svg>
   );
+}
+
+// Remonte en haut à chaque changement de page, et descend jusqu'à l'ancre (#...) quand il y en a une.
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1));
+      let tries = 0;
+      const timers: number[] = [];
+      const tick = () => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (tries++ < 20) {
+          timers.push(window.setTimeout(tick, 100));
+        }
+      };
+      tick();
+      return () => timers.forEach((timer) => window.clearTimeout(timer));
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname, hash]);
+  return null;
 }
 
 function HomePage() {
@@ -75,7 +100,14 @@ function HomePage() {
             <div className="hero-signature">Emerelys <span>créations faites main</span></div>
           </div>
           <div className="hero-art">
-            <img src={editorialImages.hero} alt="Création de bijoux et perles de culture dans un univers végétal" />
+            <img
+              src="https://i.imgur.com/gq7gc1Ch.jpeg"
+              srcSet="https://i.imgur.com/gq7gc1Cl.jpeg 640w, https://i.imgur.com/gq7gc1Ch.jpeg 1024w"
+              sizes="(max-width: 820px) 100vw, 50vw"
+              alt="Création de bijoux et perles de culture dans un univers végétal"
+              decoding="async"
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
+            />
             <div className="hero-art-wash" />
             <BotanicalMark className="hero-botanical" />
             <div className="hero-stamp"><Leaf size={16} /><span>Faite pour<br />être gardée</span></div>
@@ -91,10 +123,10 @@ function HomePage() {
           {visibleCollections.length === 0 && !error && <p className="shop-loading">Les collections arrivent très bientôt.</p>}
           <div className="category-grid">
             {visibleCollections.slice(0, 4).map((category) => (
-              <a className="category-card" href={`/collections/${category.handle}`} key={category.id}>
+              <Link className="category-card" to={`/collections/${category.handle}`} key={category.id}>
                 <div className="category-image">{category.image && <img src={category.image.url} alt={category.title} />}</div>
                 <div className="category-meta"><strong>{category.title}</strong><span>{category.productCount > 0 ? `${category.productCount} créations` : 'Découvrir'}</span></div>
-              </a>
+              </Link>
             ))}
           </div>
         </section>
@@ -104,7 +136,7 @@ function HomePage() {
         <section className="product-section section-pad" id="products">
           <div className="section-heading product-heading">
             <div><span className="eyebrow">Les créations de l’atelier</span><h2>Mes pièces <em>coup de cœur</em></h2></div>
-            <a className="text-link" href="#journal">Voir toutes les pièces <ArrowUpRight size={16} /></a>
+            <Link className="text-link" to="/boutique">Voir toutes les pièces <ArrowUpRight size={16} /></Link>
           </div>
           <div className="filter-row" aria-label="Catégories de produits">
             <button className={activeCollectionHandle === null ? 'filter-button active' : 'filter-button'} onClick={() => setActiveCollectionHandle(null)}>Tous</button>
@@ -127,16 +159,16 @@ function HomePage() {
         </section>
 
         <section className="feature-pair">
-          <a className="feature-card feature-necklace" href="#shop">
+          <Link className="feature-card feature-necklace" to="/boutique">
             <img src={editorialImages.necklace} alt="Bijoux faits main dans une lumière douce" />
             <div className="feature-overlay" />
             <div className="feature-content"><span className="eyebrow light-eyebrow">Pour les jours précieux</span><h2>Colliers<br /><em>de cérémonie</em></h2><span className="feature-link">Découvrir la sélection <ArrowRight size={15} /></span></div>
-          </a>
-          <a className="feature-card feature-earrings" href="#shop">
+          </Link>
+          <Link className="feature-card feature-earrings" to="/boutique">
             <img src={editorialImages.earrings} alt="Boucles d’oreilles artisanales portées par une femme" />
             <div className="feature-overlay" />
             <div className="feature-content"><span className="eyebrow light-eyebrow">Des détails qui parlent</span><h2>Boucles<br /><em>singulières</em></h2><span className="feature-link">Voir les boucles <ArrowRight size={15} /></span></div>
-          </a>
+          </Link>
         </section>
 
         <section className="service-strip">
@@ -165,9 +197,9 @@ function HomePage() {
         </section>
 
         <section className="journal-section section-pad" id="journal">
-          <div className="section-heading product-heading"><div><span className="eyebrow">Le carnet de l’atelier</span><h2>Mes <em>inspirations</em></h2></div><a className="text-link" href="#contact">Tout découvrir <ArrowUpRight size={16} /></a></div>
+          <div className="section-heading product-heading"><div><span className="eyebrow">Le carnet de l’atelier</span><h2>Mes <em>inspirations</em></h2></div><Link className="text-link" to="/atelier">Tout découvrir <ArrowUpRight size={16} /></Link></div>
           <div className="story-grid">
-            {stories.map((story) => <a className="journal-card" href="#contact" key={story.title}><div className="journal-image"><img src={story.image} alt={story.title} /></div><span className="journal-eyebrow">{story.eyebrow}</span><h3>{story.title}</h3><p>Lire dans le carnet <ArrowRight size={13} /></p></a>)}
+            {stories.map((story) => <Link className="journal-card" to="/atelier" key={story.title}><div className="journal-image"><img src={story.image} alt={story.title} /></div><span className="journal-eyebrow">{story.eyebrow}</span><h3>{story.title}</h3><p>Lire dans le carnet <ArrowRight size={13} /></p></Link>)}
           </div>
         </section>
 
@@ -180,6 +212,7 @@ function App() {
   return (
     <>
       <NotificationOnboarding />
+      <ScrollManager />
       <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/boutique" element={<Layout><ShopPage /></Layout>} />
@@ -193,10 +226,12 @@ function App() {
       <Route path="/admin/notifications" element={<Layout><AdminNotificationsPage /></Layout>} />
       <Route path="/admin/diagnostic" element={<Layout><PushDiagnosticsPage /></Layout>} />
       <Route path="/favoris" element={<Layout><FavoritesPage /></Layout>} />
+      <Route path="/informations" element={<Layout><InformationsPage /></Layout>} />
       <Route path="*" element={<Layout>
         <div className="shop-page cart-empty">
           <h1>Page <em>introuvable</em></h1>
           <p>Cette page n’existe pas ou plus.</p>
+          <Link to="/" className="button button-light">Retour à l’accueil <ArrowRight size={15} /></Link>
         </div>
       </Layout>} />
     </Routes>

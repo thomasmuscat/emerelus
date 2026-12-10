@@ -1,0 +1,49 @@
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+
+const FAVORITES_STORAGE_KEY = 'emeryls_favorites';
+
+type FavoritesContextValue = {
+  favorites: string[];
+  isFavorite: (handle: string) => boolean;
+  toggleFavorite: (handle: string) => void;
+};
+
+const FavoritesContext = createContext<FavoritesContextValue | null>(null);
+
+export function FavoritesProvider({ children }: { children: ReactNode }) {
+  const [favorites, setFavorites] = useState<string[]>(() => {
+    try {
+      const saved = window.localStorage.getItem(FAVORITES_STORAGE_KEY);
+      return saved ? (JSON.parse(saved) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
+  }, [favorites]);
+
+  const isFavorite = useCallback((handle: string) => favorites.includes(handle), [favorites]);
+
+  const toggleFavorite = useCallback((handle: string) => {
+    setFavorites((current) => current.includes(handle)
+      ? current.filter((candidate) => candidate !== handle)
+      : [...current, handle]);
+  }, []);
+
+  const value = useMemo(
+    () => ({ favorites, isFavorite, toggleFavorite }),
+    [favorites, isFavorite, toggleFavorite],
+  );
+
+  return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;
+}
+
+export function useFavorites(): FavoritesContextValue {
+  const context = useContext(FavoritesContext);
+  if (!context) {
+    throw new Error('useFavorites doit être utilisé dans FavoritesProvider');
+  }
+  return context;
+}

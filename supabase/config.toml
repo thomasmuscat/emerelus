@@ -1,0 +1,4 @@
+project_id = "fwfzkyrvkakrjjqpxsha"
+
+[functions.notify-new-product]
+verify_jwt = false

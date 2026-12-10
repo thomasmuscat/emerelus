@@ -1,0 +1,177 @@
+import { detectEnvironment } from '@/lib/pwa';
+import { upsertSubscriber } from '@/lib/subscribers';
+
+declare global {
+  interface Window {
+    OneSignalDeferred?: ((OneSignal: any) => void)[];
+    OneSignal?: any;
+  }
+}
+
+let cachedAppId: string | null = null;
+let initPromise: Promise<any> | null = null;
+
+async function fetchAppId(): Promise<string | null> {
+  if (cachedAppId) return cachedAppId;
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+  if (!supabaseUrl || !supabaseKey) return null;
+  try {
+    const response = await fetch(`${supabaseUrl}/functions/v1/notify-new-product`, {
+      headers: { Authorization: `Bearer ${supabaseKey}` },
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (typeof data?.appId === 'string' && data.appId) {
+      cachedAppId = data.appId;
+      return cachedAppId;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function loadSdk(): Promise<void> {
+  return new Promise((resolve) => {
+    // Si window.OneSignal est déjà défini, le SDK est prêt immédiatement.
+    if (window.OneSignal) {
+      resolve();
+      return;
+    }
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(() => resolve());
+    if (!document.querySelector('script[src*="onesignal"]')) {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+  });
+}
+
+export async function initOneSignal(): Promise<any> {
+  if (initPromise) return initPromise;
+
+  initPromise = (async () => {
+    const appId = await fetchAppId();
+    if (!appId) return null;
+    await loadSdk();
+    if (!window.OneSignal) return null;
+    return window.OneSignal;
+  })();
+
+  return initPromise;
+}
+
+export async function isPushSubscribed(): Promise<boolean> {
+  if (!window.OneSignal) return false;
+  try {
+    const optedIn = await window.OneSignal.User.PushSubscription.optedIn;
+    if (!optedIn) return false;
+    const subscriptionId = await window.OneSignal.User.PushSubscription.id;
+    return Boolean(subscriptionId);
+  } catch {
+    return false;
+  }
+}
+
+export async function getCurrentPushToken(): Promise<string | null> {
+  if (!window.OneSignal) return null;
+  try {
+    return (await window.OneSignal.User.PushSubscription.id) || null;
+  } catch {
+    return null;
+  }
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('timeout')), ms);
+    promise.then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (error) => { clearTimeout(timer); reject(error); },
+    );
+  });
+}
+
+export type ActivationResult = {
+  ok: boolean;
+  reason: 'permission-denied' | 'service-unavailable' | 'service-error' | null;
+  detail?: string;
+};
+
+export async function requestPushSubscription(): Promise<ActivationResult> {
+  if (!('Notification' in window)) {
+    return { ok: false, reason: 'service-unavailable', detail: 'Notifications non prises en charge par ce navigateur' };
+  }
+
+  // Sur iOS, le SDK OneSignal doit appeler Notification.requestPermission()
+  // lui-même via optIn() — c'est la seule façon de rester dans la chaîne de
+  // geste utilisateur. Ne pas appeler requestPermission() manuellement avant.
+  const oneSignal = window.OneSignal ?? null;
+  if (!oneSignal) {
+    return { ok: false, reason: 'service-unavailable', detail: 'SDK non chargé' };
+  }
+
+  try {
+    // optIn() déclenche la demande de permission iOS si elle n'est pas encore accordée,
+    // puis finalise l'inscription dans OneSignal.
+    await withTimeout(Promise.resolve(oneSignal.User.PushSubscription.optIn()), 30000);
+  } catch (cause) {
+    const detail = cause instanceof Error ? cause.message : String(cause);
+    return { ok: false, reason: 'service-error', detail };
+  }
+
+  // Vérifier l'état réel de la permission après optIn().
+  const permission = 'Notification' in window ? Notification.permission : 'default';
+  if (permission === 'denied') {
+    return { ok: false, reason: 'permission-denied' };
+  }
+
+  // Ajouter un tag pour identifier les abonnées du site.
+  try {
+    await oneSignal.User.addTag('source', 'site');
+  } catch {
+    // non bloquant
+  }
+
+  // Synchroniser le token vers Supabase (non-bloquant : sur iOS le token peut
+  // arriver quelques secondes après l'inscription).
+  getCurrentPushToken().then(async (token) => {
+    if (!token) return;
+    const environment = detectEnvironment();
+    await withTimeout(upsertSubscriber({
+      pushToken: token,
+      oneSignalUserId: token,
+      platform: environment.platform,
+      browser: environment.browser,
+      locale: navigator.language,
+      isActive: true,
+    }), 15000).catch(() => undefined);
+  }).catch(() => undefined);
+
+  return { ok: true, reason: null };
+}
+
+export async function optOutOfPush(): Promise<void> {
+  const token = await getCurrentPushToken();
+  if (token) {
+    try {
+      await upsertSubscriber({
+        pushToken: token,
+        platform: detectEnvironment().platform,
+        browser: detectEnvironment().browser,
+        locale: navigator.language,
+        isActive: false,
+      });
+    } catch {
+      // best effort
+    }
+  }
+  await window.OneSignal?.User?.PushSubscription?.optOut?.();
+}
+
+export async function isOneSignalConfigured(): Promise<boolean> {
+  return Boolean(await fetchAppId());
+}

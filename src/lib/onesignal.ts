@@ -53,13 +53,12 @@ function loadSdk(): Promise<void> {
 export async function initOneSignal(): Promise<any> {
   if (initPromise) return initPromise;
 
-  initPromise = (async () => {
-    const appId = await fetchAppId();
-    if (!appId) return null;
-    await loadSdk();
-    if (!window.OneSignal) return null;
-    return window.OneSignal;
-  })();
+  // On attend simplement que OneSignal ait fini son démarrage (lancé dans index.html).
+  // Plus aucune dépendance à Supabase pour savoir si OneSignal est prêt.
+  initPromise = new Promise((resolve) => {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push((OneSignal: any) => resolve(OneSignal));
+  });
 
   return initPromise;
 }
@@ -115,8 +114,12 @@ export async function requestPushSubscription(): Promise<ActivationResult> {
   }
 
   try {
-    // optIn() déclenche la demande de permission iOS si elle n'est pas encore accordée,
-    // puis finalise l'inscription dans OneSignal.
+    // 1) Demande d'autorisation iPhone : c'est le PREMIER appel après le clic,
+    //    pour rester dans le « geste utilisateur » exigé par Apple.
+    if (Notification.permission !== 'granted') {
+      await oneSignal.Notifications.requestPermission();
+    }
+    // 2) Inscription chez OneSignal (création de l'abonnement).
     await withTimeout(Promise.resolve(oneSignal.User.PushSubscription.optIn()), 30000);
   } catch (cause) {
     const detail = cause instanceof Error ? cause.message : String(cause);
@@ -143,7 +146,7 @@ export async function requestPushSubscription(): Promise<ActivationResult> {
     const environment = detectEnvironment();
     await withTimeout(upsertSubscriber({
       pushToken: token,
-      oneSignalUserId: token,
+      oneSignalUserId: oneSignal.User?.onesignalId ?? null,
       platform: environment.platform,
       browser: environment.browser,
       locale: navigator.language,

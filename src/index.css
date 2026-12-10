@@ -771,3 +771,38 @@ background-repeat: no-repeat; color: #f5f4de; position: relative; isolation: iso
   .push-modal-overlay { align-items: flex-end; padding: 0; }
   .push-modal { width: 100%; max-height: 90vh; padding: 36px 24px calc(26px + env(safe-area-inset-bottom, 0px)); border-bottom: 0; animation: push-sheet .38s cubic-bezier(.2, .8, .2, 1) both; }
 }
+/* ===== Liens, newsletter, page Informations, chargement du héros ===== */
+
+/* Menu : « Mon compte » visible seulement dans le menu mobile */
+.main-nav a.nav-account { display: none; }
+@media (max-width: 820px) {
+  .main-nav a.nav-account { display: inline-flex; }
+}
+
+/* Image du héros : version floue affichée tout de suite, avant l'arrivée de la photo */
+.hero-art::before {
+  content: '';
+  position: absolute;
+  inset: -30px;
+  background: url('https://i.imgur.com/gq7gc1Cm.jpeg') center / cover no-repeat;
+  filter: blur(24px);
+}
+.hero-art img { position: relative; }
+
+/* Newsletter du pied de page */
+.newsletter button:disabled { opacity: .5; cursor: default; }
+.newsletter-note { margin: 10px 0 0; max-width: 300px; color: #819283; font-size: 10px; line-height: 1.5; }
+.newsletter-error { margin: 10px 0 0; max-width: 300px; color: #e8b4b8; font-size: 11px; }
+.footer-bottom a { color: inherit; transition: color .2s ease; }
+.footer-bottom a:hover { color: #f1f2dd; }
+
+/* Page Informations */
+.info-body { max-width: 720px; margin: 0 auto; padding: 24px 6vw 96px; }
+.info-section { padding: 48px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.info-section:last-child { border-bottom: 0; }
+.info-section h2 { margin: 12px 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(30px, 4vw, 40px); font-weight: 500; line-height: 1.05; color: var(--forest-deep); }
+.info-section h2 em { color: #526359; font-size: .92em; }
+.info-section p { margin: 0 0 16px; color: var(--ink); font-size: 14.5px; line-height: 1.8; }
+.info-list { margin: 0 0 18px; padding-left: 20px; color: var(--ink); font-size: 14.5px; line-height: 1.8; }
+.info-list li { margin-bottom: 6px; }
+.info-sep { display: inline-block; width: 22px; }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Leaf, Mail, Sparkles } from 'lucide-react';
+import { CONTACT_EMAIL } from '@/lib/links';
 
 const timeline = [
   {
@@ -103,7 +104,7 @@ export default function AboutPage() {
           <h2>Petit atelier,<br /><em>grandes attentions</em></h2>
           <p>Mon atelier, c’est une table près de la fenêtre, des boîtes de perles que j’ouvre avec plaisir, et de la lumière dès que le soleil le permet. C’est là que je réponds aussi à vos messages, prépare vos commandes et noue chaque emballage cadeau.</p>
           <p>Vous pouvez m’écrire à tout moment pour une question, un conseil ou une demande particulière : je réponds personnellement à chaque message.</p>
-          <a className="button button-light" href="mailto:contact@emeryls.com"><Mail size={15} /> M’écrire</a>
+          <a className="button button-light" href={`mailto:${CONTACT_EMAIL}`}><Mail size={15} /> M’écrire</a>
         </div>
       </section>
     </div>

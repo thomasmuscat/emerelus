@@ -99,6 +99,8 @@ function HomePage() {
           </div>
         </section>
 
+        <div id="push-strip-slot" />
+
         <section className="product-section section-pad" id="products">
           <div className="section-heading product-heading">
             <div><span className="eyebrow">Les créations de l’atelier</span><h2>Mes pièces <em>coup de cœur</em></h2></div>

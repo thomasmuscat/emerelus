@@ -11,6 +11,7 @@ import {
 import Layout from '@/components/Layout';
 import { ProductCard } from '@/components/ProductCard';
 import { NotificationOnboarding } from '@/components/NotificationOnboarding';
+import ChatWidget from '@/components/ChatWidget';
 import { useShopifyData } from '@/hooks/useShopifyData';
 import ShopPage from '@/pages/ShopPage';
 import CollectionsPage from '@/pages/CollectionsPage';
@@ -213,6 +214,7 @@ function App() {
     <>
       <NotificationOnboarding />
       <ScrollManager />
+      <ChatWidget />
       <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/boutique" element={<Layout><ShopPage /></Layout>} />

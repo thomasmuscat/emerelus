@@ -38,7 +38,19 @@ export default function PushDiagnosticsPage() {
         permission === 'granted' ? true : permission === 'denied' ? false : null,
       ));
 
-      const oneSignal = await initOneSignal();
+      results.push(evaluate('Adresse du site', window.location.origin, null));
+      results.push(evaluate(
+        'Ouvert depuis l’écran d’accueil',
+        (navigator as any).standalone === true || window.matchMedia('(display-mode: standalone)').matches ? 'Oui' : 'Non',
+        (navigator as any).standalone === true || window.matchMedia('(display-mode: standalone)').matches,
+      ));
+
+      const oneSignal = await Promise.race([
+        initOneSignal(),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 10000)),
+      ]);
+      const initError = (window as any).__oneSignalInitError as string | undefined;
+      results.push(evaluate('Erreur au démarrage OneSignal', initError || 'Aucune', !initError));
       results.push(evaluate(
         'Service OneSignal initialisé',
         oneSignal ? 'Oui' : 'Non',
@@ -46,6 +58,9 @@ export default function PushDiagnosticsPage() {
       ));
 
       if (oneSignal) {
+        const oneSignalUserId = oneSignal.User?.onesignalId;
+        results.push(evaluate('Identifiant utilisateur OneSignal', oneSignalUserId || '—', Boolean(oneSignalUserId)));
+
         const optedIn = await oneSignal.User?.PushSubscription?.optedIn;
         results.push(evaluate('Inscription active (optedIn)', optedIn ? 'Oui' : 'Non', Boolean(optedIn)));
 

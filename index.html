@@ -8,6 +8,12 @@
     <meta name="description" content="Des bijoux faits main, uniques et sensibles, façonnés avec de véritables perles de culture." />
     <meta name="theme-color" content="#19382e" />
     <link rel="manifest" href="/manifest.json" />
+    <!-- Chargement rapide : connexions anticipées et image du héros préchargée -->
+    <link rel="preconnect" href="https://i.imgur.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="https://i.imgur.com/gq7gc1Cm.jpeg" />
+    <link rel="preload" as="image" imagesrcset="https://i.imgur.com/gq7gc1Cl.jpeg 640w, https://i.imgur.com/gq7gc1Ch.jpeg 1024w" imagesizes="(max-width: 820px) 100vw, 50vw" fetchpriority="high" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -16,9 +22,9 @@
     <meta property="og:title" content="Emerelys — Bijoux faits main" />
     <meta property="og:description" content="Des bijoux faits main, uniques et sensibles, façonnés avec de véritables perles de culture." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta property="og:image" content="https://i.imgur.com/gq7gc1Ch.jpeg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
+    <meta name="twitter:image" content="https://i.imgur.com/gq7gc1Ch.jpeg" />
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script>
       window.OneSignalDeferred = window.OneSignalDeferred || [];

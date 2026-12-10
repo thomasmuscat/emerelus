@@ -224,13 +224,16 @@ export function NotificationOnboarding() {
     return () => clearTimeout(timer);
   }, [checked, subscribed, sessionHidden, shouldShowBanner, environment.isStandalone, environment.platform]);
 
+  // Déjà abonnée : on ne montre rien. Le message de réussite n'apparaît qu'au moment de l'activation.
   useEffect(() => {
-    if (!subscribed) return;
-    setShowSuccess(true);
-    reset();
+    if (subscribed) reset();
+  }, [subscribed, reset]);
+
+  useEffect(() => {
+    if (!showSuccess) return;
     const timer = setTimeout(() => setShowSuccess(false), 5000);
     return () => clearTimeout(timer);
-  }, [subscribed, reset]);
+  }, [showSuccess]);
 
   const closeAndDismiss = () => {
     setView('closed');
@@ -280,7 +283,7 @@ export function NotificationOnboarding() {
         onAndroidSteps={() => setView('android')}
         canPrompt={canPrompt}
         promptInstall={promptInstall}
-        onActivated={() => setSubscribed(true)}
+        onActivated={() => { setSubscribed(true); setShowSuccess(true); }}
       />
     </>
   );

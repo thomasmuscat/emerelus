@@ -11,6 +11,9 @@ type CartContextValue = {
   addToCart: (merchandiseId: string, quantity?: number) => Promise<boolean>;
   updateLine: (lineId: string, quantity: number) => Promise<void>;
   removeLine: (lineId: string) => Promise<void>;
+  drawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -20,6 +23,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<CartContextValue['status']>('loading');
   const [error, setError] = useState<string | null>(null);
   const [pendingOperations, setPendingOperations] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const openDrawer = useCallback(() => setDrawerOpen(true), []);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -71,6 +77,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             ? addCartLines(cart.id, [{ merchandiseId, quantity }])
             : createCart(merchandiseId, quantity),
         );
+        setDrawerOpen(true);
         return true;
       } catch {
         return false;
@@ -104,8 +111,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       addToCart,
       updateLine,
       removeLine,
+      drawerOpen,
+      openDrawer,
+      closeDrawer,
     }),
-    [cart, status, error, pendingOperations, addToCart, updateLine, removeLine],
+    [cart, status, error, pendingOperations, addToCart, updateLine, removeLine, drawerOpen, openDrawer, closeDrawer],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

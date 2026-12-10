@@ -1,4 +1,4 @@
-import { FormEvent, ReactNode, useEffect, useRef, useState } from 'react';
+import { FormEvent, ReactNode, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Check,
@@ -15,29 +15,18 @@ import {
 import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import LotusIcon from '@/components/LotusIcon';
+import CartDrawer from '@/components/CartDrawer';
 import { CONTACT_EMAIL, NEWSLETTER_ENDPOINT, POLICY_LINKS, SOCIAL_LINKS } from '@/lib/links';
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [toast, setToast] = useState('');
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'error'>('idle');
   const honeypot = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
-  const { cart } = useCart();
+  const { cart, openDrawer } = useCart();
   const { favorites } = useFavorites();
-  const previousQuantity = useRef<number>(cart?.totalQuantity ?? 0);
-
-  useEffect(() => {
-    const quantity = cart?.totalQuantity ?? 0;
-    if (quantity > previousQuantity.current) {
-      setToast('La création a rejoint votre panier');
-      window.setTimeout(() => setToast(''), 2400);
-    }
-    previousQuantity.current = quantity;
-  }, [cart?.totalQuantity]);
-
   const submitNewsletter = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
     if (!email.trim() || newsletterStatus === 'loading') return;
@@ -59,7 +48,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="site-shell">
-      {toast && <div className="toast"><Check size={15} /> {toast}</div>}
+      <CartDrawer />
 
       <div className="announcement">
         <span>Livraison offerte dès 150 €</span>
@@ -81,10 +70,10 @@ export default function Layout({ children }: { children: ReactNode }) {
         </nav>
         <div className="header-actions">
           <button className="icon-button desktop-only" aria-label="Mon compte" onClick={() => navigate('/compte')}><UserRound size={18} strokeWidth={1.6} /></button>
-          <Link className="bag-button" to="/panier" aria-label="Voir le panier">
+          <button className="bag-button" onClick={openDrawer} aria-label="Ouvrir le panier">
             <ShoppingBag size={18} strokeWidth={1.6} />
             <span>{cart?.totalQuantity ?? 0}</span>
-          </Link>
+          </button>
           <button className="icon-button mobile-menu" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setMenuOpen((open: boolean) => !open)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>

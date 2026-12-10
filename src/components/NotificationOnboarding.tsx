@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, BellOff, Check, Loader2, Plus, Share, Smartphone, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { useLocation } from 'react-router-dom';
+import { Bell, Check, Loader2, Plus, Share, Smartphone, X } from 'lucide-react';
 import { useInstallFlow, useInstallPrompt } from '@/hooks/useInstallFlow';
 import { initOneSignal, isPushSubscribed, requestPushSubscription } from '@/lib/onesignal';
 import { useOnboardingStore } from '@/lib/onboardingStore';
@@ -190,6 +192,35 @@ export function NotificationOnboarding() {
   const [checked, setChecked] = useState(false);
   const [sessionHidden, setSessionHidden] = useState(false);
   const autoShown = useRef(false);
+  const location = useLocation();
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [popupVisible, setPopupVisible] = useState(true);
+  const [popupClosed, setPopupClosed] = useState(false);
+
+  // Page d'accueil : la bande est placée juste au-dessus des articles (emplacement « push-strip-slot »).
+  // Tant que la bande n'est pas à l'écran, le petit pop-up flotte en bas ; dès qu'elle apparaît, le pop-up s'efface.
+  useEffect(() => {
+    const element = document.getElementById('push-strip-slot');
+    setSlot(element);
+    if (!element) {
+      setPopupVisible(true);
+      return;
+    }
+    const update = () => {
+      const top = element.getBoundingClientRect().top;
+      setPopupVisible(top > window.innerHeight - 70);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    observer?.observe(document.body);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      observer?.disconnect();
+    };
+  }, [location.pathname, checked]);
 
   useEffect(() => {
     let cancelled = false;
@@ -248,20 +279,31 @@ export function NotificationOnboarding() {
     return <PushSuccessToast show={showSuccess} />;
   }
 
+  const showPush = checked && !subscribed && (shouldShowBanner || environment.isStandalone);
+  const openFlow = () => setView(environment.isStandalone ? 'confirm' : environment.platform === 'ios' ? 'ios' : 'android');
+
   return (
     <>
-      {checked && !subscribed && (shouldShowBanner || environment.isStandalone) && (
-        <div className="push-banner">
-          <span className="push-banner-icon"><Bell size={16} strokeWidth={1.6} /></span>
-          <span className="push-banner-text">Ne manquez aucune nouvelle création ✨</span>
-          <button
-            className="push-banner-button"
-            onClick={() => setView(environment.isStandalone ? 'confirm' : environment.platform === 'ios' ? 'ios' : 'android')}
-          >
+      {showPush && !popupClosed && (
+        <div className={popupVisible ? 'push-pop' : 'push-pop is-hidden'} aria-hidden={!popupVisible}>
+          <span className="push-pop-icon"><Bell size={15} strokeWidth={1.6} /></span>
+          <span className="push-pop-text">Soyez avertie de nos prochaines sorties ✨</span>
+          <button className="push-pop-button" onClick={openFlow} tabIndex={popupVisible ? 0 : -1}>
             Être avertie
           </button>
-          <button className="push-banner-close" onClick={closeAndDismiss} aria-label="Plus tard"><BellOff size={15} strokeWidth={1.5} /></button>
+          <button className="push-pop-close" onClick={() => setPopupClosed(true)} aria-label="Plus tard" tabIndex={popupVisible ? 0 : -1}>
+            <X size={14} strokeWidth={1.6} />
+          </button>
         </div>
+      )}
+
+      {showPush && slot && createPortal(
+        <div className="push-strip">
+          <span className="push-strip-icon"><Bell size={17} strokeWidth={1.5} /></span>
+          <span className="push-strip-text">Soyez avertie de nos prochaines sorties ✨</span>
+          <button className="push-strip-button" onClick={openFlow}>Être avertie</button>
+        </div>,
+        slot,
       )}
 
       <PushModal

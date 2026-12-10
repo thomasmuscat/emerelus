@@ -741,7 +741,7 @@ background-repeat: no-repeat; color: #f5f4de; position: relative; isolation: iso
   background-position: center;
 }
 .push-strip::after { inset: 8px 5vw; }
-.push-strip-text { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 27px; font-style: italic; font-weight: 500; line-height: 1; }
+.push-strip-text { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 27px; font-style: normal; font-weight: 500; line-height: 1; }
 .push-strip-button { padding: 12px 22px; }
 
 /* Fenêtre d'installation : simple, trois gestes */

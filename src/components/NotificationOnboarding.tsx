@@ -1,62 +1,41 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
-import { Bell, Check, Loader2, Plus, Share, Smartphone, X } from 'lucide-react';
+import { Check, Loader2, Plus, Share, Smartphone, X } from 'lucide-react';
+import LotusIcon from '@/components/LotusIcon';
 import { useInstallFlow, useInstallPrompt } from '@/hooks/useInstallFlow';
 import { initOneSignal, isPushSubscribed, requestPushSubscription } from '@/lib/onesignal';
 import { useOnboardingStore } from '@/lib/onboardingStore';
 import { setSubscriberActive } from '@/lib/subscribers';
 
 const IOS_STEPS = [
-  {
-    icon: Smartphone,
-    title: 'Ouvrez ce site dans Safari',
-    text: 'Sur iPhone, l’installation se fait depuis Safari. Si vous utilisez un autre navigateur, ouvrez d’abord ce site dans Safari.',
-  },
-  {
-    icon: Share,
-    title: 'Touchez le bouton Partager',
-    text: 'En bas de l’écran Safari, touchez l’icône carrée avec une flèche pointant vers le haut.',
-  },
-  {
-    icon: Plus,
-    title: 'Choisissez « Sur l’écran d’accueil »',
-    text: 'Faites défiler le menu, puis touchez « Sur l’écran d’accueil ». Vous pouvez nommer la boutique comme vous voulez.',
-  },
-  {
-    icon: Check,
-    title: 'Confirmez avec « Ajouter »',
-    text: 'L’icône Emerelys apparaît maintenant sur votre écran d’accueil, comme une véritable application.',
-  },
-  {
-    icon: Smartphone,
-    title: 'Ouvrez la boutique depuis l’icône',
-    text: 'Quittez le navigateur, puis rouvrez la boutique avec la nouvelle icône Emerelys de votre écran d’accueil.',
-  },
-  {
-    icon: Bell,
-    title: 'Activez les notifications',
-    text: 'Une fois la boutique ouverte depuis l’icône, la fenêtre d’activation des notifications vous accueillera.',
-  },
+  { icon: Share, title: 'Touchez le bouton Partager', hint: 'En bas de Safari : le carré avec une flèche.' },
+  { icon: Plus, title: 'Choisissez « Sur l’écran d’accueil »', hint: '' },
+  { icon: Smartphone, title: 'Ouvrez Emerelys depuis son icône', hint: 'Vous pourrez alors activer les notifications.' },
 ];
 
 const ANDROID_STEPS = [
-  {
-    icon: Smartphone,
-    title: 'Ouvrez le menu du navigateur',
-    text: 'Dans votre navigateur, touchez les trois points en haut à droite de l’écran.',
-  },
-  {
-    icon: Plus,
-    title: 'Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil »',
-    text: 'Selon votre navigateur, l’option s’appelle « Installer l’application », « Ajouter à l’écran d’accueil » ou « Ajouter au bureau ».',
-  },
-  {
-    icon: Check,
-    title: 'Confirmez l’installation',
-    text: 'L’icône Emerelys apparaît sur votre écran d’accueil. Ouvrez ensuite la boutique depuis cette icône pour activer les notifications.',
-  },
+  { icon: Smartphone, title: 'Touchez les trois points du navigateur', hint: '' },
+  { icon: Plus, title: 'Choisissez « Installer l’application »', hint: 'Ou « Ajouter à l’écran d’accueil ».' },
+  { icon: Check, title: 'Ouvrez Emerelys depuis son icône', hint: 'Vous pourrez alors activer les notifications.' },
 ];
+
+function Steps({ steps }: { steps: { icon: typeof Share; title: string; hint: string }[] }) {
+  return (
+    <ol className="push-steps">
+      {steps.map((step, index) => (
+        <li key={step.title}>
+          <span className="push-step-num">{index + 1}</span>
+          <span className="push-step-body">
+            <strong>{step.title}</strong>
+            {step.hint && <small>{step.hint}</small>}
+          </span>
+          <step.icon size={16} strokeWidth={1.4} className="push-step-icon" />
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 type ModalView = 'closed' | 'ios' | 'android' | 'confirm' | 'success';
 
@@ -107,61 +86,49 @@ export function PushModal({ view, onClose, onIosSteps, onAndroidSteps, canPrompt
         {view === 'ios' && (
           <>
             <span className="push-modal-eyebrow">Sur iPhone</span>
-            <h3>Ajoutez la boutique à votre écran d’accueil</h3>
-            <ol className="push-modal-steps">
-              {IOS_STEPS.map((step, index) => (
-                <li key={step.title}>
-                  <span className="push-modal-step-icon"><step.icon size={17} strokeWidth={1.5} /></span>
-                  <span><strong>{index + 1}. {step.title}</strong><small>{step.text}</small></span>
-                </li>
-              ))}
-            </ol>
-            <p className="push-modal-note">Sur iPhone, les notifications fonctionnent uniquement depuis la boutique installée sur l’écran d’accueil. C’est une règle d’Apple que nous respectons.</p>
-            <button className="button button-light push-modal-button" onClick={onClose}>J’ai installé la boutique</button>
+            <h3>Gardez l’atelier sur votre écran d’accueil</h3>
+            <p className="push-modal-text">Trois gestes dans Safari, et vous serez avertie de mes prochaines sorties.</p>
+            <Steps steps={IOS_STEPS} />
+            <button className="button push-cta" onClick={onClose}>C’est fait</button>
           </>
         )}
 
         {view === 'android' && (
           <>
             <span className="push-modal-eyebrow">Sur Android</span>
-            <h3>Installez la boutique en quelques secondes</h3>
+            <h3>Gardez l’atelier sur votre écran d’accueil</h3>
             {canPrompt ? (
               <>
-                <p className="push-modal-text">Votre navigateur peut installer la boutique directement, comme une application.</p>
-                <button className="button button-light push-modal-button" onClick={() => promptInstall()}>Installer la boutique</button>
+                <p className="push-modal-text">Votre navigateur peut installer la boutique en un geste, comme une application.</p>
+                <button className="button push-cta" onClick={() => promptInstall()}>Installer la boutique</button>
+                <button className="push-modal-later" onClick={onClose}>J’ai terminé</button>
               </>
             ) : (
               <>
-                <ol className="push-modal-steps">
-                  {ANDROID_STEPS.map((step, index) => (
-                    <li key={step.title}>
-                      <span className="push-modal-step-icon"><step.icon size={17} strokeWidth={1.5} /></span>
-                      <span><strong>{index + 1}. {step.title}</strong><small>{step.text}</small></span>
-                    </li>
-                  ))}
-                </ol>
+                <p className="push-modal-text">Trois gestes, et vous serez avertie de mes prochaines sorties.</p>
+                <Steps steps={ANDROID_STEPS} />
+                <button className="button push-cta" onClick={onClose}>C’est fait</button>
               </>
             )}
-            <button className="button button-light push-modal-button push-modal-button-secondary" onClick={onClose}>J’ai installé la boutique</button>
           </>
         )}
 
         {view === 'success' && (
           <div className="push-modal-success">
             <span className="push-modal-eyebrow">Notifications activées</span>
-            <h3>C’est activé ! ✨</h3>
-            <p className="push-modal-text">Vous serez désormais avertie dès qu’une nouvelle création rejoint la boutique.</p>
-            <button className="button button-light push-modal-button" onClick={onClose}>Continuer ma visite</button>
+            <h3>C’est activé</h3>
+            <p className="push-modal-text">Vous serez avertie dès qu’une nouvelle création rejoint la boutique.</p>
+            <button className="button push-cta" onClick={onClose}>Continuer ma visite</button>
           </div>
         )}
 
         {view === 'confirm' && (
           <>
             <span className="push-modal-eyebrow">Dernière étape</span>
-            <h3>Recevoir les nouvelles créations</h3>
-            <p className="push-modal-text">Votre téléphone va vous demander de confirmer. Acceptez pour recevoir une notification à chaque nouvelle création publiée sur la boutique.</p>
+            <h3>Recevoir mes prochaines sorties</h3>
+            <p className="push-modal-text">Votre téléphone va vous demander de confirmer. Acceptez, et je vous préviens à chaque nouvelle création.</p>
             {error && <p className="push-modal-error">{error}</p>}
-            <button className="button button-light push-modal-button" onClick={handleActivate} disabled={activating}>
+            <button className="button push-cta" onClick={handleActivate} disabled={activating}>
               {activating ? <><Loader2 size={15} className="spinner" /> Activation…</> : <>J’active les notifications</>}
             </button>
             <button className="push-modal-later" onClick={onClose}>Plus tard</button>
@@ -176,7 +143,7 @@ function PushSuccessToast({ show }: { show: boolean }) {
   if (!show) return null;
   return (
     <div className="push-success-toast">
-      <span className="push-success-title">C’est activé ! ✨</span>
+      <span className="push-success-title">C’est activé</span>
       <span>Vous serez désormais avertie dès qu’une nouvelle création rejoint la boutique.</span>
     </div>
   );
@@ -286,8 +253,8 @@ export function NotificationOnboarding() {
     <>
       {showPush && !popupClosed && (
         <div className={popupVisible ? 'push-pop' : 'push-pop is-hidden'} aria-hidden={!popupVisible}>
-          <span className="push-pop-icon"><Bell size={15} strokeWidth={1.6} /></span>
-          <span className="push-pop-text">Soyez avertie de nos prochaines sorties ✨</span>
+          <span className="push-pop-icon"><LotusIcon size={22} strokeWidth={1.3} /></span>
+          <span className="push-pop-text">Soyez avertie de mes prochaines sorties</span>
           <button className="push-pop-button" onClick={openFlow} tabIndex={popupVisible ? 0 : -1}>
             Être avertie
           </button>
@@ -299,8 +266,8 @@ export function NotificationOnboarding() {
 
       {showPush && slot && createPortal(
         <div className="push-strip">
-          <span className="push-strip-icon"><Bell size={17} strokeWidth={1.5} /></span>
-          <span className="push-strip-text">Soyez avertie de nos prochaines sorties ✨</span>
+          <span className="push-strip-icon"><LotusIcon size={28} strokeWidth={1.2} /></span>
+          <span className="push-strip-text">Soyez avertie de mes prochaines sorties</span>
           <button className="push-strip-button" onClick={openFlow}>Être avertie</button>
         </div>,
         slot,

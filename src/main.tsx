@@ -18,8 +18,6 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>
 );
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => undefined);
-  });
-}
+
+// L'enregistrement du service worker est fait par OneSignal (voir index.html).
+// Ne pas l'enregistrer une deuxième fois ici.

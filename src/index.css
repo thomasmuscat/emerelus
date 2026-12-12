@@ -900,7 +900,7 @@ html { background: var(--forest-deep); }
   isolation: isolate;
   padding: 90px 5vw 0;
   color: var(--ink);
-  background: #6f8a5c url('https://imgur.com/kaPULbY.jpeg') center 40% / cover no-repeat;
+  background: #6f8a5c url('/footer-pont-monet.jpg') center 40% / cover no-repeat;
   overflow: hidden;
 }
 .site-footer::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(25, 56, 46, .05) 0%, rgba(25, 56, 46, .25) 100%); }
@@ -1020,10 +1020,12 @@ html { background: var(--forest-deep); }
   .site-footer { padding-bottom: 19vw; }
   .footer-giant { font-size: 21vw; transform: translate(-50%, 24%); }
 }
+
 /* ===== Footer moins haut ===== */
 @media (min-width: 821px) {
   .site-footer { aspect-ratio: 795 / 330; }
 }
+
 /* ===== Cartes produit : une sur deux, nom + prix en haut et photo en bas ===== */
 .product-card { display: flex; flex-direction: column; }
 .product-card:nth-child(even) { padding: 16px 12px 12px; }
@@ -1031,6 +1033,7 @@ html { background: var(--forest-deep); }
 @media (max-width: 820px) {
   .product-card:nth-child(even) { padding: 12px 8px 8px; }
 }
+
 /* ===== Section « L'histoire de l'atelier » : calque de fleurs aquarelle ===== */
 .story-frame-wrap {
   position: relative;
@@ -1101,4 +1104,10 @@ html { background: var(--forest-deep); }
   border: 0;
   box-shadow: none;
   pointer-events: none;
+}
+
+/* ===== Mobile : cadre plus grand dans la section histoire ===== */
+@media (max-width: 820px) {
+  .story-art { min-height: 0; padding: 48px 7vw 20px; }
+  .story-frame-wrap { width: min(520px, 84vw); }
 }

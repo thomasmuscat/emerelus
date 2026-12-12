@@ -179,23 +179,21 @@ function HomePage() {
         </section>
 
         <section className="story-section" id="story">
-  <img className="story-deco story-deco-branche" src="/story-branche-haut.webp" alt="" aria-hidden="true" />
-  <img className="story-deco story-deco-nenuphars" src="/story-nenuphars.webp" alt="" aria-hidden="true" />
-  <div className="story-art">
-    <div className="story-frame-wrap">
-      <div className="story-photo-frame">
-        <img
-          className="story-photo"
-          src="https://imgur.com/lMilmcF.jpeg"
-          alt="L'atelier de création de bijoux"
-        />
-        <img className="story-cadre" src="/story-cadre.webp" alt="" aria-hidden="true" />
-      </div>
-      <img className="story-deco-fleurs" src="/story-fleurs-gauche.webp" alt="" aria-hidden="true" />
-    </div>
-  </div>
-  <div className="story-copy"><span className="eyebrow light-eyebrow">L’histoire de l’atelier</span><h2>Des bijoux nés de mes mains</h2><p>Je crée chaque pièce en petite série ou en exemplaire unique, avec le temps nécessaire pour choisir les matières et révéler leur personnalité.</p><p>Les véritables perles de culture sont au cœur de mon travail : chacune possède sa forme, sa lumière et son histoire.</p><Link className="button button-light" to="/atelier">Découvrir mon univers <ArrowRight size={15} /></Link></div>
-</section>
+          <img className="story-deco story-deco-nenuphars" src="/story-nenuphars.webp" alt="" aria-hidden="true" />
+          <div className="story-art">
+            <div className="story-frame-wrap">
+              <div className="story-photo-frame">
+                <img
+                  className="story-photo"
+                  src="https://imgur.com/lMilmcF.jpeg"
+                  alt="L'atelier de création de bijoux"
+                />
+                <img className="story-cadre" src="/story-cadre.webp" alt="" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+          <div className="story-copy"><span className="eyebrow light-eyebrow">L’histoire de l’atelier</span><h2>Des bijoux nés de mes mains</h2><p>Je crée chaque pièce en petite série ou en exemplaire unique, avec le temps nécessaire pour choisir les matières et révéler leur personnalité.</p><p>Les véritables perles de culture sont au cœur de mon travail : chacune possède sa forme, sa lumière et son histoire.</p><Link className="button button-light" to="/atelier">Découvrir mon univers <ArrowRight size={15} /></Link></div>
+        </section>
 
         <section className="quote-section">
           <div className="quote-flower flower-left" aria-hidden="true" /><div className="quote-flower flower-right" aria-hidden="true" />

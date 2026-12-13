@@ -26,7 +26,7 @@ import PushDiagnosticsPage from '@/pages/PushDiagnosticsPage';
 import InformationsPage from '@/pages/InformationsPage';
 
 const editorialImages = {
-  hero: 'https://imgur.com/nBBkplS.jpeg',
+  hero: 'https://imgur.com/nBBkplS.jeg',
   necklace: 'https://images.pexels.com/photos/20186659/pexels-photo-20186659.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   earrings: 'https://images.pexels.com/photos/35837476/pexels-photo-35837476.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   greenPortrait: 'https://images.pexels.com/photos/35907399/pexels-photo-35907399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',

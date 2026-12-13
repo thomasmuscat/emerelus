@@ -900,7 +900,7 @@ html { background: var(--forest-deep); }
   isolation: isolate;
   padding: 90px 5vw 0;
   color: var(--ink);
-  background: #6f8a5c url('/footer-pont-monet.jpg') center 40% / cover no-repeat;
+  background: #6f8a5c url('https://imgur.com/b8FFG6l.jpg') center 40% / cover no-repeat;
   overflow: hidden;
 }
 .site-footer::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(25, 56, 46, .05) 0%, rgba(25, 56, 46, .25) 100%); }

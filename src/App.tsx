@@ -28,7 +28,7 @@ import InformationsPage from '@/pages/InformationsPage';
 const editorialImages = {
   hero: 'https://imgur.com/YsyAZJO.jpeg',
   necklace: '/collier-ceremonie.webp',
-  earrings: 'https://images.pexels.com/photos/35837476/pexels-photo-35837476.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  earrings: '/boucles-singulieres.webp',
   greenPortrait: 'https://images.pexels.com/photos/35907399/pexels-photo-35907399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   pinkFlowers: 'https://images.pexels.com/photos/32103537/pexels-photo-32103537.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
 };
@@ -166,7 +166,7 @@ function HomePage() {
             <div className="feature-content"><span className="eyebrow light-eyebrow">Pour les jours précieux</span><h2>Colliers<br /><em>de cérémonie</em></h2><span className="feature-link">Découvrir la sélection <ArrowRight size={15} /></span></div>
           </Link>
           <Link className="feature-card feature-earrings" to="/boutique">
-            <img src={editorialImages.earrings} alt="Boucles d’oreilles artisanales portées par une femme" />
+            <img src={editorialImages.earrings} alt="Créoles dorées portées, avec perle baroque rose, perles d’eau douce et longues chaînettes" />
             <div className="feature-overlay" />
             <div className="feature-content"><span className="eyebrow light-eyebrow">Des détails qui parlent</span><h2>Boucles<br /><em>singulières</em></h2><span className="feature-link">Voir les boucles <ArrowRight size={15} /></span></div>
           </Link>

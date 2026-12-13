@@ -1064,14 +1064,16 @@ html { background: var(--forest-deep); }
   max-width: none;
 }
 .story-deco-branche { top: 0; right: 0; width: clamp(160px, 25vw, 420px); }
-.story-deco-nenuphars { right: 0; bottom: 0; width: clamp(280px, 46vw, 780px); }
+.collection-deco-nenuphars { position: absolute; right: 0; bottom: 0; z-index: 0; width: clamp(280px, 46vw, 780px); max-width: none; pointer-events: none; user-select: none; }
+.category-section { position: relative; isolation: isolate; overflow: hidden; }
+.category-section > :not(.collection-deco-nenuphars) { position: relative; z-index: 1; }
 .story-art, .story-copy { position: relative; z-index: 1; }
 .story-art { padding: 70px 45px; }
 
 @media (max-width: 820px) {
   .story-frame-wrap { width: min(300px, 70%); }
   .story-art { padding: 60px 30px 40px; }
-  .story-deco-nenuphars { width: 70vw; opacity: .9; }
+  .collection-deco-nenuphars { width: 70vw; opacity: .9; }
 }
 
 /* ===== Cadre aquarelle (image) autour de la photo ===== */

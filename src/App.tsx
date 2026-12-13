@@ -27,7 +27,7 @@ import InformationsPage from '@/pages/InformationsPage';
 
 const editorialImages = {
   hero: 'https://imgur.com/YsyAZJO.jpeg',
-  necklace: 'https://images.pexels.com/photos/20186659/pexels-photo-20186659.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  necklace: '/collier-ceremonie.webp',
   earrings: 'https://images.pexels.com/photos/35837476/pexels-photo-35837476.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   greenPortrait: 'https://images.pexels.com/photos/35907399/pexels-photo-35907399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   pinkFlowers: 'https://images.pexels.com/photos/32103537/pexels-photo-32103537.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
@@ -161,7 +161,7 @@ function HomePage() {
 
         <section className="feature-pair">
           <Link className="feature-card feature-necklace" to="/boutique">
-            <img src={editorialImages.necklace} alt="Bijoux faits main dans une lumière douce" />
+            <img src={editorialImages.necklace} alt="Collier ras-de-cou en perles d’eau douce avec drapés de chaînes dorées et pendentif en goutte" />
             <div className="feature-overlay" />
             <div className="feature-content"><span className="eyebrow light-eyebrow">Pour les jours précieux</span><h2>Colliers<br /><em>de cérémonie</em></h2><span className="feature-link">Découvrir la sélection <ArrowRight size={15} /></span></div>
           </Link>

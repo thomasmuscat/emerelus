@@ -1146,3 +1146,7 @@ html { background: var(--forest-deep); }
   .hero-section { min-height: 0; }
   .hero-art { min-height: 0; height: 118vw; max-height: 760px; }
 }
+
+/* Carte « Boucles singulières » : cadrage sur la boucle portée */
+.feature-earrings img { object-position: 50% 47%; }
+@media (max-width: 820px) { .feature-earrings img { object-position: 50% 62%; } }

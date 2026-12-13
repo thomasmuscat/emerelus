@@ -1405,3 +1405,21 @@ html { background: var(--forest-deep); }
 .category-image,
 .category-section .category-image { height: auto; aspect-ratio: 4 / 5; position: relative; }
 .category-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== Bas de page : hauteur selon le contenu (plus de proportion fixe qui grandit avec l'écran) ===== */
+@media (min-width: 821px) {
+  .site-footer {
+    aspect-ratio: auto;
+    padding: clamp(32px, 3vw, 52px) 4vw clamp(64px, 8.5vw, 150px);
+  }
+  .site-footer .footer-main { padding: clamp(32px, 3vw, 48px) clamp(32px, 4vw, 72px) clamp(28px, 2.4vw, 40px); }
+  .footer-giant { font-size: clamp(64px, 15vw, 240px); }
+}
+
+/* ===== Haut de page : la photo garde une largeur proportionnée à sa hauteur,
+   pour que le bijou se voie en entier sur les écrans larges et peu hauts ===== */
+@media (min-width: 821px) {
+  .hero-section {
+    grid-template-columns: minmax(0, 1fr) min(50%, calc(max(560px, min(100svh - 142px, 900px)) * .9));
+  }
+}

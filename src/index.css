@@ -1400,3 +1400,8 @@ html { background: var(--forest-deep); }
   .product-card .product-image .favorite-button { width: 26px; height: 26px; }
   .product-card .product-image .favorite-button svg { width: 12px; height: 12px; }
 }
+
+/* ===== « La collection » : images en format portrait, plus hautes ===== */
+.category-image,
+.category-section .category-image { height: auto; aspect-ratio: 4 / 5; position: relative; }
+.category-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

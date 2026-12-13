@@ -66,28 +66,22 @@ background-repeat: no-repeat; position: relative; isolation: isolate; }
   font-style: italic;
   text-transform: none;
 
-  /* Effet nacré « perle blanche » : blanc crème irisé de rose, bleu ciel, lavande et vert d'eau */
+  /* Effet « or vieilli » : or profond, un seul reflet doux au centre */
   background: linear-gradient(
-    115deg,
-    #fdfbf6 0%,
-    #f3d9e1 14%,
-    #fffaf2 26%,
-    #d9e4f5 38%,
-    #f7f1e8 50%,
-    #e6dcf2 62%,
-    #fff8ef 74%,
-    #d8efe6 86%,
-    #fbf4ea 100%
+    110deg,
+    #6f5221 0%,
+    #a8853f 30%,
+    #d6bb80 48%,
+    #9c7a39 64%,
+    #6c4f20 100%
   );
 
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 
-  /* Relief doux pour détacher la nacre du fond clair */
-  filter: drop-shadow(0px 1px 0px rgba(255, 255, 255, 0.9))
-          drop-shadow(0px 1.5px 1px rgba(70, 90, 85, 0.55))
-          drop-shadow(0px 4px 5px rgba(50, 70, 65, 0.22));
+  /* Un seul liseré clair, discret */
+  filter: drop-shadow(0px 1px 0px rgba(255, 255, 255, 0.35));
 }
 
 h2 em {

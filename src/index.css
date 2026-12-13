@@ -1426,7 +1426,7 @@ html { background: var(--forest-deep); }
 
 /* ===== Fiche produit : photo un peu plus petite sur téléphone, nettement plus contenue sur grand écran ===== */
 @media (min-width: 821px) {
-  .product-detail { grid-template-columns: min(520px, calc((100svh - 220px) * .8), 50%) minmax(0, 1fr); }
+  .product-detail { grid-template-columns: min(600px, calc((100svh - 190px) * .85), 50%) minmax(0, 1fr); }
   .product-gallery { width: 100%; }
 }
 @media (max-width: 820px) {

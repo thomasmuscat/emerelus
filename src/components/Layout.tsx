@@ -15,6 +15,7 @@ import {
 import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import LotusIcon from '@/components/LotusIcon';
+import LogoMark from '@/components/LogoMark';
 import CartDrawer from '@/components/CartDrawer';
 import { CONTACT_EMAIL, NEWSLETTER_ENDPOINT, POLICY_LINKS, SOCIAL_LINKS } from '@/lib/links';
 
@@ -57,16 +58,24 @@ export default function Layout({ children }: { children: ReactNode }) {
       </div>
 
       <header className="site-header">
-        <Link className="wordmark" to="/" aria-label="Accueil de l’atelier Emerelys"><LotusIcon size={34} strokeWidth={2} filled className="wordmark-lotus" />EMERELYS</Link>
+        <Link className="wordmark header-logo" to="/" aria-label="Accueil de l’atelier Emerelys">
+          <LogoMark width={58} className="header-logo-mark" />
+          <span className="header-logo-name">EMERELYS</span>
+          <span className="header-logo-tagline">Bijoux faits main</span>
+        </Link>
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
-          <Link to="/boutique" onClick={() => setMenuOpen(false)}>La boutique <ChevronDown size={13} /></Link>
-          <Link to="/atelier" onClick={() => setMenuOpen(false)}>L’atelier</Link>
-          <Link to="/favoris" onClick={() => setMenuOpen(false)} className="nav-favorites">
-            <LotusIcon size={14} className={favorites.length > 0 ? 'nav-lotus-active' : ''} /> Favoris
-          </Link>
-          <Link to="/#journal" onClick={() => setMenuOpen(false)}>Le journal</Link>
-          <Link to="/informations#contact" onClick={() => setMenuOpen(false)}>Me contacter</Link>
-          <Link to="/compte" onClick={() => setMenuOpen(false)} className="nav-account">Mon compte</Link>
+          <div className="nav-group nav-left">
+            <Link to="/boutique" onClick={() => setMenuOpen(false)}>La boutique <ChevronDown size={13} /></Link>
+            <Link to="/atelier" onClick={() => setMenuOpen(false)}>L’atelier</Link>
+            <Link to="/#journal" onClick={() => setMenuOpen(false)}>Le journal</Link>
+          </div>
+          <div className="nav-group nav-right">
+            <Link to="/favoris" onClick={() => setMenuOpen(false)} className="nav-favorites">
+              <LotusIcon size={14} className={favorites.length > 0 ? 'nav-lotus-active' : ''} /> Favoris
+            </Link>
+            <Link to="/informations#contact" onClick={() => setMenuOpen(false)}>Me contacter</Link>
+            <Link to="/compte" onClick={() => setMenuOpen(false)} className="nav-account">Mon compte</Link>
+          </div>
         </nav>
         <div className="header-actions">
           <button className="icon-button desktop-only" aria-label="Mon compte" onClick={() => navigate('/compte')}><UserRound size={18} strokeWidth={1.6} /></button>

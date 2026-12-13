@@ -115,6 +115,7 @@ function HomePage() {
         </section>
 
         <section className="category-section section-pad" id="shop">
+          <img className="collection-deco-nenuphars" src="/story-nenuphars.webp" alt="" aria-hidden="true" />
           <div className="section-heading centered-heading">
             <span className="eyebrow">La collection</span>
             <h2>Des histoires à porter.<br /><em>Des pièces uniques, façonnées avec le cœur.</em></h2>
@@ -179,7 +180,6 @@ function HomePage() {
         </section>
 
         <section className="story-section" id="story">
-          <img className="story-deco story-deco-nenuphars" src="/story-nenuphars.webp" alt="" aria-hidden="true" />
           <div className="story-art">
             <div className="story-frame-wrap">
               <div className="story-photo-frame">

@@ -1150,3 +1150,12 @@ html { background: var(--forest-deep); }
 /* Carte « Boucles singulières » : cadrage sur la boucle portée */
 .feature-earrings img { object-position: 50% 47%; }
 @media (max-width: 820px) { .feature-earrings img { object-position: 50% 62%; } }
+
+/* ===== Section « Mon savoir-faire » (remplace « Mes inspirations ») ===== */
+.savoir-heading { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.savoir-heading h2 { margin: 0; }
+.savoir-card .journal-image { height: 260px; }
+.savoir-number { display: block; margin-top: 18px; color: var(--gold); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1; }
+.savoir-card h3 { margin: 10px 0 8px; font-size: 25px; font-weight: 500; line-height: 1.1; max-width: none; }
+.savoir-card p.savoir-text { display: block; color: #5d665e; font-size: 14px; letter-spacing: 0; text-transform: none; line-height: 1.6; max-width: 320px; }
+@media (max-width: 820px) { .savoir-card .journal-image { height: 220px; } }

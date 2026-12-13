@@ -33,10 +33,10 @@ const editorialImages = {
   pinkFlowers: 'https://images.pexels.com/photos/32103537/pexels-photo-32103537.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
 };
 
-const stories = [
-  { eyebrow: 'Carnet de création', title: 'Quand un bijou devient un héritage', image: editorialImages.pinkFlowers },
-  { eyebrow: 'Geste & matière', title: 'La lumière douce entre les pétales', image: editorialImages.pinkFlowers },
-  { eyebrow: 'Inspirée par le vivant', title: 'Une promenade au jardin doré', image: editorialImages.greenPortrait },
+const savoirFaire = [
+  { number: '01', title: 'Je choisis chaque perle', text: 'Une à une, pour leur forme, leur lumière et leur histoire.', image: '/savoir-faire-perles.webp', alt: 'Perles d’eau douce d’un collier ras-de-cou' },
+  { number: '02', title: 'Je façonne à la main', text: 'Fil enroulé, chaînes ajustées : chaque bijou prend le temps qu’il lui faut.', image: '/savoir-faire-faconnage.webp', alt: 'Améthyste enroulée de fil doré et médaillon de nacre' },
+  { number: '03', title: 'Je l’emballe pour vous', text: 'Un écrin soigné, prêt à offrir : l’emballage cadeau est offert.', image: '/savoir-faire-piece.webp', alt: 'Créoles dorées portées avec perles d’eau douce' },
 ];
 
 function BotanicalMark({ className = '' }: { className?: string }) {
@@ -202,9 +202,16 @@ function HomePage() {
         </section>
 
         <section className="journal-section section-pad" id="journal">
-          <div className="section-heading product-heading"><div><span className="eyebrow">Le carnet de l’atelier</span><h2>Mes <em>inspirations</em></h2></div><Link className="text-link" to="/atelier">Tout découvrir <ArrowUpRight size={16} /></Link></div>
+          <div className="section-heading savoir-heading"><span className="eyebrow">Mon savoir-faire</span><h2>De la perle à l’écrin, <em>tout passe par mes mains</em></h2></div>
           <div className="story-grid">
-            {stories.map((story) => <Link className="journal-card" to="/atelier" key={story.title}><div className="journal-image"><img src={story.image} alt={story.title} /></div><span className="journal-eyebrow">{story.eyebrow}</span><h3>{story.title}</h3><p>Lire dans le carnet <ArrowRight size={13} /></p></Link>)}
+            {savoirFaire.map((step) => (
+              <div className="journal-card savoir-card" key={step.number}>
+                <div className="journal-image"><img src={step.image} alt={step.alt} loading="lazy" /></div>
+                <span className="savoir-number">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p className="savoir-text">{step.text}</p>
+              </div>
+            ))}
           </div>
         </section>
 

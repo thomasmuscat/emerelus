@@ -67,7 +67,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <div className="nav-group nav-left">
             <Link to="/boutique" onClick={() => setMenuOpen(false)}>La boutique <ChevronDown size={13} /></Link>
             <Link to="/atelier" onClick={() => setMenuOpen(false)}>L’atelier</Link>
-            <Link to="/#journal" onClick={() => setMenuOpen(false)}>Le journal</Link>
+            <Link to="/#journal" onClick={() => setMenuOpen(false)}>Savoir-faire</Link>
           </div>
           <div className="nav-group nav-right">
             <Link to="/favoris" onClick={() => setMenuOpen(false)} className="nav-favorites">

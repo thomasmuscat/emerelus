@@ -101,10 +101,10 @@ function HomePage() {
           </div>
           <div className="hero-art">
             <img
-              src="https://i.imgur.com/gq7gc1Ch.jpeg"
-              srcSet="https://i.imgur.com/gq7gc1Cl.jpeg 640w, https://i.imgur.com/gq7gc1Ch.jpeg 1024w"
+              src="/hero-boucles-nacre-1280.webp"
+              srcSet="/hero-boucles-nacre-640.webp 640w, /hero-boucles-nacre-1280.webp 1280w"
               sizes="(max-width: 820px) 100vw, 50vw"
-              alt="Création de bijoux et perles de culture dans un univers végétal"
+              alt="Boucles d’oreilles créoles dorées avec médaillons de nacre, chaînettes et améthystes"
               decoding="async"
               {...({ fetchpriority: 'high' } as Record<string, string>)}
             />

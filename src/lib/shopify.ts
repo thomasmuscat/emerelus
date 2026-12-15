@@ -118,7 +118,7 @@ const PRODUCT_FIELDS = `
   productType
   tags
   priceRange { minVariantPrice { amount currencyCode } }
-  featuredImage { url altText }
+  featuredImage { url(transform: { maxWidth: 900 }) altText }
   variants(first: 50) {
     edges { node { id title availableForSale price { amount currencyCode } } }
   }
@@ -127,7 +127,7 @@ const PRODUCT_FIELDS = `
 const PRODUCT_DETAIL_FIELDS = `
   ${PRODUCT_FIELDS}
   descriptionHtml
-  images(first: 12) { edges { node { url altText } } }
+  images(first: 12) { edges { node { url(transform: { maxWidth: 1600 }) altText } } }
   options { name values }
 `;
 
@@ -171,8 +171,8 @@ export async function getCollections(): Promise<CollectionSummary[]> {
       collections(first: 25) {
         edges { node {
           id title handle description
-          image { url altText }
-          products(first: 100) { edges { node { id handle featuredImage { url altText } } } }
+          image { url(transform: { maxWidth: 900 }) altText }
+          products(first: 100) { edges { node { id handle featuredImage { url(transform: { maxWidth: 900 }) altText } } } }
         } }
       }
     }`,
@@ -265,7 +265,7 @@ const CART_FIELDS = `
         id
         title
         price { amount currencyCode }
-        product { title handle featuredImage { url altText } }
+        product { title handle featuredImage { url(transform: { maxWidth: 300 }) altText } }
       } }
     } }
   }

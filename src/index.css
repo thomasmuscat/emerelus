@@ -1432,3 +1432,12 @@ html { background: var(--forest-deep); }
 @media (max-width: 820px) {
   .product-gallery { width: 88%; margin-inline: auto; }
 }
+
+/* Logo illustré (couronne de feuillage et lotus) */
+.header-logo-img { display: block; height: 100px; width: auto; }
+.footer-logo { display: inline-block; }
+.footer-logo img { display: block; height: 130px; width: auto; margin-left: -8px; filter: brightness(.5) contrast(1.15); }
+@media (max-width: 820px) {
+  .header-logo-img { height: 62px; }
+  .footer-logo img { height: 110px; }
+}

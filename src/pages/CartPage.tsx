@@ -61,10 +61,11 @@ export default function CartPage() {
 
       <div className="cart-summary">
         <div className="cart-summary-row"><span>Sous-total</span><strong>{formatMoney(cart.subtotal)}</strong></div>
-        <p className="cart-summary-note">Livraison et emballage calculés à l’étape suivante.</p>
+        <p className="cart-summary-note">Frais de livraison affichés à l’étape suivante, offerts dès 150 €. Emballage cadeau offert.</p>
         <a className="button button-light checkout-button" href={cart.checkoutUrl}>
           Passer au paiement <ArrowRight size={15} />
         </a>
+        <p className="cart-terms">En passant commande, vous acceptez les <Link to="/cgv">conditions générales de vente</Link>.</p>
         <Link to="/boutique" className="text-link">Continuer mes achats</Link>
       </div>
     </div>

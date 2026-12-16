@@ -4,6 +4,17 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import { CartProvider } from '@/context/CartContext.tsx';
 import { FavoritesProvider } from '@/context/FavoritesContext.tsx';
+// Polices hébergées avec le site (aucune connexion à Google Fonts)
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/playfair-display/latin-400.css';
+import '@fontsource/playfair-display/latin-500.css';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-500.css';
+import '@fontsource/dm-sans/latin-600.css';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(

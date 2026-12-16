@@ -24,6 +24,11 @@ import NotificationSettingsPage from '@/pages/NotificationSettingsPage';
 import AdminNotificationsPage from '@/pages/AdminNotificationsPage';
 import PushDiagnosticsPage from '@/pages/PushDiagnosticsPage';
 import InformationsPage from '@/pages/InformationsPage';
+import MentionsLegalesPage from '@/pages/legal/MentionsLegalesPage';
+import CgvPage from '@/pages/legal/CgvPage';
+import ConfidentialitePage from '@/pages/legal/ConfidentialitePage';
+import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
+import RetractationPage from '@/pages/legal/RetractationPage';
 
 const editorialImages = {
   hero: 'https://imgur.com/YsyAZJO.jpeg',
@@ -240,6 +245,11 @@ function App() {
       <Route path="/admin/diagnostic" element={<Layout><PushDiagnosticsPage /></Layout>} />
       <Route path="/favoris" element={<Layout><FavoritesPage /></Layout>} />
       <Route path="/informations" element={<Layout><InformationsPage /></Layout>} />
+      <Route path="/mentions-legales" element={<Layout><MentionsLegalesPage /></Layout>} />
+      <Route path="/cgv" element={<Layout><CgvPage /></Layout>} />
+      <Route path="/confidentialite" element={<Layout><ConfidentialitePage /></Layout>} />
+      <Route path="/livraison-retours" element={<Layout><LivraisonRetoursPage /></Layout>} />
+      <Route path="/retractation" element={<Layout><RetractationPage /></Layout>} />
       <Route path="*" element={<Layout>
         <div className="shop-page cart-empty">
           <h1>Page <em>introuvable</em></h1>

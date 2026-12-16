@@ -1,4 +1,5 @@
 import { Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL, POLICY_LINKS, SOCIAL_LINKS } from '@/lib/links';
 
 export default function InformationsPage() {
@@ -16,9 +17,9 @@ export default function InformationsPage() {
           <h2>Une commande <em>soignée</em></h2>
           <p>La livraison est offerte dès 150 € d’achat, et l’emballage cadeau est offert. Chaque création est préparée à la main avant son départ de l’atelier.</p>
           <p>
-            <a className="text-link" href={POLICY_LINKS.shipping}>Conditions de livraison</a>
+            <Link className="text-link" to={POLICY_LINKS.shipping}>Conditions de livraison</Link>
             <span className="info-sep" />
-            <a className="text-link" href={POLICY_LINKS.refund}>Conditions de retour</a>
+            <Link className="text-link" to={POLICY_LINKS.refund}>Conditions de retour</Link>
           </p>
         </section>
 
@@ -61,9 +62,9 @@ export default function InformationsPage() {
             </p>
           )}
           <p>
-            <a className="text-link" href={POLICY_LINKS.privacy}>Confidentialité</a>
+            <Link className="text-link" to={POLICY_LINKS.privacy}>Confidentialité</Link>
             <span className="info-sep" />
-            <a className="text-link" href={POLICY_LINKS.terms}>Conditions</a>
+            <Link className="text-link" to={POLICY_LINKS.terms}>Conditions générales de vente</Link><span className="info-sep" /><Link className="text-link" to={POLICY_LINKS.legal}>Mentions légales</Link>
           </p>
         </section>
       </div>

@@ -85,6 +85,7 @@ export default function ProductPage() {
           <span className="eyebrow">{product.productType || 'Création de l’atelier'}</span>
           <h1>{product.title}</h1>
           <strong className="product-detail-price">{formatMoney(selectedVariant?.price ?? product.price)}</strong>
+          <span className="product-detail-tax">Prix TTC, TVA non applicable · <Link to="/livraison-retours">Frais de livraison</Link> en sus, offerts dès 150 €</span>
 
           {product.options.filter((option) => option.name !== 'Title' && option.values.length > 1).map((option) => {
             const variantsForOption = product.variants;

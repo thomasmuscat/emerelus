@@ -13,13 +13,12 @@ export const SOCIAL_LINKS = {
 // Adresse de la fonction qui enregistre les inscriptions à la newsletter.
 export const NEWSLETTER_ENDPOINT = 'https://tahouawiowhzoswwpfwo.supabase.co/functions/v1/newsletter-subscribe';
 
-// Pages légales gérées dans Shopify (Paramètres > Politiques).
-const STORE_DOMAIN = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN as string | undefined;
-const policy = (slug: string, fallback: string) => (STORE_DOMAIN ? `https://${STORE_DOMAIN}/policies/${slug}` : fallback);
-
+// Pages légales du site (leur contenu se règle dans src/lib/legal.ts).
 export const POLICY_LINKS = {
-  shipping: policy('shipping-policy', '/informations#livraison'),
-  refund: policy('refund-policy', '/informations#livraison'),
-  privacy: policy('privacy-policy', '/informations#contact'),
-  terms: policy('terms-of-service', '/informations#contact'),
+  legal: '/mentions-legales',
+  terms: '/cgv',
+  shipping: '/livraison-retours',
+  refund: '/livraison-retours#retours',
+  withdrawal: '/retractation',
+  privacy: '/confidentialite',
 };

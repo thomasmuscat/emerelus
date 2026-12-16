@@ -73,8 +73,9 @@ export default function CartDrawer() {
             </div>
             <footer className="cart-drawer-footer">
               <div className="cart-drawer-subtotal"><span>Sous-total</span><strong>{cart ? formatMoney(cart.subtotal) : ''}</strong></div>
-              <p>Livraison et emballage calculés à l’étape suivante.</p>
+              <p>Frais de livraison affichés à l’étape suivante, offerts dès 150 €. Emballage cadeau offert.</p>
               <a className="button push-cta" href={cart?.checkoutUrl}>Passer au paiement <ArrowRight size={15} /></a>
+              <p className="cart-terms">En passant commande, vous acceptez les <Link to="/cgv" onClick={closeDrawer}>conditions générales de vente</Link>.</p>
               <Link to="/panier" className="cart-drawer-link" onClick={closeDrawer}>Voir le panier</Link>
             </footer>
           </>

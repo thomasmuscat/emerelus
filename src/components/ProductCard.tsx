@@ -30,7 +30,7 @@ export function ProductCard({ product, tone }: { product: ShopProduct; tone?: st
       <div className={`product-image ${tone ?? TONES[product.title.length % TONES.length]}`}>
         <Link to={`/produits/${product.handle}`} className="product-image-link" aria-label={product.title}>
           {image
-            ? <img src={image.url} alt={image.altText ?? product.title} loading="lazy" />
+            ? <img src={image.url} alt={image.altText ?? product.title} loading="lazy" decoding="async" />
             : <span className="product-image-placeholder" />}
         </Link>
         <button

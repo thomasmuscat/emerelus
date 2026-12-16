@@ -775,14 +775,6 @@ background-repeat: no-repeat; color: #f5f4de; position: relative; isolation: iso
   .main-nav a.nav-account { display: inline-flex; }
 }
 
-/* Image du héros : version floue affichée tout de suite, avant l'arrivée de la photo */
-.hero-art::before {
-  content: '';
-  position: absolute;
-  inset: -30px;
-  background: url('https://i.imgur.com/gq7gc1Cm.jpeg') center / cover no-repeat;
-  filter: blur(24px);
-}
 .hero-art img { position: relative; }
 
 /* Newsletter du pied de page */

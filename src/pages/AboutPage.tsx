@@ -71,10 +71,10 @@ export default function AboutPage() {
           <Link className="button button-light" to="/boutique">Découvrir les créations <ArrowRight size={15} /></Link>
         </div>
         <div className="about-evolution-gallery">
-          <img src="/IMG_5653.jpeg" alt="Collier en perles de culture fait main" />
-          <img src="/IMG_5670.jpeg" alt="Bague faite main de l’atelier" />
-          <img src="/IMG_5668.jpeg" alt="Créoles artisanales de l’atelier" />
-          <img src="/IMG_5693.jpeg" alt="Détail d’une création en perles" />
+          <img src="/IMG_5653.webp" loading="lazy" decoding="async" alt="Collier en perles de culture fait main" />
+          <img src="/IMG_5670.webp" loading="lazy" decoding="async" alt="Bague faite main de l’atelier" />
+          <img src="/IMG_5668.webp" loading="lazy" decoding="async" alt="Créoles artisanales de l’atelier" />
+          <img src="/IMG_5693.webp" loading="lazy" decoding="async" alt="Détail d’une création en perles" />
         </div>
       </section>
 
@@ -96,7 +96,7 @@ export default function AboutPage() {
 
       <section className="about-atelier">
         <div className="about-atelier-photos">
-          <img src="/IMG_6115.jpeg" alt="Création en perles de culture de l’atelier" />
+          <img src="/IMG_6115.webp" loading="lazy" decoding="async" alt="Création en perles de culture de l’atelier" />
           <img src="https://images.pexels.com/photos/35907399/pexels-photo-35907399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="L’atelier au quotidien" />
         </div>
         <div className="about-atelier-copy">

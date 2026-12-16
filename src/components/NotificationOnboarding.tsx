@@ -173,9 +173,15 @@ export function NotificationOnboarding() {
       setPopupVisible(true);
       return;
     }
-    const update = () => {
+    // Une seule mesure par image affichée, pour ne pas ralentir le défilement
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
       const top = element.getBoundingClientRect().top;
       setPopupVisible(top > window.innerHeight - 70);
+    };
+    const update = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -186,6 +192,7 @@ export function NotificationOnboarding() {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
       observer?.disconnect();
+      if (frame) cancelAnimationFrame(frame);
     };
   }, [location.pathname, checked]);
 

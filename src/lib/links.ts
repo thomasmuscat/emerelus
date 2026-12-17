@@ -1,7 +1,7 @@
 // Réglages de contact et de liens du site : tout se modifie ici, à un seul endroit.
 
 // Adresse e-mail affichée sur le site (page « M'écrire », pied de page, page Informations).
-export const CONTACT_EMAIL = 'contact@emeryls.com';
+export const CONTACT_EMAIL = 'contact@emerelys.fr';
 
 // Réseaux sociaux : colle l'adresse complète de ta page entre les guillemets.
 // Tant que c'est vide (''), l'icône n'apparaît pas sur le site.

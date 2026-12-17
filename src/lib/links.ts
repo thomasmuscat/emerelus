@@ -22,3 +22,6 @@ export const POLICY_LINKS = {
   withdrawal: '/retractation',
   privacy: '/confidentialite',
 };
+// Numéro WhatsApp professionnel pour les demandes sur mesure, au format international
+// sans « + » ni espaces (ex. '33612345678' pour 06 12 34 56 78). Vide : le bouton WhatsApp est masqué.
+export const WHATSAPP_NUMBER = '';

@@ -29,11 +29,11 @@ import CgvPage from '@/pages/legal/CgvPage';
 import ConfidentialitePage from '@/pages/legal/ConfidentialitePage';
 import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
 import RetractationPage from '@/pages/legal/RetractationPage';
+import SurMesurePage from '@/pages/SurMesurePage';
 
 const editorialImages = {
   hero: 'https://imgur.com/YsyAZJO.jpeg',
   necklace: '/collier-ceremonie.webp',
-  earrings: '/boucles-singulieres.webp',
   greenPortrait: 'https://images.pexels.com/photos/35907399/pexels-photo-35907399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   pinkFlowers: 'https://images.pexels.com/photos/32103537/pexels-photo-32103537.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
 };
@@ -170,10 +170,10 @@ function HomePage() {
             <div className="feature-overlay" />
             <div className="feature-content"><span className="eyebrow light-eyebrow">Pour les jours précieux</span><h2>Colliers<br /><em>de cérémonie</em></h2><span className="feature-link">Découvrir la sélection <ArrowRight size={15} /></span></div>
           </Link>
-          <Link className="feature-card feature-earrings" to="/boutique">
-            <img src={editorialImages.earrings} alt="Créoles dorées portées, avec perle baroque rose, perles d’eau douce et longues chaînettes" />
+          <Link className="feature-card feature-custom" to="/sur-mesure">
+            <img src="/sur-mesure-nacre.webp" alt="Gros plan d’une créole en nacre façonnée à la main, fil doré enroulé autour d’une améthyste" loading="lazy" decoding="async" />
             <div className="feature-overlay" />
-            <div className="feature-content"><span className="eyebrow light-eyebrow">Des détails qui parlent</span><h2>Boucles<br /><em>singulières</em></h2><span className="feature-link">Voir les boucles <ArrowRight size={15} /></span></div>
+            <div className="feature-content"><span className="eyebrow light-eyebrow">Imaginé rien que pour vous</span><h2>Vos bijoux<br /><em>sur mesure</em></h2><p className="feature-text">Un mariage, une cérémonie, un cadeau qui a du sens : racontez-moi votre projet, je vous réponds avec un devis.</p><span className="feature-link">Raconter mon projet <ArrowRight size={15} /></span></div>
           </Link>
         </section>
 
@@ -250,6 +250,7 @@ function App() {
       <Route path="/confidentialite" element={<Layout><ConfidentialitePage /></Layout>} />
       <Route path="/livraison-retours" element={<Layout><LivraisonRetoursPage /></Layout>} />
       <Route path="/retractation" element={<Layout><RetractationPage /></Layout>} />
+      <Route path="/sur-mesure" element={<Layout><SurMesurePage /></Layout>} />
       <Route path="*" element={<Layout>
         <div className="shop-page cart-empty">
           <h1>Page <em>introuvable</em></h1>

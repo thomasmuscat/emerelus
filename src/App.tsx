@@ -30,6 +30,7 @@ import ConfidentialitePage from '@/pages/legal/ConfidentialitePage';
 import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
 import RetractationPage from '@/pages/legal/RetractationPage';
 import SurMesurePage from '@/pages/SurMesurePage';
+import StoryAnnotated from '@/components/StoryAnnotated';
 
 const editorialImages = {
   hero: 'https://imgur.com/YsyAZJO.jpeg',
@@ -186,16 +187,7 @@ function HomePage() {
 
         <section className="story-section" id="story">
           <div className="story-art">
-            <div className="story-frame-wrap">
-              <div className="story-photo-frame">
-                <img
-                  className="story-photo"
-                  src="https://imgur.com/lMilmcF.jpeg"
-                  alt="L'atelier de création de bijoux"
-                />
-                <img className="story-cadre" src="/story-cadre.webp" alt="" aria-hidden="true" />
-              </div>
-            </div>
+            <StoryAnnotated />
           </div>
           <div className="story-copy"><span className="eyebrow light-eyebrow">L’histoire de l’atelier</span><h2>Des bijoux nés de mes mains</h2><p>Je crée chaque pièce en petite série ou en exemplaire unique, avec le temps nécessaire pour choisir les matières et révéler leur personnalité.</p><p>Les véritables perles de culture sont au cœur de mon travail : chacune possède sa forme, sa lumière et son histoire.</p><Link className="button button-light" to="/atelier">Découvrir mon univers <ArrowRight size={15} /></Link></div>
         </section>

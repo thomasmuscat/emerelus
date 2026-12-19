@@ -1,6 +1,8 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-const FAVORITES_STORAGE_KEY = 'emeryls_favorites';
+const FAVORITES_STORAGE_KEY = 'emerelys_favorites';
+// Ancien nom (faute de frappe) : relu une fois pour ne pas perdre les favoris déjà enregistrés.
+const LEGACY_FAVORITES_STORAGE_KEY = 'emeryls_favorites';
 
 type FavoritesContextValue = {
   favorites: string[];
@@ -13,7 +15,7 @@ const FavoritesContext = createContext<FavoritesContextValue | null>(null);
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
-      const saved = window.localStorage.getItem(FAVORITES_STORAGE_KEY);
+      const saved = window.localStorage.getItem(FAVORITES_STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_FAVORITES_STORAGE_KEY);
       return saved ? (JSON.parse(saved) as string[]) : [];
     } catch {
       return [];
@@ -22,6 +24,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
+    window.localStorage.removeItem(LEGACY_FAVORITES_STORAGE_KEY);
   }, [favorites]);
 
   const isFavorite = useCallback((handle: string) => favorites.includes(handle), [favorites]);

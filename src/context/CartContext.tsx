@@ -1,7 +1,9 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { addCartLines, CartData, createCart, fetchCart, removeCartLine, updateCartLine } from '@/lib/shopify';
 
-const CART_STORAGE_KEY = 'emeryls_shopify_cart_id';
+const CART_STORAGE_KEY = 'emerelys_shopify_cart_id';
+// Ancien nom (faute de frappe) : relu une fois pour ne pas perdre les paniers en cours.
+const LEGACY_CART_STORAGE_KEY = 'emeryls_shopify_cart_id';
 
 type CartContextValue = {
   cart: CartData | null;
@@ -29,7 +31,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    const savedCartId = window.localStorage.getItem(CART_STORAGE_KEY);
+    const savedCartId = window.localStorage.getItem(CART_STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_CART_STORAGE_KEY);
+    window.localStorage.removeItem(LEGACY_CART_STORAGE_KEY);
+    if (savedCartId) window.localStorage.setItem(CART_STORAGE_KEY, savedCartId);
     if (!savedCartId) {
       setStatus('ready');
       return;

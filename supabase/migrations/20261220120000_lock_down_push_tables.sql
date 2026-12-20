@@ -13,6 +13,22 @@
     protégée par le secret ADMIN_PASSWORD (clé de service, hors RLS).
 */
 
+CREATE TABLE IF NOT EXISTS push_subscribers (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  push_token text UNIQUE NOT NULL,
+  onesignal_user_id text,
+  platform text,
+  browser text,
+  locale text,
+  is_active boolean NOT NULL DEFAULT true,
+  email text,
+  shopify_customer_id text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE push_subscribers ENABLE ROW LEVEL SECURITY;
+INSERT INTO notification_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+
 DROP POLICY IF EXISTS "Anyone can insert own subscription" ON push_subscribers;
 DROP POLICY IF EXISTS "Anyone can read subscriptions" ON push_subscribers;
 DROP POLICY IF EXISTS "Anyone can update own subscription" ON push_subscribers;

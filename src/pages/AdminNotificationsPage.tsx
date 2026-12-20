@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, BellRing, Loader2, Lock, Send, ShieldCheck, Unlock, Users, Wrench } from 'lucide-react';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabaseConfig';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const EDGE_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/notify-new-product`;
 
 type LogEntry = {

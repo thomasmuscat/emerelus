@@ -10,63 +10,28 @@ export type SubscriberPayload = {
   isActive: boolean;
 };
 
-async function supabaseRequest(path: string, method: string, body?: unknown): Promise<any> {
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-    method,
+/**
+ * Enregistre ou met à jour l'abonnement de cet appareil.
+ * Passe par une fonction de la base : le site n'a plus accès directement à la liste des abonnés.
+ */
+export async function upsertSubscriber(payload: SubscriberPayload): Promise<void> {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/upsert_push_subscriber`, {
+    method: 'POST',
     headers: {
       'apikey': SUPABASE_ANON_KEY,
       'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
       'Content-Type': 'application/json',
-      'Prefer': 'return=representation',
     },
-    body: body ? JSON.stringify(body) : undefined,
+    body: JSON.stringify({
+      p_push_token: payload.pushToken,
+      p_onesignal_user_id: payload.oneSignalUserId ?? null,
+      p_platform: payload.platform,
+      p_browser: payload.browser,
+      p_locale: payload.locale,
+      p_is_active: payload.isActive,
+    }),
   });
   if (!response.ok) {
     throw new Error(`Supabase request failed (${response.status})`);
   }
-  const json = await response.json();
-  return Array.isArray(json) ? json[0] : json;
-}
-
-export async function upsertSubscriber(payload: SubscriberPayload) {
-  const existing = await supabaseRequest(
-    `push_subscribers?push_token=eq.${encodeURIComponent(payload.pushToken)}&select=id`,
-    'GET'
-  );
-  if (existing?.id) {
-    return supabaseRequest(
-      `push_subscribers?push_token=eq.${encodeURIComponent(payload.pushToken)}`,
-      'PATCH',
-      {
-        onesignal_user_id: payload.oneSignalUserId ?? null,
-        platform: payload.platform,
-        browser: payload.browser,
-        locale: payload.locale,
-        is_active: payload.isActive,
-        updated_at: new Date().toISOString(),
-      }
-    );
-  }
-  return supabaseRequest('push_subscribers', 'POST', {
-    push_token: payload.pushToken,
-    onesignal_user_id: payload.oneSignalUserId ?? null,
-    platform: payload.platform,
-    browser: payload.browser,
-    locale: payload.locale,
-    is_active: payload.isActive,
-  });
-}
-
-export async function getSubscriberByToken(pushToken: string) {
-  return supabaseRequest(
-    `push_subscribers?push_token=eq.${encodeURIComponent(pushToken)}&select=*`,
-    'GET'
-  );
-}
-
-export async function setSubscriberActive(pushToken: string, isActive: boolean) {
-  return supabaseRequest(`push_subscribers?push_token=eq.${encodeURIComponent(pushToken)}`, 'PATCH', {
-    is_active: isActive,
-    updated_at: new Date().toISOString(),
-  });
 }

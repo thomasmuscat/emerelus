@@ -84,7 +84,6 @@ export const LEGAL = {
 
   // ── Prestataires qui traitent des données (politique de confidentialité) ──
   providers: {
-    newsletter: '',               // Outil d'envoi de la newsletter (ex. 'Brevo', 'Resend')
   },
 };
 

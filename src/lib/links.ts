@@ -10,8 +10,6 @@ export const SOCIAL_LINKS = {
   facebook: '',
 };
 
-// Adresse de la fonction qui enregistre les inscriptions à la newsletter.
-export const NEWSLETTER_ENDPOINT = 'https://tahouawiowhzoswwpfwo.supabase.co/functions/v1/newsletter-subscribe';
 
 // Pages légales du site (leur contenu se règle dans src/lib/legal.ts).
 export const POLICY_LINKS = {

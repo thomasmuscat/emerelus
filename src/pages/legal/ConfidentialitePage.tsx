@@ -23,12 +23,6 @@ const rows: Row[] = [
     keep: 'Jusqu’à la suppression du compte, ou 3 ans sans connexion',
   },
   {
-    what: 'Envoyer la newsletter',
-    data: 'Adresse e-mail, date d’inscription',
-    basis: 'Consentement',
-    keep: 'Jusqu’à la désinscription, ou 3 ans sans ouverture',
-  },
-  {
     what: 'Envoyer les notifications de nouvelles créations',
     data: 'Identifiant d’abonnement du navigateur, type d’appareil, navigateur, langue',
     basis: 'Consentement (autorisation donnée dans le navigateur)',
@@ -80,7 +74,7 @@ export default function ConfidentialitePage() {
         </div>
         <p>
           Les champs nécessaires à la commande sont indiqués comme obligatoires : sans eux, la commande ne peut pas être traitée.
-          {' '}L’inscription à la newsletter et aux notifications est facultative.
+          {' '}L’inscription aux notifications est facultative.
         </p>
       </LegalSection>
 
@@ -91,7 +85,6 @@ export default function ConfidentialitePage() {
           <li><strong>les transporteurs</strong> (<Fill value={LEGAL.shipping.carriers} label="transporteurs" />) : nom, adresse et téléphone, pour livrer le colis ;</li>
           <li><strong>Supabase</strong> : hébergement des factures et des abonnements aux notifications ;</li>
           <li><strong>OneSignal</strong> : envoi des notifications ;</li>
-          <li><strong><Fill value={LEGAL.providers.newsletter} label="outil de newsletter" /></strong> : envoi de la newsletter ;</li>
           <li><strong>Resend</strong> : envoi des factures par e-mail ;</li>
           <li><strong>{LEGAL.siteHost.name}</strong> : hébergement du site.</li>
         </ul>
@@ -110,7 +103,7 @@ export default function ConfidentialitePage() {
         </p>
         <p>
           Écrivez à <a className="text-link" href={`mailto:${mail}`}>{mail}</a> : une réponse vous est apportée dans un délai d’un mois.
-          {' '}Chaque newsletter contient un lien de désinscription, et les notifications se désactivent depuis la page Notifications ou les réglages
+          {' '}Les notifications se désactivent depuis la page Notifications ou les réglages
           {' '}de votre navigateur. Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL
           {' '}(www.cnil.fr).
         </p>

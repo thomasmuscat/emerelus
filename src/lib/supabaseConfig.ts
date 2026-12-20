@@ -1,5 +1,5 @@
 /**
- * Projet Supabase « emerelys-notifs » (notifications OneSignal et newsletter).
+ * Projet Supabase « emerelys-notifs » (notifications OneSignal).
  * Ces deux valeurs sont publiques par nature (clé « anon ») : la sécurité repose sur
  * les règles d'accès de la base et sur la fonction notify-new-product.
  */

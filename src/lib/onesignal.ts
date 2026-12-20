@@ -114,11 +114,18 @@ export async function requestPushSubscription(): Promise<ActivationResult> {
     return { ok: false, reason: 'service-unavailable', detail: 'SDK non chargé' };
   }
 
+  // Si OneSignal a refusé de démarrer (ex. adresse du site différente de celle
+  // enregistrée chez OneSignal), on le dit tout de suite au lieu de tourner à l'infini.
+  const initError = (window as unknown as { __oneSignalInitError?: string }).__oneSignalInitError;
+  if (initError) {
+    return { ok: false, reason: 'service-error', detail: initError };
+  }
+
   try {
     // 1) Demande d'autorisation iPhone : c'est le PREMIER appel après le clic,
     //    pour rester dans le « geste utilisateur » exigé par Apple.
     if (Notification.permission !== 'granted') {
-      await oneSignal.Notifications.requestPermission();
+      await withTimeout(Promise.resolve(oneSignal.Notifications.requestPermission()), 60000);
     }
     // 2) Inscription chez OneSignal (création de l'abonnement).
     await withTimeout(Promise.resolve(oneSignal.User.PushSubscription.optIn()), 30000);

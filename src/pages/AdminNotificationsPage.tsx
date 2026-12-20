@@ -90,7 +90,7 @@ export default function AdminNotificationsPage() {
     setTestResult(null);
     try {
       const data = await adminRequest('test', password, { title: testTitle, text: testBody });
-      setTestResult(`Notification envoyée à ${data.recipients ?? 0} abonnée(s).`);
+      setTestResult(data.recipients ? `Notification envoyée à ${data.recipients} abonné(s).` : 'Notification envoyée à tes abonnés.');
       loadData();
     } catch (cause) {
       setTestResult(cause instanceof Error ? cause.message : 'Erreur inconnue.');
@@ -194,7 +194,7 @@ export default function AdminNotificationsPage() {
               <div>
                 <strong>{log.title}</strong>
                 <small>{log.body}</small>
-                <small>{new Date(log.created_at).toLocaleString('fr-FR')} — {log.sent_count} destinataire(s) — {log.is_test ? 'Test' : 'Automatique'}</small>
+                <small>{new Date(log.created_at).toLocaleString('fr-FR')} — {log.error_message ? 'échec' : log.sent_count ? `${log.sent_count} destinataire(s)` : 'envoyée'} — {log.is_test ? 'Test' : 'Automatique'}</small>
               </div>
               {log.error_message && <span className="admin-log-error">{log.error_message}</span>}
             </div>

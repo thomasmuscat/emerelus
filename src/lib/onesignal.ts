@@ -1,5 +1,6 @@
 import { detectEnvironment } from '@/lib/pwa';
 import { upsertSubscriber } from '@/lib/subscribers';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabaseConfig';
 
 declare global {
   interface Window {
@@ -13,8 +14,8 @@ let initPromise: Promise<any> | null = null;
 
 async function fetchAppId(): Promise<string | null> {
   if (cachedAppId) return cachedAppId;
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+  const supabaseUrl = SUPABASE_URL;
+  const supabaseKey = SUPABASE_ANON_KEY;
   if (!supabaseUrl || !supabaseKey) return null;
   try {
     const response = await fetch(`${supabaseUrl}/functions/v1/notify-new-product`, {

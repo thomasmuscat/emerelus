@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, BellRing, Loader2, Lock, Send, ShieldCheck, Unlock, Users, Wrench } from 'lucide-react';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabaseConfig';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const EDGE_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/notify-new-product`;
 
 type LogEntry = {
@@ -17,26 +16,32 @@ type LogEntry = {
   created_at: string;
 };
 
-async function supabaseRequest(path: string, method: string, body?: unknown) {
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-    method,
+class AdminError extends Error {
+  constructor(message: string, public status: number) { super(message); }
+}
+
+/** Appelle la fonction serveur ; le mot de passe est vérifié côté serveur, jamais dans le site. */
+async function adminRequest(action: string, password: string, body?: unknown) {
+  const response = await fetch(`${EDGE_FUNCTION_URL}?action=${action}`, {
+    method: 'POST',
     headers: {
       'apikey': SUPABASE_ANON_KEY,
       'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
       'Content-Type': 'application/json',
-      'Prefer': 'return=representation',
+      'X-Admin-Password': password,
     },
-    body: body ? JSON.stringify(body) : undefined,
+    body: JSON.stringify(body ?? {}),
   });
-  if (!response.ok) throw new Error(`Erreur ${response.status}`);
-  const json = await response.json();
-  return Array.isArray(json) ? json : [json];
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new AdminError(data.error || `Erreur ${response.status}`, response.status);
+  return data;
 }
 
 export default function AdminNotificationsPage() {
   const [unlocked, setUnlocked] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
   const [subscriberCount, setSubscriberCount] = useState<number | null>(null);
   const [logs, setLogs] = useState<LogEntry[] | null>(null);
   const [autoEnabled, setAutoEnabled] = useState<boolean | null>(null);
@@ -45,53 +50,46 @@ export default function AdminNotificationsPage() {
   const [testTitle, setTestTitle] = useState('Une nouvelle création vient d’arriver ! ✨');
   const [testBody, setTestBody] = useState('Découvrez notre nouveau bijou, disponible dès maintenant sur la boutique.');
 
-  const loadData = async () => {
+  const loadData = async (pwd = password): Promise<boolean> => {
     try {
-      const [{ length: subCount }, logRows, settingsRows] = await Promise.all([
-        supabaseRequest('push_subscribers?is_active=eq.true&select=push_token', 'GET'),
-        supabaseRequest('push_notification_log?select=*&order=created_at.desc&limit=20', 'GET'),
-        supabaseRequest('notification_settings?id=eq.1&select=auto_new_product', 'GET'),
-      ]);
-      setSubscriberCount(subCount);
-      setLogs(logRows as LogEntry[]);
-      setAutoEnabled(settingsRows[0]?.auto_new_product ?? true);
-    } catch {
-      setError('Impossible de charger les données. Vérifiez la connexion.');
+      const data = await adminRequest('stats', pwd);
+      setSubscriberCount(data.subscriberCount ?? 0);
+      setLogs((data.logs ?? []) as LogEntry[]);
+      setAutoEnabled(data.autoNewProduct ?? true);
+      setError(null);
+      return true;
+    } catch (cause) {
+      if (cause instanceof AdminError && cause.status === 401) setError('Mot de passe incorrect.');
+      else setError(cause instanceof Error ? cause.message : 'Impossible de charger les données. Vérifiez la connexion.');
+      return false;
     }
   };
 
-  useEffect(() => {
-    if (unlocked) loadData();
-  }, [unlocked]);
-
-  const handleLogin = (event: React.FormEvent) => {
+  const handleLogin = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (password === 'emerelys-admin') {
-      setUnlocked(true);
-      setError(null);
-    } else {
-      setError('Mot de passe incorrect.');
-    }
+    if (!password || checking) return;
+    setChecking(true);
+    const ok = await loadData(password);
+    setChecking(false);
+    if (ok) setUnlocked(true);
   };
 
   const toggleAuto = async () => {
     if (autoEnabled === null) return;
     const next = !autoEnabled;
-    setAutoEnabled(next);
-    await supabaseRequest('notification_settings?id=eq.1', 'PATCH', { auto_new_product: next, updated_at: new Date().toISOString() });
+    try {
+      const data = await adminRequest('toggle', password, { enabled: next });
+      setAutoEnabled(data.autoNewProduct ?? next);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Le réglage n’a pas pu être enregistré.');
+    }
   };
 
   const sendTest = async () => {
     setSendingTest(true);
     setTestResult(null);
     try {
-      const response = await fetch(`${EDGE_FUNCTION_URL}?test=1`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: testTitle, text: testBody }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || `Erreur ${response.status}`);
+      const data = await adminRequest('test', password, { title: testTitle, text: testBody });
       setTestResult(`Notification envoyée à ${data.recipients ?? 0} abonnée(s).`);
       loadData();
     } catch (cause) {
@@ -117,7 +115,7 @@ export default function AdminNotificationsPage() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
-          <button className="button button-light" type="submit">Déverrouiller</button>
+          <button className="button button-light" type="submit" disabled={checking}>{checking ? <Loader2 size={15} className="spinner" /> : null} Déverrouiller</button>
           {error && <p className="shop-error">{error}</p>}
         </form>
       </div>
@@ -178,6 +176,7 @@ export default function AdminNotificationsPage() {
         <button className="button button-light" onClick={toggleAuto} disabled={autoEnabled === null}>
           {autoEnabled ? <><Unlock size={14} /> Automatique activé — désactiver</> : <><ShieldCheck size={14} /> Automatique désactivé — activer</>}
         </button>
+        {error && <p className="shop-error">{error}</p>}
       </div>
 
       <div className="admin-section">

@@ -3,11 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { CollectionSummary, getCollection, ShopProduct } from '@/lib/shopify';
 import { ProductCard } from '@/components/ProductCard';
+import { shortDescription, usePageMeta } from '@/lib/seo';
 
 export default function CollectionPage() {
   const { handle } = useParams<{ handle: string }>();
   const [result, setResult] = useState<{ collection: CollectionSummary; products: ShopProduct[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  usePageMeta(result ? { title: `${result.collection.title} — collection | Emerelys`, description: shortDescription(result.collection.description) } : null);
 
   useEffect(() => {
     let cancelled = false;

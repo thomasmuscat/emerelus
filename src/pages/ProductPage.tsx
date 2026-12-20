@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Check, Leaf, Package, ShieldCheck } from 'lucide-react';
 import { formatMoney, getProduct, ProductDetail } from '@/lib/shopify';
 import { useCart } from '@/context/CartContext';
+import { shortDescription, usePageMeta } from '@/lib/seo';
 
 export default function ProductPage() {
   const { handle } = useParams<{ handle: string }>();
@@ -13,6 +14,7 @@ export default function ProductPage() {
   const [added, setAdded] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
+  usePageMeta(product ? { title: `${product.title} | Emerelys`, description: shortDescription(product.description) } : null);
 
   useEffect(() => {
     let cancelled = false;

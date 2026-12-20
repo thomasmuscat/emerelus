@@ -30,6 +30,7 @@ import ConfidentialitePage from '@/pages/legal/ConfidentialitePage';
 import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
 import RetractationPage from '@/pages/legal/RetractationPage';
 import SurMesurePage from '@/pages/SurMesurePage';
+import { applyPageMeta, NOT_FOUND_META, ROUTE_META } from '@/lib/seo';
 
 const editorialImages = {
   hero: 'https://imgur.com/YsyAZJO.jpeg',
@@ -53,6 +54,16 @@ function BotanicalMark({ className = '' }: { className?: string }) {
 }
 
 // Remonte en haut à chaque changement de page, et descend jusqu'à l'ancre (#...) quand il y en a une.
+function RouteMeta() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    if (path.startsWith('/produits/') || path.startsWith('/collections/')) return;
+    applyPageMeta(ROUTE_META[path] ?? NOT_FOUND_META);
+  }, [pathname]);
+  return null;
+}
+
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -228,6 +239,7 @@ function App() {
     <>
       <NotificationOnboarding />
       <ScrollManager />
+      <RouteMeta />
       
       <Routes>
       <Route path="/" element={<HomePage />} />

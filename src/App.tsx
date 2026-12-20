@@ -30,7 +30,6 @@ import ConfidentialitePage from '@/pages/legal/ConfidentialitePage';
 import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
 import RetractationPage from '@/pages/legal/RetractationPage';
 import SurMesurePage from '@/pages/SurMesurePage';
-import StoryAnnotated from '@/components/StoryAnnotated';
 
 const editorialImages = {
   hero: 'https://imgur.com/YsyAZJO.jpeg',
@@ -185,11 +184,18 @@ function HomePage() {
           <div><Mail size={17} /><span><strong>Une question ?</strong><small>Écrivez-moi, je serai ravie de vous répondre.</small></span></div>
         </section>
 
-        <section className="story-section" id="story">
-          <div className="story-art">
-            <StoryAnnotated />
+        <section className="story-section story-mosaic" id="story">
+          <div className="story-mosaic-copy">
+            <span className="eyebrow">L’histoire de l’atelier</span>
+            <h2>Des bijoux nés de mes mains</h2>
+            <p>Je crée chaque pièce en petite série ou en exemplaire unique, avec le temps nécessaire pour choisir les matières et révéler leur personnalité. Les véritables perles de culture sont au cœur de mon travail : chacune possède sa forme, sa lumière et son histoire.</p>
+            <Link className="button button-light" to="/atelier">Découvrir mon univers <ArrowRight size={15} /></Link>
           </div>
-          <div className="story-copy"><span className="eyebrow light-eyebrow">L’histoire de l’atelier</span><h2>Des bijoux nés de mes mains</h2><p>Je crée chaque pièce en petite série ou en exemplaire unique, avec le temps nécessaire pour choisir les matières et révéler leur personnalité.</p><p>Les véritables perles de culture sont au cœur de mon travail : chacune possède sa forme, sa lumière et son histoire.</p><Link className="button button-light" to="/atelier">Découvrir mon univers <ArrowRight size={15} /></Link></div>
+          <div className="story-mosaic-photos">
+            <img className="story-mosaic-detail" src="/sur-mesure-nacre.webp" alt="Gros plan d’une créole en nacre façonnée à la main" loading="lazy" decoding="async" />
+            <img className="story-mosaic-main" src="/story-portee.webp" alt="Boucle d’oreille portée : créole dorée, disque de nacre, perles de culture et chaînes" loading="lazy" decoding="async" />
+            <img className="story-mosaic-light" src="/IMG_5693.webp" alt="Boucles d’oreilles dorées à chaînettes et perles d’eau douce, dans la lumière" loading="lazy" decoding="async" />
+          </div>
         </section>
 
         <section className="quote-section">

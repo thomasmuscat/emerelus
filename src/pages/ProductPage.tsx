@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, Bell, Check, Leaf, Package, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Bell, Check, Leaf, Loader2, Package, ShieldCheck } from 'lucide-react';
 import { formatMoney, getProduct, ProductDetail } from '@/lib/shopify';
 import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
-import { isUpcomingDrop, unavailableLabel } from '@/lib/favoriteAlerts';
+import { isDropPending, unavailableLabel } from '@/lib/favoriteAlerts';
 import { isPushSubscribed } from '@/lib/onesignal';
 import { DropCountdown, useDrop } from '@/components/DropCountdown';
 import { shortDescription, usePageMeta } from '@/lib/seo';
@@ -22,10 +22,24 @@ export default function ProductPage() {
   const [pushOn, setPushOn] = useState(false);
   const drop = useDrop(product);
 
-  // À la fin du compte à rebours, on relit la fiche toutes les 4 secondes : le bouton
-  // « Ajouter au panier » apparaît tout seul dès que le bijou est en vente.
+  // Relit la fiche dans Shopify et l'affiche dès que le bijou est achetable.
+  const refreshProduct = useCallback(async (): Promise<boolean> => {
+    if (!handle) return false;
+    const loaded = await getProduct(handle).catch(() => null);
+    if (!loaded?.availableForSale) return false;
+    setProduct(loaded);
+    const firstAvailable = loaded.variants.find((variant) => variant.availableForSale);
+    if (firstAvailable) setSelectedVariantId(firstAvailable.id);
+    return true;
+  }, [handle]);
+
+  // À la fin du compte à rebours (ou en arrivant depuis la notification de sortie, quand Shopify
+  // n'affiche pas encore le bijou en vente), on relit la fiche toutes les 3 secondes pendant
+  // 3 minutes : « Ajouter au panier » apparaît tout seul, sans rien recharger.
   useEffect(() => {
-    if (!drop || drop.releasedAt || !handle || product?.availableForSale) return undefined;
+    if (!drop || !handle || product?.availableForSale) return undefined;
+    const justReleased = drop.releasedAt && Date.now() - drop.releasedAt.getTime() < 15 * 60 * 1000;
+    if (drop.releasedAt && !justReleased) return undefined;
     let cancelled = false;
     let poll: number | undefined;
     const start = window.setTimeout(() => {
@@ -33,17 +47,21 @@ export default function ProductPage() {
       poll = window.setInterval(() => {
         tries += 1;
         if (tries > 60) { window.clearInterval(poll); return; }
-        getProduct(handle).then((loaded) => {
-          if (cancelled || !loaded?.availableForSale) return;
-          window.clearInterval(poll);
-          setProduct(loaded);
-          const firstAvailable = loaded.variants.find((variant) => variant.availableForSale);
-          if (firstAvailable) setSelectedVariantId(firstAvailable.id);
-        }).catch(() => undefined);
-      }, 4000);
-    }, Math.max(0, drop.releaseAt.getTime() - Date.now()));
+        refreshProduct().then((ok) => { if (ok || cancelled) window.clearInterval(poll); });
+      }, 3000);
+    }, justReleased ? 0 : Math.max(0, drop.releaseAt.getTime() - Date.now()));
     return () => { cancelled = true; window.clearTimeout(start); if (poll) window.clearInterval(poll); };
-  }, [drop, handle, product?.availableForSale]);
+  }, [drop, handle, product?.availableForSale, refreshProduct]);
+
+  // L'appli installée sur l'écran d'accueil n'a pas de bouton « actualiser » : quand on y revient
+  // (par exemple en touchant la notification), on relit la fiche si le bijou n'était pas en vente.
+  useEffect(() => {
+    if (product?.availableForSale) return undefined;
+    const onVisible = () => { if (document.visibilityState === 'visible') refreshProduct(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('pageshow', onVisible);
+    return () => { document.removeEventListener('visibilitychange', onVisible); window.removeEventListener('pageshow', onVisible); };
+  }, [product?.availableForSale, refreshProduct]);
 
   useEffect(() => {
     let cancelled = false;
@@ -166,12 +184,21 @@ export default function ProductPage() {
               {added ? <>Ajouté au panier <Check size={15} /></> : <>Ajouter au panier <ArrowRight size={15} /></>}
             </button>
           ) : (
+            drop?.releasedAt && Date.now() - drop.releasedAt.getTime() < 15 * 60 * 1000 ? (
+            <div className="notify-block">
+              <button className="button button-light add-to-cart notify-me" disabled>
+                <Loader2 size={15} className="spinner" /> Mise en vente en cours…
+              </button>
+              <p className="notify-note">Le bijou vient de sortir : le bouton « Ajouter au panier » apparaît dans quelques secondes.</p>
+            </div>
+          ) : (
             <div className="notify-block">
               {drop && !drop.releasedAt && (
-                <p className="drop-countdown">
-                  <DropCountdown releaseAt={drop.releaseAt} />
-                  <small>Sortie le {drop.releaseAt.toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</small>
-                </p>
+                <div className="drop-countdown">
+                  <span className="drop-countdown-label">Sortie dans</span>
+                  <DropCountdown releaseAt={drop.releaseAt} className="drop-countdown-time" prefix="" />
+                  <small>le {drop.releaseAt.toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</small>
+                </div>
               )}
               <button className={`button button-light add-to-cart notify-me ${liked ? 'is-on' : ''}`} onClick={() => toggleFavorite(product.handle)} aria-pressed={liked}>
                 {liked ? <>Alerte activée <Check size={15} /></> : <><Bell size={15} /> Me prévenir à sa sortie</>}
@@ -181,12 +208,12 @@ export default function ProductPage() {
                   ? (pushOn
                     ? 'C’est noté : vous recevrez une notification dès que ce bijou sera disponible.'
                     : <>Ce bijou est dans vos favoris. Pour être prévenue dès sa sortie, <Link className="text-link" to="/notifications">activez les notifications</Link>.</>)
-                  : (isUpcomingDrop(product) && !drop?.releasedAt
+                  : (isDropPending(product, drop)
                     ? 'Ce bijou sortira bientôt. Ajoutez-le à vos favoris pour recevoir une notification le jour de sa sortie.'
                     : 'Ce bijou est épuisé. Ajoutez-le à vos favoris pour être prévenue s’il revient.')}
               </p>
             </div>
-          )}
+          ))}
 
           {product.description && <p className="product-detail-description">{product.description}</p>}
 

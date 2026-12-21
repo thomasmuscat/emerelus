@@ -77,9 +77,8 @@ export function DropBanner() {
       <Link to="/boutique" className="drop-banner-link">
         <span className="drop-banner-dot" aria-hidden="true" />
         <span className="drop-banner-text">
-          {remaining > 0
-            ? <>{drop.count > 1 ? 'Prochain drop' : 'Nouvelle création'} dans <strong>{formatRemaining(remaining)}</strong></>
-            : <strong>Le drop arrive…</strong>}
+          <span className="drop-banner-label">{drop.count > 1 ? 'Prochain drop dans' : 'Nouvelle création dans'}</span>
+          <strong>{remaining > 0 ? formatRemaining(remaining) : 'C’est maintenant…'}</strong>
         </span>
         <span className="drop-banner-cta">Voir</span>
       </Link>

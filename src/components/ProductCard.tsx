@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Bell } from 'lucide-react';
 import { firstAvailableVariantId, formatMoney, ShopProduct } from '@/lib/shopify';
 import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import LotusIcon from '@/components/LotusIcon';
-import { unavailableLabel } from '@/lib/favoriteAlerts';
+import { isDropPending, unavailableLabel } from '@/lib/favoriteAlerts';
 import { DropCountdown, useDrop } from '@/components/DropCountdown';
 
 const TONES = ['warm', 'ivory', 'pale', 'sage', 'sand', 'cream'];
@@ -53,7 +53,9 @@ export function ProductCard({ product, tone }: { product: ShopProduct; tone?: st
             onClick={() => toggleFavorite(product.handle)}
             aria-pressed={liked}
           >
-            {liked ? <>Alerte activée <LotusIcon size={13} filled /></> : <>{unavailableLabel(product, drop)} · Me prévenir</>}
+            {liked
+              ? <>Alerte activée <LotusIcon size={13} filled /></>
+              : isDropPending(product, drop) ? <><Bell size={13} /> Me prévenir</> : unavailableLabel(product, drop)}
           </button>
         )}
       </div>

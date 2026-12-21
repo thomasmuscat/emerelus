@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Mail, MessageCircle } from 'lucide-react';
 import { Fill, sellerEmail } from '@/components/LegalParts';
-import { WHATSAPP_NUMBER } from '@/lib/links';
+import { WHATSAPP_NUMBER, openWhatsApp } from '@/lib/links';
 import { SUR_MESURE } from '@/lib/surMesure';
 
 const JEWELS = ['Collier', 'Boucles d’oreilles', 'Bracelet', 'Parure complète', 'Autre'];
@@ -70,7 +70,7 @@ export default function SurMesurePage() {
     setError('');
     const text = summary();
     if (channel === 'whatsapp') {
-      window.open(`https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      openWhatsApp(text);
     } else {
       const subject = `Demande de devis sur mesure${occasion ? ` – ${occasion}` : ''}`;
       window.location.href = `mailto:${mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;

@@ -1,10 +1,9 @@
 // Réglages de la page « Bijoux sur mesure » (/sur-mesure).
 // Un champ vide s'affiche sur la page comme un repère surligné « à compléter ».
 export const SUR_MESURE = {
-  responseDelay: '',      // ex. '48 heures'
-  makingDelay: '',        // ex. '3 à 4 semaines'
-  weddingAdvance: '',     // ex. '3 mois' (combien de temps avant un mariage te contacter)
-  payment: '',            // ex. 'Un acompte de 30 % à la validation du devis, le solde avant l’envoi.'
+  responseDelay: '24 à 48 heures',
+  makingDelay: '2 à 3 semaines',
+  payment: 'Un acompte de 50 % est réglé à la commande, c’est-à-dire à la validation du devis. Le solde est réglé avant l’expédition.',
   // Fourchettes proposées dans le formulaire (laisse vide pour ne pas demander de budget).
   budgets: [] as string[], // ex. ['Moins de 80 €', '80 à 150 €', '150 à 300 €', 'Plus de 300 €']
 };

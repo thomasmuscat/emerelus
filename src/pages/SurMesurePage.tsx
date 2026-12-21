@@ -137,7 +137,6 @@ export default function SurMesurePage() {
             <li>les perles ou finitions qui vous plaisent ;</li>
             <li>pour qui est le bijou, s’il s’agit d’un cadeau.</li>
           </ul>
-          <p className="custom-small">Pour un mariage, contactez-moi idéalement <Fill value={SUR_MESURE.weddingAdvance} label="délai" /> avant la date.</p>
         </div>
 
         {sent ? (

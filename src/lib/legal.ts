@@ -24,7 +24,7 @@ export const LEGAL = {
     siren: '943297689',           // 9 chiffres
     registry: 'Registre national des entreprises (RNE)',
     email: '',                    // Adresse de contact (laisse vide pour reprendre celle de links.ts)
-    phone: '',                    // Obligatoire pour un site marchand (un numéro professionnel suffit)
+    phone: '07 65 28 35 41',      // Obligatoire pour un site marchand
     // Mention de TVA des micro-entreprises en franchise (en vigueur depuis le 1er septembre 2026).
     vatMention: 'TVA non applicable, art. L. 223 et s. du code des impositions sur les biens et services (CIBS)',
   },
@@ -61,7 +61,7 @@ export const LEGAL = {
     carriers: 'La Poste, en Lettre suivie',
     rates: '3,90 € en France métropolitaine, 7,90 € vers les autres pays de l’Union européenne',
     freeFrom: '150 €',            // Livraison offerte à partir de ce montant
-    preparation: '',              // ex. '3 à 5 jours ouvrés'
+    preparation: '2 à 3 jours ouvrés',
     transit: 'environ 2 à 4 jours ouvrés en France métropolitaine et 4 à 8 jours ouvrés vers les autres pays de l’Union européenne (délais indicatifs)',
   },
 

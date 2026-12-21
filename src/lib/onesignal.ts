@@ -160,6 +160,9 @@ export async function requestPushSubscription(): Promise<ActivationResult> {
       locale: navigator.language,
       isActive: true,
     }), 15000).catch(() => undefined);
+    // Les favoris déjà enregistrés deviennent des alertes « sortie du bijou ».
+    const { syncFavoriteAlerts } = await import('@/lib/favoriteAlerts');
+    await syncFavoriteAlerts().catch(() => undefined);
   }).catch(() => undefined);
 
   return { ok: true, reason: null };

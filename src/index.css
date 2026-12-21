@@ -1586,3 +1586,12 @@ html { background: var(--forest-deep); }
   .story-mosaic-detail { position: absolute; right: 0; top: 50%; width: 50% !important; margin: 0; border: 6px solid #f6f3e4; box-sizing: border-box; }
   .story-mosaic-light { display: none !important; }
 }
+
+/* Drops : bouton « Me prévenir » sur les bijoux pas encore (ou plus) achetables */
+.quick-add.notify-me { cursor: pointer; border: 0; font: inherit; gap: 6px; }
+.quick-add.notify-me:hover { color: var(--green, #244b3b); }
+.quick-add.notify-me.is-on { color: #244b3b; }
+.notify-block { display: grid; gap: 10px; }
+.add-to-cart.notify-me { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.add-to-cart.notify-me.is-on { opacity: .85; }
+.notify-note { margin: 0; font-size: 13px; line-height: 1.55; color: #5c6b5f; }

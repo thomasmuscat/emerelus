@@ -5,6 +5,7 @@ import { firstAvailableVariantId, formatMoney, ShopProduct } from '@/lib/shopify
 import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import LotusIcon from '@/components/LotusIcon';
+import { unavailableLabel } from '@/lib/favoriteAlerts';
 
 const TONES = ['warm', 'ivory', 'pale', 'sage', 'sand', 'cream'];
 
@@ -45,7 +46,13 @@ export function ProductCard({ product, tone }: { product: ShopProduct; tone?: st
             {added ? 'Ajouté au panier' : 'Ajouter au panier'} {added ? <LotusIcon size={14} filled /> : <ArrowRight size={14} />}
           </button>
         ) : (
-          <span className="quick-add sold-out">Épuisé</span>
+          <button
+            className={`quick-add sold-out notify-me ${liked ? 'is-on' : ''}`}
+            onClick={() => toggleFavorite(product.handle)}
+            aria-pressed={liked}
+          >
+            {liked ? <>Alerte activée <LotusIcon size={13} filled /></> : <>{unavailableLabel(product)} · Me prévenir</>}
+          </button>
         )}
       </div>
       <div className="product-info">

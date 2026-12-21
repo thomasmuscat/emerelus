@@ -201,8 +201,8 @@ async function releaseProduct(token: string, handle: string): Promise<void> {
 
 // 1) Repère les bijoux « drop » devenus visibles et lance leur compte à rebours.
 // 2) À l'heure de sortie, les met en vente (si l'accès Admin est configuré).
-// allowWait : la tâche planifiée peut patienter jusqu'à l'heure exacte ; le webhook Shopify non.
-async function runDropSchedule(supabase: Db, allowWait = true) {
+// Repère les bijoux « drop » visibles et non achetables qui n'ont pas encore de compte à rebours.
+async function detectDrops(supabase: Db): Promise<string[]> {
   const response = await fetch(`https://${SHOPIFY_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": SHOPIFY_STOREFRONT_TOKEN },
@@ -230,6 +230,13 @@ async function runDropSchedule(supabase: Db, allowWait = true) {
     }
   }
 
+  return started;
+}
+
+// allowWait : la tâche planifiée peut patienter jusqu'à l'heure exacte ; le webhook Shopify non.
+async function runDropSchedule(supabase: Db, allowWait = true) {
+  const started = await detectDrops(supabase);
+  const now = new Date();
   // Sorties déjà passées ou qui tombent dans la minute : on attend l'heure exacte
   // pour mettre en vente à la seconde près (la tâche ne tourne qu'une fois par minute).
   const horizon = new Date(now.getTime() + (allowWait ? 65 * 1000 : 0));
@@ -363,6 +370,14 @@ Deno.serve(async (req: Request) => {
       }
       const schedule = await runDropSchedule(supabase).catch((e) => ({ error: e instanceof Error ? e.message : String(e), releasedNow: [] as string[] }));
       return json({ ok: true, schedule, ...(await checkDrops(supabase, schedule.releasedNow ?? [])) });
+    }
+
+    // ---------- Le site a vu un bijou « drop » sans compte à rebours : on le lance tout de suite ----------
+    // (sans attendre la vérification de la minute suivante). Sans mot de passe : ne fait que
+    // relire Shopify et démarrer les comptes à rebours des bijoux réellement étiquetés « drop ».
+    if (action === "drop-seen") {
+      const started = await detectDrops(supabase);
+      return json({ ok: true, started });
     }
 
     // ---------- Espace d'administration du site (protégé par ADMIN_PASSWORD) ----------

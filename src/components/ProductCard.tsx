@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Bell } from 'lucide-react';
 import { firstAvailableVariantId, formatMoney, ShopProduct } from '@/lib/shopify';
 import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import LotusIcon from '@/components/LotusIcon';
-import { unavailableLabel } from '@/lib/favoriteAlerts';
+import { isDropPending, unavailableLabel } from '@/lib/favoriteAlerts';
 import { DropCountdown, useDrop } from '@/components/DropCountdown';
 
 const TONES = ['warm', 'ivory', 'pale', 'sage', 'sand', 'cream'];
@@ -43,6 +43,12 @@ export function ProductCard({ product, tone }: { product: ShopProduct; tone?: st
         >
           <LotusIcon size={17} filled={liked} />
         </button>
+        {drop && !drop.releasedAt && (
+          <div className="card-drop-badge">
+            <span>Sortie dans</span>
+            <DropCountdown releaseAt={drop.releaseAt} className="card-drop-time" prefix="" />
+          </div>
+        )}
         {product.availableForSale && variantId ? (
           <button className="quick-add is-visible" onClick={handleAdd}>
             {added ? 'Ajouté au panier' : 'Ajouter au panier'} {added ? <LotusIcon size={14} filled /> : <ArrowRight size={14} />}
@@ -53,16 +59,16 @@ export function ProductCard({ product, tone }: { product: ShopProduct; tone?: st
             onClick={() => toggleFavorite(product.handle)}
             aria-pressed={liked}
           >
-            {liked ? <>Alerte activée <LotusIcon size={13} filled /></> : <>{unavailableLabel(product, drop)} · Me prévenir</>}
+            {liked
+              ? <>Alerte activée <LotusIcon size={13} filled /></>
+              : isDropPending(product, drop) ? <><Bell size={13} /> Me prévenir</> : unavailableLabel(product, drop)}
           </button>
         )}
       </div>
       <div className="product-info">
         <div>
           <h3><Link to={`/produits/${product.handle}`}>{product.title}</Link></h3>
-          {drop && !drop.releasedAt
-            ? <DropCountdown releaseAt={drop.releaseAt} className="card-countdown" prefix="Sortie dans " />
-            : <span>{product.productType || 'Création'}</span>}
+          <span>{product.productType || 'Création'}</span>
         </div>
         <strong>{formatMoney(product.price)}</strong>
       </div>

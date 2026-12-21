@@ -13,7 +13,15 @@ export function isUpcomingDrop(product: Pick<ShopProduct, 'availableForSale' | '
 
 /** Libellé à afficher quand un bijou n'est pas achetable. */
 export function unavailableLabel(product: Pick<ShopProduct, 'availableForSale' | 'tags'>, drop?: { releasedAt: Date | null } | null): string {
-  return isUpcomingDrop(product) && !drop?.releasedAt ? 'Bientôt disponible' : 'Épuisé';
+  if (drop?.releasedAt && Date.now() - drop.releasedAt.getTime() < 15 * 60 * 1000) return 'Mise en vente…';
+  return isDropPending(product, drop) ? 'Bientôt disponible' : 'Épuisé';
+}
+
+/** Drop pas encore sorti : étiquette « drop » ou compte à rebours en cours. */
+export function isDropPending(product: Pick<ShopProduct, 'availableForSale' | 'tags'>, drop?: { releasedAt: Date | null } | null): boolean {
+  if (product.availableForSale) return false;
+  if (drop) return !drop.releasedAt;
+  return isUpcomingDrop(product);
 }
 
 function readFavorites(): string[] {

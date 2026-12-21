@@ -2,19 +2,23 @@ import { useEffect, useState } from 'react';
 import { fetchDropSchedule, formatRemaining, isUpcomingDrop, type DropInfo } from '@/lib/favoriteAlerts';
 import type { ShopProduct } from '@/lib/shopify';
 
-/** Heure de sortie d'un bijou « drop », relue chaque minute. */
+/**
+ * Calendrier du drop d'un bijou non achetable (heure de sortie, et heure réelle de mise en vente).
+ * Relu chaque minute. Aussi pour un bijou dont l'étiquette « drop » vient d'être retirée :
+ * c'est ce qui permet à la fiche de se mettre à jour juste après la sortie.
+ */
 export function useDrop(product: Pick<ShopProduct, 'handle' | 'availableForSale' | 'tags'> | null): DropInfo | null {
   const [info, setInfo] = useState<DropInfo | null>(null);
-  const upcoming = product ? isUpcomingDrop(product) : false;
   const handle = product?.handle;
+  const watch = Boolean(product && (!product.availableForSale || isUpcomingDrop(product)));
   useEffect(() => {
-    if (!handle || !upcoming) { setInfo(null); return; }
+    if (!handle || !watch) { setInfo(null); return; }
     let cancelled = false;
     const load = () => fetchDropSchedule([handle]).then((map) => { if (!cancelled) setInfo(map.get(handle) ?? null); });
     load();
     const timer = window.setInterval(load, 60_000);
     return () => { cancelled = true; window.clearInterval(timer); };
-  }, [handle, upcoming]);
+  }, [handle, watch]);
   return info;
 }
 

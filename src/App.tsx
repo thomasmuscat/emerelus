@@ -30,6 +30,7 @@ import ConfidentialitePage from '@/pages/legal/ConfidentialitePage';
 import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
 import RetractationPage from '@/pages/legal/RetractationPage';
 import SurMesurePage from '@/pages/SurMesurePage';
+import { DropBanner } from '@/components/DropBanner';
 import { applyPageMeta, NOT_FOUND_META, ROUTE_META } from '@/lib/seo';
 
 const editorialImages = {
@@ -238,6 +239,7 @@ function App() {
   return (
     <>
       <NotificationOnboarding />
+      <DropBanner />
       <ScrollManager />
       <RouteMeta />
       

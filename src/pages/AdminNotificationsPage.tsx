@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, BellRing, Loader2, Lock, Send, ShieldCheck, Unlock, Users, Wrench } from 'lucide-react';
+import { Bell, BellRing, Heart, Loader2, Lock, Send, Users, Wrench } from 'lucide-react';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabaseConfig';
 
 const EDGE_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/notify-new-product`;
@@ -44,7 +44,8 @@ export default function AdminNotificationsPage() {
   const [checking, setChecking] = useState(false);
   const [subscriberCount, setSubscriberCount] = useState<number | null>(null);
   const [logs, setLogs] = useState<LogEntry[] | null>(null);
-  const [autoEnabled, setAutoEnabled] = useState<boolean | null>(null);
+  const [waitingAlerts, setWaitingAlerts] = useState<{ handle: string; count: number }[] | null>(null);
+  const [testPath, setTestPath] = useState('');
   const [sendingTest, setSendingTest] = useState(false);
   const [testResult, setTestResult] = useState<string | null>(null);
   const [testTitle, setTestTitle] = useState('Une nouvelle création vient d’arriver ! ✨');
@@ -55,7 +56,7 @@ export default function AdminNotificationsPage() {
       const data = await adminRequest('stats', pwd);
       setSubscriberCount(data.subscriberCount ?? 0);
       setLogs((data.logs ?? []) as LogEntry[]);
-      setAutoEnabled(data.autoNewProduct ?? true);
+      setWaitingAlerts(data.waitingAlerts ?? []);
       setError(null);
       return true;
     } catch (cause) {
@@ -74,22 +75,12 @@ export default function AdminNotificationsPage() {
     if (ok) setUnlocked(true);
   };
 
-  const toggleAuto = async () => {
-    if (autoEnabled === null) return;
-    const next = !autoEnabled;
-    try {
-      const data = await adminRequest('toggle', password, { enabled: next });
-      setAutoEnabled(data.autoNewProduct ?? next);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Le réglage n’a pas pu être enregistré.');
-    }
-  };
-
   const sendTest = async () => {
     setSendingTest(true);
     setTestResult(null);
     try {
-      const data = await adminRequest('test', password, { title: testTitle, text: testBody });
+      const path = testPath.trim().replace(/^https?:\/\/[^/]+/i, '');
+      const data = await adminRequest('broadcast', password, { title: testTitle, text: testBody, path: path && !path.startsWith('/') ? `/${path}` : path });
       setTestResult(data.recipients ? `Notification envoyée à ${data.recipients} abonné(s).` : 'Notification envoyée à tes abonnés.');
       loadData();
     } catch (cause) {
@@ -127,7 +118,7 @@ export default function AdminNotificationsPage() {
       <section className="shop-hero">
         <span className="eyebrow">Administration</span>
         <h1>Notifications <em>poussées</em></h1>
-        <p>Suivez vos abonnées, envoyez une notification de test et gérez l’envoi automatique.</p>
+        <p>Suivez vos abonnées, annoncez vos drops et voyez qui attend quel bijou.</p>
       </section>
 
       <div className="admin-stats">
@@ -143,14 +134,14 @@ export default function AdminNotificationsPage() {
         </div>
         <div className="admin-stat">
           <BellRing size={17} strokeWidth={1.5} />
-          <strong>{logs?.filter((log) => !log.is_test).length ?? '—'}</strong>
-          <span>Envois automatiques</span>
+          <strong>{waitingAlerts ? waitingAlerts.reduce((sum, item) => sum + item.count, 0) : '—'}</strong>
+          <span>Alertes favoris en attente</span>
         </div>
       </div>
 
       <div className="admin-section">
-        <h2>Notification de test</h2>
-        <p className="admin-section-note">Envoie une notification à toutes les abonnées actives. Utilisée avec parcimonie.</p>
+        <h2>Envoyer une notification à toutes les abonnées</h2>
+        <p className="admin-section-note">Pour annoncer un drop ou une nouveauté. Les clientes qui ont mis un bijou en favori sont, elles, prévenues automatiquement à sa sortie.</p>
         <input
           className="admin-input"
           value={testTitle}
@@ -164,18 +155,32 @@ export default function AdminNotificationsPage() {
           placeholder="Message"
           rows={2}
         />
+        <input
+          className="admin-input"
+          value={testPath}
+          onChange={(event) => setTestPath(event.target.value)}
+          placeholder="Lien à ouvrir (facultatif), ex. /produits/collier-perle ou /boutique"
+        />
         <button className="button button-light" onClick={sendTest} disabled={sendingTest}>
-          {sendingTest ? <><Loader2 size={15} className="spinner" /> Envoi…</> : <><Send size={14} /> Envoyer la notification de test</>}
+          {sendingTest ? <><Loader2 size={15} className="spinner" /> Envoi…</> : <><Send size={14} /> Envoyer à toutes les abonnées</>}
         </button>
         {testResult && <p className="admin-test-result">{testResult}</p>}
       </div>
 
       <div className="admin-section">
-        <h2>Envoi automatique</h2>
-        <p className="admin-section-note">Envoie une notification à chaque nouveau produit publié dans la boutique.</p>
-        <button className="button button-light" onClick={toggleAuto} disabled={autoEnabled === null}>
-          {autoEnabled ? <><Unlock size={14} /> Automatique activé — désactiver</> : <><ShieldCheck size={14} /> Automatique désactivé — activer</>}
-        </button>
+        <h2>Bijoux attendus</h2>
+        <p className="admin-section-note">Bijoux pas encore disponibles mis en favori par des abonnées. Dès qu’un bijou est en stock dans Shopify, elles reçoivent une notification, sans rien faire de ton côté.</p>
+        {waitingAlerts?.length === 0 && <p className="admin-section-note">Aucune alerte en attente pour l’instant.</p>}
+        <div className="admin-log">
+          {waitingAlerts?.map((item) => (
+            <div className="admin-log-entry" key={item.handle}>
+              <div>
+                <strong><Heart size={13} /> {item.handle}</strong>
+                <small>{item.count} cliente(s) attendent sa sortie</small>
+              </div>
+            </div>
+          ))}
+        </div>
         {error && <p className="shop-error">{error}</p>}
       </div>
 
@@ -194,7 +199,7 @@ export default function AdminNotificationsPage() {
               <div>
                 <strong>{log.title}</strong>
                 <small>{log.body}</small>
-                <small>{new Date(log.created_at).toLocaleString('fr-FR')} — {log.error_message ? 'échec' : log.sent_count ? `${log.sent_count} destinataire(s)` : 'envoyée'} — {log.is_test ? 'Test' : 'Automatique'}</small>
+                <small>{new Date(log.created_at).toLocaleString('fr-FR')} — {log.error_message ? 'échec' : log.sent_count ? `${log.sent_count} destinataire(s)` : 'envoyée'} — {log.is_test ? 'Envoi manuel' : 'Alerte favoris'}</small>
               </div>
               {log.error_message && <span className="admin-log-error">{log.error_message}</span>}
             </div>

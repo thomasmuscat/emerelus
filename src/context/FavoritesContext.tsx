@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { scheduleFavoriteAlertsSync, syncFavoriteAlerts } from '@/lib/favoriteAlerts';
 
 const FAVORITES_STORAGE_KEY = 'emerelys_favorites';
 // Ancien nom (faute de frappe) : relu une fois pour ne pas perdre les favoris déjà enregistrés.
@@ -25,7 +26,15 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
     window.localStorage.removeItem(LEGACY_FAVORITES_STORAGE_KEY);
+    // Alertes « sortie du bijou » : le serveur connaît les favoris des appareils abonnés.
+    scheduleFavoriteAlertsSync(favorites);
   }, [favorites]);
+
+  // Au démarrage, OneSignal met quelques secondes à se charger : on resynchronise une fois prêt.
+  useEffect(() => {
+    const timer = window.setTimeout(() => { syncFavoriteAlerts().catch(() => undefined); }, 6000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const isFavorite = useCallback((handle: string) => favorites.includes(handle), [favorites]);
 

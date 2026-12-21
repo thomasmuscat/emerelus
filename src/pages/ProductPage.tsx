@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, Check, Leaf, Package, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Bell, Check, Leaf, Package, ShieldCheck } from 'lucide-react';
 import { formatMoney, getProduct, ProductDetail } from '@/lib/shopify';
 import { useCart } from '@/context/CartContext';
+import { useFavorites } from '@/context/FavoritesContext';
+import { isUpcomingDrop, unavailableLabel } from '@/lib/favoriteAlerts';
+import { isPushSubscribed } from '@/lib/onesignal';
 import { shortDescription, usePageMeta } from '@/lib/seo';
 
 export default function ProductPage() {
@@ -14,6 +17,16 @@ export default function ProductPage() {
   const [added, setAdded] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const [pushOn, setPushOn] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const check = () => isPushSubscribed().then((on) => { if (!cancelled) setPushOn(on); }).catch(() => undefined);
+    check();
+    const timer = window.setTimeout(check, 4000);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, []);
   usePageMeta(product ? { title: `${product.title} | Emerelys`, description: shortDescription(product.description) } : null);
 
   useEffect(() => {
@@ -43,6 +56,7 @@ export default function ProductPage() {
   const selectedVariant = product.variants.find((variant) => variant.id === selectedVariantId) ?? product.variants[0] ?? null;
   const images = product.images.length > 0 ? product.images : product.featuredImage ? [product.featuredImage] : [];
   const canAdd = Boolean(selectedVariant?.availableForSale);
+  const liked = isFavorite(product.handle);
 
   const handleAdd = async (): Promise<void> => {
     if (!selectedVariant) return;
@@ -65,7 +79,7 @@ export default function ProductPage() {
             {images.length > 0
               ? <img src={images[activeImage]?.url} alt={images[activeImage]?.altText ?? product.title} />
               : <span className="product-image-placeholder" />}
-            {!product.availableForSale && <span className="sold-out-badge">Épuisé</span>}
+            {!product.availableForSale && <span className="sold-out-badge">{unavailableLabel(product)}</span>}
           </div>
           {images.length > 1 && (
             <div className="product-gallery-thumbs">
@@ -113,18 +127,35 @@ export default function ProductPage() {
             );
           })}
 
-          <div className="quantity-block">
+          {canAdd && <div className="quantity-block">
             <span className="option-name">Quantité</span>
             <div className="quantity-selector">
               <button onClick={() => setQuantity((current) => Math.max(1, current - 1))} aria-label="Réduire la quantité">−</button>
               <span>{quantity}</span>
               <button onClick={() => setQuantity((current) => Math.min(10, current + 1))} aria-label="Augmenter la quantité">+</button>
             </div>
-          </div>
+          </div>}
 
-          <button className="button button-light add-to-cart" disabled={!canAdd} onClick={handleAdd}>
-            {canAdd ? (added ? <>Ajouté au panier <Check size={15} /></> : <>Ajouter au panier <ArrowRight size={15} /></>) : 'Pièce épuisée'}
-          </button>
+          {canAdd ? (
+            <button className="button button-light add-to-cart" onClick={handleAdd}>
+              {added ? <>Ajouté au panier <Check size={15} /></> : <>Ajouter au panier <ArrowRight size={15} /></>}
+            </button>
+          ) : (
+            <div className="notify-block">
+              <button className={`button button-light add-to-cart notify-me ${liked ? 'is-on' : ''}`} onClick={() => toggleFavorite(product.handle)} aria-pressed={liked}>
+                {liked ? <>Alerte activée <Check size={15} /></> : <><Bell size={15} /> Me prévenir à sa sortie</>}
+              </button>
+              <p className="notify-note">
+                {liked
+                  ? (pushOn
+                    ? 'C’est noté : vous recevrez une notification dès que ce bijou sera disponible.'
+                    : <>Ce bijou est dans vos favoris. Pour être prévenue dès sa sortie, <Link className="text-link" to="/notifications">activez les notifications</Link>.</>)
+                  : (isUpcomingDrop(product)
+                    ? 'Ce bijou sortira bientôt. Ajoutez-le à vos favoris pour recevoir une notification le jour de sa sortie.'
+                    : 'Ce bijou est épuisé. Ajoutez-le à vos favoris pour être prévenue s’il revient.')}
+              </p>
+            </div>
+          )}
 
           {product.description && <p className="product-detail-description">{product.description}</p>}
 

@@ -24,7 +24,7 @@ export const LEGAL = {
     siren: '943297689',           // 9 chiffres
     registry: 'Registre national des entreprises (RNE)',
     email: '',                    // Adresse de contact (laisse vide pour reprendre celle de links.ts)
-    phone: '',                    // Obligatoire pour un site marchand (un numéro professionnel suffit)
+    phone: '07 65 28 35 41',      // Obligatoire pour un site marchand
     // Mention de TVA des micro-entreprises en franchise (en vigueur depuis le 1er septembre 2026).
     vatMention: 'TVA non applicable, art. L. 223 et s. du code des impositions sur les biens et services (CIBS)',
   },

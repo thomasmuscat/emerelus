@@ -61,7 +61,7 @@ export const LEGAL = {
     carriers: 'La Poste, en Lettre suivie',
     rates: '3,90 € en France métropolitaine, 7,90 € vers les autres pays de l’Union européenne',
     freeFrom: '150 €',            // Livraison offerte à partir de ce montant
-    preparation: '',              // ex. '3 à 5 jours ouvrés'
+    preparation: '2 à 3 jours ouvrés',
     transit: 'environ 2 à 4 jours ouvrés en France métropolitaine et 4 à 8 jours ouvrés vers les autres pays de l’Union européenne (délais indicatifs)',
   },
 

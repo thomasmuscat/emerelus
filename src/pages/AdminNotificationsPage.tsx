@@ -46,6 +46,8 @@ export default function AdminNotificationsPage() {
   const [logs, setLogs] = useState<LogEntry[] | null>(null);
   const [waitingAlerts, setWaitingAlerts] = useState<{ handle: string; count: number }[] | null>(null);
   const [testPath, setTestPath] = useState('');
+  const [drops, setDrops] = useState<{ product_handle: string; release_at: string; released_at: string | null; release_error: string | null }[] | null>(null);
+  const [autoRelease, setAutoRelease] = useState<boolean | null>(null);
   const [sendingTest, setSendingTest] = useState(false);
   const [testResult, setTestResult] = useState<string | null>(null);
   const [testTitle, setTestTitle] = useState('Une nouvelle création vient d’arriver ! ✨');
@@ -57,6 +59,8 @@ export default function AdminNotificationsPage() {
       setSubscriberCount(data.subscriberCount ?? 0);
       setLogs((data.logs ?? []) as LogEntry[]);
       setWaitingAlerts(data.waitingAlerts ?? []);
+      setDrops(data.drops ?? []);
+      setAutoRelease(Boolean(data.autoRelease));
       setError(null);
       return true;
     } catch (cause) {
@@ -165,6 +169,32 @@ export default function AdminNotificationsPage() {
           {sendingTest ? <><Loader2 size={15} className="spinner" /> Envoi…</> : <><Send size={14} /> Envoyer à toutes les abonnées</>}
         </button>
         {testResult && <p className="admin-test-result">{testResult}</p>}
+      </div>
+
+      <div className="admin-section">
+        <h2>Drops</h2>
+        <p className="admin-section-note">
+          Un bijou avec l’étiquette « drop », un stock à 0 et le statut Actif démarre un compte à rebours de 24 heures sur le site.
+          {autoRelease
+            ? ' À la fin, son stock passe tout seul à 1 et les clientes qui l’ont en favori sont prévenues.'
+            : ' La mise en vente automatique n’est pas encore configurée : à la fin du compte à rebours, mets le stock à 1 dans Shopify.'}
+        </p>
+        {drops?.length === 0 && <p className="admin-section-note">Aucun drop programmé pour l’instant.</p>}
+        <div className="admin-log">
+          {drops?.map((item) => (
+            <div className="admin-log-entry" key={item.product_handle}>
+              <div>
+                <strong>{item.product_handle}</strong>
+                <small>
+                  {item.released_at
+                    ? `Sorti le ${new Date(item.released_at).toLocaleString('fr-FR')}`
+                    : `Sortie prévue le ${new Date(item.release_at).toLocaleString('fr-FR')}`}
+                </small>
+              </div>
+              {item.release_error && !item.released_at && <span className="admin-log-error">{item.release_error}</span>}
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="admin-section">

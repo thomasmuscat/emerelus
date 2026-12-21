@@ -1595,3 +1595,10 @@ html { background: var(--forest-deep); }
 .add-to-cart.notify-me { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .add-to-cart.notify-me.is-on { opacity: .85; }
 .notify-note { margin: 0; font-size: 13px; line-height: 1.55; color: #5c6b5f; }
+
+/* Compte à rebours des drops */
+.drop-countdown { display: grid; gap: 4px; margin: 0; padding: 14px 16px; border: 1px solid rgba(36,75,59,.18); background: rgba(36,75,59,.05); color: #244b3b; font-size: 13px; letter-spacing: .02em; }
+.drop-countdown strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.drop-countdown small { color: #5c6b5f; font-size: 12px; }
+.card-countdown { font-variant-numeric: tabular-nums; }
+.card-countdown strong { font-weight: 600; }

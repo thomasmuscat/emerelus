@@ -15,7 +15,7 @@ export default function InformationsPage() {
         <section className="info-section" id="livraison">
           <span className="eyebrow">Livraison &amp; retours</span>
           <h2>Une commande <em>soignée</em></h2>
-          <p>La livraison est offerte dès 150 € d’achat, et l’emballage cadeau est offert. Chaque création est préparée à la main avant son départ de l’atelier.</p>
+          <p>Je livre en France métropolitaine et dans toute l’Union européenne, en Lettre suivie. La livraison est offerte dès 150 € d’achat, et l’emballage cadeau est offert. Chaque création est préparée à la main avant son départ de l’atelier.</p>
           <p>
             <Link className="text-link" to={POLICY_LINKS.shipping}>Conditions de livraison</Link>
             <span className="info-sep" />

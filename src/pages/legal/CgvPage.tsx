@@ -112,7 +112,8 @@ export default function CgvPage() {
 
       <LegalSection id="article-6" title="6. Livraison">
         <p>
-          Les commandes sont livrées en {sh.zones}, par <Fill value={sh.carriers} label="transporteurs" />, à l’adresse indiquée lors de la commande.
+          Les commandes sont livrées en {sh.zones} ({sh.europeCountries}), par <Fill value={sh.carriers} label="transporteurs" />, à l’adresse indiquée lors de la commande.
+          {' '}Les envois restent au sein de l’Union européenne : aucun droit de douane n’est dû.
           {' '}Chaque bijou est préparé à la main en <Fill value={sh.preparation} label="délai de préparation" />, puis acheminé
           {' '}en <Fill value={sh.transit} label="délai de transport" />. Le délai total est rappelé avant la validation de la commande
           {' '}et, sauf délai différent indiqué pour une création sur mesure, la livraison intervient au plus tard trente jours après la commande.
@@ -201,6 +202,10 @@ export default function CgvPage() {
           Si votre réclamation écrite n’a pas trouvé de solution, vous pouvez saisir gratuitement, dans un délai d’un an à compter de
           {' '}cette réclamation, le médiateur de la consommation : <strong><Fill value={m.name} label="nom du médiateur" /></strong>,{' '}
           <Fill value={m.address} label="adresse du médiateur" />, <Fill value={m.website} label="site du médiateur" />.
+        </p>
+        <p>
+          Si vous résidez dans un autre pays de l’Union européenne, vous pouvez aussi vous faire aider gratuitement par le Centre européen
+          {' '}des consommateurs France (www.europe-consommateurs.eu), qui traite les litiges entre consommateurs et professionnels de pays différents.
         </p>
       </LegalSection>
 

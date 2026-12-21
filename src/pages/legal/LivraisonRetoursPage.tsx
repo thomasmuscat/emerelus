@@ -14,7 +14,7 @@ export default function LivraisonRetoursPage() {
     >
       <LegalSection id="livraison" title="Livraison">
         <ul className="info-list">
-          <li><strong>Zone :</strong> {sh.zones}.</li>
+          <li><strong>Zone :</strong> France métropolitaine et Union européenne ({sh.europeCountries}). Aucun frais de douane à prévoir.</li>
           <li><strong>Transporteurs :</strong> <Fill value={sh.carriers} label="transporteurs" />.</li>
           <li><strong>Tarifs :</strong> <Fill value={sh.rates} label="tarifs de livraison" />. Livraison offerte dès {sh.freeFrom} d’achat. Le montant exact est affiché avant la validation de la commande.</li>
           <li><strong>Préparation :</strong> <Fill value={sh.preparation} label="délai de préparation" />.</li>

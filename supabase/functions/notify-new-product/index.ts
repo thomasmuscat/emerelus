@@ -16,7 +16,7 @@ const WEBHOOK_SECRET = Deno.env.get("WEBHOOK_SECRET") ?? "";
 // Accès public (lecture seule) à la boutique Shopify, pour savoir si un bijou est achetable.
 // Ce jeton est public (il figure déjà dans le code du site) : il ne permet que de lire le catalogue.
 const SHOPIFY_STOREFRONT_TOKEN = Deno.env.get("SHOPIFY_STOREFRONT_TOKEN") ?? "01f157f4c1d5f6485b3a3ce7881bef26";
-const SHOPIFY_DOMAIN = SHOPIFY_STORE_DOMAIN || "uwe1ae-mx.myshopify.com";
+const SHOPIFY_DOMAIN = SHOPIFY_STORE_DOMAIN.endsWith(".myshopify.com") ? SHOPIFY_STORE_DOMAIN : "uwe1ae-mx.myshopify.com";
 const SHOPIFY_API_VERSION = "2026-10";
 // Mot de passe de l'espace /admin/notifications, défini dans les secrets Supabase (jamais dans le code du site).
 const ADMIN_PASSWORD = Deno.env.get("ADMIN_PASSWORD") ?? "";

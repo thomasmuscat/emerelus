@@ -43,12 +43,6 @@ export function ProductCard({ product, tone }: { product: ShopProduct; tone?: st
         >
           <LotusIcon size={17} filled={liked} />
         </button>
-        {drop && !drop.releasedAt && (
-          <div className="card-drop-badge">
-            <span>Sortie dans</span>
-            <DropCountdown releaseAt={drop.releaseAt} className="card-drop-time" prefix="" />
-          </div>
-        )}
         {product.availableForSale && variantId ? (
           <button className="quick-add is-visible" onClick={handleAdd}>
             {added ? 'Ajouté au panier' : 'Ajouter au panier'} {added ? <LotusIcon size={14} filled /> : <ArrowRight size={14} />}
@@ -68,7 +62,9 @@ export function ProductCard({ product, tone }: { product: ShopProduct; tone?: st
       <div className="product-info">
         <div>
           <h3><Link to={`/produits/${product.handle}`}>{product.title}</Link></h3>
-          <span>{product.productType || 'Création'}</span>
+          {drop && !drop.releasedAt
+            ? <DropCountdown releaseAt={drop.releaseAt} className="card-countdown" prefix="Sortie dans " />
+            : <span>{product.productType || 'Création'}</span>}
         </div>
         <strong>{formatMoney(product.price)}</strong>
       </div>

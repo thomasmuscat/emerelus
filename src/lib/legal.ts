@@ -11,17 +11,17 @@
 
 export const LEGAL = {
   // Date de la dernière mise à jour des textes (affichée en haut de chaque page).
-  lastUpdate: '',                 // ex. '15 janvier 2027'
+  lastUpdate: '21 décembre 2026', // ex. '15 janvier 2027'
 
   // ── Toi, la vendeuse (entreprise individuelle) ────────────────────────────
   seller: {
-    legalName: '',                // Prénom NOM, tel qu'inscrit au registre (ex. 'Camille DUPONT')
+    legalName: 'Emy BAUDRAN',     // Prénom NOM, tel qu'inscrit au registre
     tradeName: 'Emerelys',        // Nom commercial
-    address: '',                  // Adresse de l'entreprise (domiciliation possible)
-    postalCode: '',
-    city: '',
+    address: '15 rue Jean Giono', // Adresse de l'entreprise (domiciliation possible)
+    postalCode: '13430',
+    city: 'Eyguières',
     country: 'France',
-    siren: '',                    // 9 chiffres, reçus après l'immatriculation
+    siren: '943297689',           // 9 chiffres
     registry: 'Registre national des entreprises (RNE)',
     email: '',                    // Adresse de contact (laisse vide pour reprendre celle de links.ts)
     phone: '',                    // Obligatoire pour un site marchand (un numéro professionnel suffit)
@@ -34,8 +34,8 @@ export const LEGAL = {
   // au moment de la publication, et ajoute un téléphone (exigé par la loi).
   siteHost: {
     name: 'StackBlitz, Inc. (Bolt)',
-    address: '',
-    phone: '',
+    address: '1160 Battery Street, Suite 30W, San Francisco, CA 94111, États-Unis',
+    phone: '',                    // Aucun numéro public dans les conditions de Bolt : à demander au support Bolt
     website: 'https://bolt.new',
   },
   // Boutique, paiement et commandes.
@@ -55,17 +55,19 @@ export const LEGAL = {
 
   // ── Livraison ────────────────────────────────────────────────────────────
   shipping: {
-    zones: 'France métropolitaine',
-    carriers: '',                 // ex. 'Colissimo, Mondial Relay'
-    rates: '',                    // ex. '4,90 € en point relais, 6,90 € à domicile'
+    zones: 'France métropolitaine et dans les pays de l’Union européenne',
+    // Pays de l'Union européenne livrés (pas de douane). Doit correspondre à la zone « Europe » de Shopify.
+    europeCountries: 'Allemagne, Autriche, Belgique, Bulgarie, Chypre, Croatie, Danemark, Espagne, Estonie, Finlande, Grèce, Hongrie, Irlande, Italie, Lettonie, Lituanie, Luxembourg, Malte, Pays-Bas, Pologne, Portugal, Roumanie, Slovaquie, Slovénie, Suède et République tchèque',
+    carriers: 'La Poste, en Lettre suivie',
+    rates: '3,90 € en France métropolitaine, 7,90 € vers les autres pays de l’Union européenne',
     freeFrom: '150 €',            // Livraison offerte à partir de ce montant
     preparation: '',              // ex. '3 à 5 jours ouvrés'
-    transit: '',                  // ex. '2 à 4 jours ouvrés après expédition'
+    transit: 'environ 2 à 4 jours ouvrés en France métropolitaine et 4 à 8 jours ouvrés vers les autres pays de l’Union européenne (délais indicatifs)',
   },
 
   // ── Retours ──────────────────────────────────────────────────────────────
   returns: {
-    address: '',                  // Adresse où renvoyer un bijou (souvent la même que l'entreprise)
+    address: 'Emy BAUDRAN – Emerelys, 15 rue Jean Giono, 13430 Eyguières, France', // Adresse où renvoyer un bijou
     // Qui paie le renvoi en cas de rétractation : 'client' (le plus courant) ou 'vendeur'.
     costPaidBy: 'client' as 'client' | 'vendeur',
     // Mets true UNIQUEMENT si tes boucles d'oreilles sont livrées sous un emballage

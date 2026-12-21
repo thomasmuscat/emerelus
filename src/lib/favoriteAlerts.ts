@@ -73,7 +73,8 @@ export async function fetchDropSchedule(handles: string[]): Promise<Map<string, 
   const result = new Map<string, DropInfo | null>();
   const missing = handles.filter((handle) => {
     const cached = dropCache.get(handle);
-    if (cached && Date.now() - cached.fetchedAt < 60_000) {
+    // Un compte à rebours connu est gardé 1 min ; « pas encore de compte à rebours » seulement 2 s.
+    if (cached && Date.now() - cached.fetchedAt < (cached.info ? 60_000 : 2_000)) {
       result.set(handle, cached.info);
       return false;
     }
@@ -109,4 +110,23 @@ export function formatRemaining(ms: number): string {
   const seconds = total % 60;
   if (hours > 0) return `${hours} h ${String(minutes).padStart(2, '0')} min ${String(seconds).padStart(2, '0')} s`;
   return `${minutes} min ${String(seconds).padStart(2, '0')} s`;
+}
+
+const seenAt = new Map<string, number>();
+
+/**
+ * Le site voit un bijou « drop » qui n'a pas encore de compte à rebours (il vient d'être activé) :
+ * on demande au serveur de le démarrer tout de suite, au lieu d'attendre sa vérification de la minute.
+ */
+export async function reportDropSeen(handle: string): Promise<void> {
+  const last = seenAt.get(handle) ?? 0;
+  if (Date.now() - last < 20_000) return;
+  seenAt.set(handle, Date.now());
+  await fetch(`${SUPABASE_URL}/functions/v1/notify-new-product?action=drop-seen`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+    body: '{}',
+  }).catch(() => undefined);
+  dropCache.delete(handle);
+  window.dispatchEvent(new Event('emerelys:drop-started'));
 }

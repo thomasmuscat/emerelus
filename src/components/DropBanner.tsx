@@ -45,8 +45,17 @@ export function DropBanner() {
     let cancelled = false;
     const load = () => fetchNextDrop().then((next) => { if (!cancelled) setDrop(next); });
     load();
-    const timer = window.setInterval(load, 60_000);
-    return () => { cancelled = true; window.clearInterval(timer); };
+    // Relu toutes les 30 secondes, et tout de suite quand un drop vient de démarrer.
+    const timer = window.setInterval(load, 30_000);
+    window.addEventListener('emerelys:drop-started', load);
+    const later = () => window.setTimeout(load, 1500);
+    window.addEventListener('emerelys:drop-started', later);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      window.removeEventListener('emerelys:drop-started', load);
+      window.removeEventListener('emerelys:drop-started', later);
+    };
   }, []);
 
   useEffect(() => {

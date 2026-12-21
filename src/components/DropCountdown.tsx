@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchDropSchedule, formatRemaining, isUpcomingDrop, type DropInfo } from '@/lib/favoriteAlerts';
+import { fetchDropSchedule, formatRemaining, isUpcomingDrop, reportDropSeen, type DropInfo } from '@/lib/favoriteAlerts';
 import type { ShopProduct } from '@/lib/shopify';
 
 /**
@@ -10,15 +10,32 @@ import type { ShopProduct } from '@/lib/shopify';
 export function useDrop(product: Pick<ShopProduct, 'handle' | 'availableForSale' | 'tags'> | null): DropInfo | null {
   const [info, setInfo] = useState<DropInfo | null>(null);
   const handle = product?.handle;
-  const watch = Boolean(product && (!product.availableForSale || isUpcomingDrop(product)));
+  const upcoming = Boolean(product && isUpcomingDrop(product));
+  const watch = Boolean(product && (!product.availableForSale || upcoming));
   useEffect(() => {
     if (!handle || !watch) { setInfo(null); return; }
     let cancelled = false;
-    const load = () => fetchDropSchedule([handle]).then((map) => { if (!cancelled) setInfo(map.get(handle) ?? null); });
-    load();
+    let fast: number | undefined;
+    const load = () => fetchDropSchedule([handle]).then((map) => {
+      if (cancelled) return null;
+      const next = map.get(handle) ?? null;
+      setInfo(next);
+      return next;
+    });
+    load().then((first) => {
+      // Bijou « drop » tout juste activé, sans compte à rebours : on le fait démarrer et on
+      // relit toutes les 2 secondes jusqu'à ce qu'il apparaisse (1 minute au plus).
+      if (cancelled || first || !upcoming) return;
+      reportDropSeen(handle).then(() => load());
+      let tries = 0;
+      fast = window.setInterval(() => {
+        tries += 1;
+        load().then((next) => { if (next || tries > 30) window.clearInterval(fast); });
+      }, 2000);
+    });
     const timer = window.setInterval(load, 60_000);
-    return () => { cancelled = true; window.clearInterval(timer); };
-  }, [handle, watch]);
+    return () => { cancelled = true; window.clearInterval(timer); if (fast) window.clearInterval(fast); };
+  }, [handle, watch, upcoming]);
   return info;
 }
 

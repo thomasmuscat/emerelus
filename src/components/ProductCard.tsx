@@ -6,6 +6,7 @@ import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import LotusIcon from '@/components/LotusIcon';
 import { unavailableLabel } from '@/lib/favoriteAlerts';
+import { DropCountdown, useDrop } from '@/components/DropCountdown';
 
 const TONES = ['warm', 'ivory', 'pale', 'sage', 'sand', 'cream'];
 
@@ -16,6 +17,7 @@ export function ProductCard({ product, tone }: { product: ShopProduct; tone?: st
   const variantId = firstAvailableVariantId(product);
   const image = product.featuredImage;
   const liked = isFavorite(product.handle);
+  const drop = useDrop(product);
 
   const handleAdd = async (): Promise<void> => {
     if (!variantId) return;
@@ -51,12 +53,17 @@ export function ProductCard({ product, tone }: { product: ShopProduct; tone?: st
             onClick={() => toggleFavorite(product.handle)}
             aria-pressed={liked}
           >
-            {liked ? <>Alerte activée <LotusIcon size={13} filled /></> : <>{unavailableLabel(product)} · Me prévenir</>}
+            {liked ? <>Alerte activée <LotusIcon size={13} filled /></> : <>{unavailableLabel(product, drop)} · Me prévenir</>}
           </button>
         )}
       </div>
       <div className="product-info">
-        <div><h3><Link to={`/produits/${product.handle}`}>{product.title}</Link></h3><span>{product.productType || 'Création'}</span></div>
+        <div>
+          <h3><Link to={`/produits/${product.handle}`}>{product.title}</Link></h3>
+          {drop && !drop.releasedAt
+            ? <DropCountdown releaseAt={drop.releaseAt} className="card-countdown" prefix="Sortie dans " />
+            : <span>{product.productType || 'Création'}</span>}
+        </div>
         <strong>{formatMoney(product.price)}</strong>
       </div>
     </article>

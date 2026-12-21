@@ -12,8 +12,8 @@ export function isUpcomingDrop(product: Pick<ShopProduct, 'availableForSale' | '
 }
 
 /** Libellé à afficher quand un bijou n'est pas achetable. */
-export function unavailableLabel(product: Pick<ShopProduct, 'availableForSale' | 'tags'>): string {
-  return isUpcomingDrop(product) ? 'Bientôt disponible' : 'Épuisé';
+export function unavailableLabel(product: Pick<ShopProduct, 'availableForSale' | 'tags'>, drop?: { releasedAt: Date | null } | null): string {
+  return isUpcomingDrop(product) && !drop?.releasedAt ? 'Bientôt disponible' : 'Épuisé';
 }
 
 function readFavorites(): string[] {
@@ -53,4 +53,52 @@ export function scheduleFavoriteAlertsSync(handles: string[]): void {
     pending = null;
     syncFavoriteAlerts(handles).catch(() => undefined);
   }, 800);
+}
+
+// ── Compte à rebours des drops ──────────────────────────────────────────────
+export type DropInfo = { releaseAt: Date; releasedAt: Date | null };
+
+const dropCache = new Map<string, { info: DropInfo | null; fetchedAt: number }>();
+
+/** Heure de sortie des bijoux « drop » (calculée par le serveur : 24 h après leur mise en ligne). */
+export async function fetchDropSchedule(handles: string[]): Promise<Map<string, DropInfo | null>> {
+  const result = new Map<string, DropInfo | null>();
+  const missing = handles.filter((handle) => {
+    const cached = dropCache.get(handle);
+    if (cached && Date.now() - cached.fetchedAt < 60_000) {
+      result.set(handle, cached.info);
+      return false;
+    }
+    return true;
+  });
+  if (missing.length > 0) {
+    const list = missing.map((handle) => `"${handle.replace(/"/g, '')}"`).join(',');
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/drop_schedule?select=product_handle,release_at,released_at&product_handle=in.(${encodeURIComponent(list)})`,
+        { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } },
+      );
+      const rows = response.ok ? (await response.json()) as { product_handle: string; release_at: string; released_at: string | null }[] : [];
+      for (const handle of missing) {
+        const row = rows.find((candidate) => candidate.product_handle === handle);
+        const info = row ? { releaseAt: new Date(row.release_at), releasedAt: row.released_at ? new Date(row.released_at) : null } : null;
+        dropCache.set(handle, { info, fetchedAt: Date.now() });
+        result.set(handle, info);
+      }
+    } catch {
+      for (const handle of missing) result.set(handle, null);
+    }
+  }
+  return result;
+}
+
+/** Temps restant, en texte court : « 23 h 14 min », « 12 min 05 s ». */
+export function formatRemaining(ms: number): string {
+  if (ms <= 0) return 'Mise en vente imminente';
+  const total = Math.floor(ms / 1000);
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  if (hours > 0) return `${hours} h ${String(minutes).padStart(2, '0')} min ${String(seconds).padStart(2, '0')} s`;
+  return `${minutes} min ${String(seconds).padStart(2, '0')} s`;
 }

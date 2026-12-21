@@ -6,6 +6,7 @@ import { useCart } from '@/context/CartContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import { isUpcomingDrop, unavailableLabel } from '@/lib/favoriteAlerts';
 import { isPushSubscribed } from '@/lib/onesignal';
+import { DropCountdown, useDrop } from '@/components/DropCountdown';
 import { shortDescription, usePageMeta } from '@/lib/seo';
 
 export default function ProductPage() {
@@ -19,6 +20,7 @@ export default function ProductPage() {
   const { addToCart } = useCart();
   const { isFavorite, toggleFavorite } = useFavorites();
   const [pushOn, setPushOn] = useState(false);
+  const drop = useDrop(product);
 
   useEffect(() => {
     let cancelled = false;
@@ -79,7 +81,7 @@ export default function ProductPage() {
             {images.length > 0
               ? <img src={images[activeImage]?.url} alt={images[activeImage]?.altText ?? product.title} />
               : <span className="product-image-placeholder" />}
-            {!product.availableForSale && <span className="sold-out-badge">{unavailableLabel(product)}</span>}
+            {!product.availableForSale && <span className="sold-out-badge">{unavailableLabel(product, drop)}</span>}
           </div>
           {images.length > 1 && (
             <div className="product-gallery-thumbs">
@@ -142,6 +144,12 @@ export default function ProductPage() {
             </button>
           ) : (
             <div className="notify-block">
+              {drop && !drop.releasedAt && (
+                <p className="drop-countdown">
+                  <DropCountdown releaseAt={drop.releaseAt} />
+                  <small>Sortie le {drop.releaseAt.toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</small>
+                </p>
+              )}
               <button className={`button button-light add-to-cart notify-me ${liked ? 'is-on' : ''}`} onClick={() => toggleFavorite(product.handle)} aria-pressed={liked}>
                 {liked ? <>Alerte activée <Check size={15} /></> : <><Bell size={15} /> Me prévenir à sa sortie</>}
               </button>
@@ -150,7 +158,7 @@ export default function ProductPage() {
                   ? (pushOn
                     ? 'C’est noté : vous recevrez une notification dès que ce bijou sera disponible.'
                     : <>Ce bijou est dans vos favoris. Pour être prévenue dès sa sortie, <Link className="text-link" to="/notifications">activez les notifications</Link>.</>)
-                  : (isUpcomingDrop(product)
+                  : (isUpcomingDrop(product) && !drop?.releasedAt
                     ? 'Ce bijou sortira bientôt. Ajoutez-le à vos favoris pour recevoir une notification le jour de sa sortie.'
                     : 'Ce bijou est épuisé. Ajoutez-le à vos favoris pour être prévenue s’il revient.')}
               </p>

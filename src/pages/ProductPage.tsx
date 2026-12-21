@@ -22,6 +22,29 @@ export default function ProductPage() {
   const [pushOn, setPushOn] = useState(false);
   const drop = useDrop(product);
 
+  // À la fin du compte à rebours, on relit la fiche toutes les 4 secondes : le bouton
+  // « Ajouter au panier » apparaît tout seul dès que le bijou est en vente.
+  useEffect(() => {
+    if (!drop || drop.releasedAt || !handle || product?.availableForSale) return undefined;
+    let cancelled = false;
+    let poll: number | undefined;
+    const start = window.setTimeout(() => {
+      let tries = 0;
+      poll = window.setInterval(() => {
+        tries += 1;
+        if (tries > 60) { window.clearInterval(poll); return; }
+        getProduct(handle).then((loaded) => {
+          if (cancelled || !loaded?.availableForSale) return;
+          window.clearInterval(poll);
+          setProduct(loaded);
+          const firstAvailable = loaded.variants.find((variant) => variant.availableForSale);
+          if (firstAvailable) setSelectedVariantId(firstAvailable.id);
+        }).catch(() => undefined);
+      }, 4000);
+    }, Math.max(0, drop.releaseAt.getTime() - Date.now()));
+    return () => { cancelled = true; window.clearTimeout(start); if (poll) window.clearInterval(poll); };
+  }, [drop, handle, product?.availableForSale]);
+
   useEffect(() => {
     let cancelled = false;
     const check = () => isPushSubscribed().then((on) => { if (!cancelled) setPushOn(on); }).catch(() => undefined);

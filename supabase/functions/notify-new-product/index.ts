@@ -229,19 +229,25 @@ async function runDropSchedule(supabase: Db) {
     }
   }
 
-  const { data: due } = await supabase.from("drop_schedule").select("product_handle")
-    .is("released_at", null).lte("release_at", now.toISOString());
+  // Sorties déjà passées ou qui tombent dans la minute : on attend l'heure exacte
+  // pour mettre en vente à la seconde près (la tâche ne tourne qu'une fois par minute).
+  const horizon = new Date(now.getTime() + 65 * 1000);
+  const { data: dueRows } = await supabase.from("drop_schedule").select("product_handle, release_at")
+    .is("released_at", null).lte("release_at", horizon.toISOString()).order("release_at");
   const releasedNow: string[] = [];
-  if ((due ?? []).length > 0) {
+  const due: { product_handle: string; release_at: string }[] = dueRows ?? [];
+  if (due.length > 0) {
     let token: string | null = null;
     try {
       token = await getAdminToken(supabase);
     } catch (tokenError) {
       const message = tokenError instanceof Error ? tokenError.message : String(tokenError);
-      for (const row of due ?? []) await supabase.from("drop_schedule").update({ release_error: message, updated_at: now.toISOString() }).eq("product_handle", row.product_handle);
+      for (const row of due) await supabase.from("drop_schedule").update({ release_error: message, updated_at: now.toISOString() }).eq("product_handle", row.product_handle);
     }
     if (token) {
-      for (const row of due ?? []) {
+      for (const row of due) {
+        const wait = new Date(row.release_at).getTime() - Date.now();
+        if (wait > 0) await new Promise((resolve) => setTimeout(resolve, Math.min(wait, 65 * 1000)));
         try {
           await releaseProduct(token, row.product_handle);
           await supabase.from("drop_schedule").update({ released_at: new Date().toISOString(), release_error: null, updated_at: new Date().toISOString() }).eq("product_handle", row.product_handle);
@@ -258,7 +264,9 @@ async function runDropSchedule(supabase: Db) {
 }
 
 // Vérifie les bijoux mis en favori et prévient les clientes de ceux qui viennent de sortir.
-async function checkDrops(supabase: Db) {
+// « justReleased » : bijoux que l'on vient de mettre en vente nous-mêmes. Shopify met quelques
+// secondes à les afficher comme disponibles : on n'attend pas pour prévenir les clientes.
+async function checkDrops(supabase: Db, justReleased: string[] = []) {
   const { data: pendingRows, error } = await supabase
     .from("favorite_alerts")
     .select("product_handle")
@@ -273,7 +281,8 @@ async function checkDrops(supabase: Db) {
   const now = new Date().toISOString();
 
   for (const handle of handles) {
-    const product = availability.get(handle);
+    const found = availability.get(handle);
+    const product = found && justReleased.includes(handle) ? { ...found, available: true } : found;
     if (!product?.available) {
       // Pas encore achetable (ou pas encore publié) : on attend.
       await supabase.from("favorite_alerts").update({ status: "waiting", updated_at: now })
@@ -351,8 +360,8 @@ Deno.serve(async (req: Request) => {
       if (!(cronSecret.length >= 16 && given && safeEqual(given, cronSecret)) && !isAdmin(req)) {
         return json({ error: "unauthorized" }, 401);
       }
-      const schedule = await runDropSchedule(supabase).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
-      return json({ ok: true, schedule, ...(await checkDrops(supabase)) });
+      const schedule = await runDropSchedule(supabase).catch((e) => ({ error: e instanceof Error ? e.message : String(e), releasedNow: [] as string[] }));
+      return json({ ok: true, schedule, ...(await checkDrops(supabase, schedule.releasedNow ?? [])) });
     }
 
     // ---------- Espace d'administration du site (protégé par ADMIN_PASSWORD) ----------
@@ -413,8 +422,8 @@ Deno.serve(async (req: Request) => {
     if (!WEBHOOK_SECRET || !safeEqual(token, WEBHOOK_SECRET)) {
       return json({ error: "unauthorized" }, 401);
     }
-    const schedule = await runDropSchedule(supabase).catch((e) => ({ error: e instanceof Error ? e.message : String(e) }));
-    return json({ ok: true, schedule, ...(await checkDrops(supabase)) });
+    const schedule = await runDropSchedule(supabase).catch((e) => ({ error: e instanceof Error ? e.message : String(e), releasedNow: [] as string[] }));
+    return json({ ok: true, schedule, ...(await checkDrops(supabase, schedule.releasedNow ?? [])) });
   } catch (error) {
     const message = error instanceof Error ? error.message : (error as { message?: string })?.message ?? String(error);
     return json({ error: message }, 500);

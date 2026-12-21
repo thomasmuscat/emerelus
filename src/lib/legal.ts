@@ -31,11 +31,12 @@ export const LEGAL = {
 
   // ── Hébergement ──────────────────────────────────────────────────────────
   // Hébergeur du site (Bolt). Vérifie le nom et l'adresse dans les conditions de Bolt
-  // au moment de la publication, et ajoute un téléphone (exigé par la loi).
+  // au moment de la publication.
   siteHost: {
     name: 'StackBlitz, Inc. (Bolt)',
     address: '1160 Battery Street, Suite 30W, San Francisco, CA 94111, États-Unis',
-    phone: '',                    // Aucun numéro public dans les conditions de Bolt : à demander au support Bolt
+    phone: '',                    // Bolt ne publie aucun numéro : l'e-mail ci-dessous est affiché à la place
+    email: 'legal@stackblitz.com', // Contact juridique indiqué dans les conditions d'utilisation de StackBlitz
     website: 'https://bolt.new',
   },
   // Boutique, paiement et commandes.

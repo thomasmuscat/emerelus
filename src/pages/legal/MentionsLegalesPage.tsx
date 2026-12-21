@@ -26,7 +26,7 @@ export default function MentionsLegalesPage() {
         <ul className="info-list">
           <li>
             <strong>{LEGAL.siteHost.name}</strong>, <Fill value={LEGAL.siteHost.address} label="adresse de l’hébergeur" />,
-            {' '}téléphone : <Fill value={LEGAL.siteHost.phone} label="téléphone de l’hébergeur" />, {LEGAL.siteHost.website}
+            {' '}{LEGAL.siteHost.phone ? <>téléphone : {LEGAL.siteHost.phone}</> : <>contact : {LEGAL.siteHost.email} (l’hébergeur ne communique pas de numéro de téléphone)</>}, {LEGAL.siteHost.website}
           </li>
         </ul>
         <p>La boutique, les comptes clients, les commandes et le paiement sont gérés par :</p>

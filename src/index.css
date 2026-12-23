@@ -53,7 +53,7 @@ img { display: block; max-width: 100%; }
 .hero-copy { padding: 82px clamp(38px, 8vw, 122px) 65px; display: flex; flex-direction: column; justify-content: center; color: #1f2620; background-color: #B7D8C8;
 background-image: url('/fond-lotus-relief.webp');
 background-size: cover;
-background-position: center;
+background-position: right center;
 background-repeat: no-repeat; position: relative; isolation: isolate; }
 .hero-copy::before { content: ''; position: absolute; inset: 0; opacity: .11; z-index: -1; background-image: radial-gradient(ellipse at 20% 30%, transparent 0 29%, #d5dbc0 30% 31%, transparent 32%), radial-gradient(ellipse at 80% 70%, transparent 0 28%, #d5dbc0 29% 30%, transparent 31%); background-size: 280px 220px, 330px 250px; }
 .eyebrow { color: #A8844B; font-size: 9px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }

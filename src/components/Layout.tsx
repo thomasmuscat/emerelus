@@ -35,7 +35,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       <header className="site-header">
         <Link className="wordmark header-logo" to="/" aria-label="Accueil de l’atelier Emerelys">
-          <img className="header-logo-img" src="/logo-emerelys-320.webp" srcSet="/logo-emerelys-160.webp 1x, /logo-emerelys-320.webp 2x" width={193} height={160} alt="Emerelys" decoding="async" />
+          <img className="header-logo-img" src="/logo-emerelys-lotus.svg" width={608} height={277} alt="Emerelys" decoding="async" />
         </Link>
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
           <div className="nav-group nav-left">
@@ -69,7 +69,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className="footer-giant" aria-hidden="true">EMERELYS</div>
         <div className="footer-glass">
         <div className="footer-main">
-          <div className="footer-brand"><Link className="footer-logo" to="/" aria-label="Accueil de l’atelier Emerelys"><img src="/logo-emerelys-320.webp" width={193} height={160} alt="Emerelys" loading="lazy" decoding="async" /></Link><p>Des bijoux faits main<br />pour celles qui aiment l’unique.</p><div className="socials">{SOCIAL_LINKS.instagram && <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17} /></a>}{SOCIAL_LINKS.facebook && <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={17} /></a>}<a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email"><Mail size={17} /></a></div></div>
+          <div className="footer-brand"><Link className="footer-logo" to="/" aria-label="Accueil de l’atelier Emerelys"><img src="/logo-emerelys-lotus.svg" width={608} height={277} alt="Emerelys" loading="lazy" decoding="async" /></Link><p>Des bijoux faits main<br />pour celles qui aiment l’unique.</p><div className="socials">{SOCIAL_LINKS.instagram && <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17} /></a>}{SOCIAL_LINKS.facebook && <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={17} /></a>}<a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email"><Mail size={17} /></a></div></div>
           <div className="footer-links"><div><h4>Découvrir</h4><Link to="/boutique">Toutes les créations</Link><Link to="/collections">Les collections</Link><Link to="/atelier">L’atelier</Link><Link to="/#journal">Le carnet</Link></div><div><h4>À votre écoute</h4><Link to="/livraison-retours">Livraison &amp; retours</Link><Link to="/informations#entretien">Prendre soin de vos bijoux</Link><Link to="/informations#tailles">Guide des tailles</Link><Link to="/informations#contact">Me contacter</Link></div></div>
           <div className="newsletter"><div className="footer-address"><MapPin size={14} /> Créations depuis mon atelier, en France</div></div>
         </div>

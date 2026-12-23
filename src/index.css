@@ -51,7 +51,7 @@ img { display: block; max-width: 100%; }
 }
 
 .hero-copy { padding: 82px clamp(38px, 8vw, 122px) 65px; display: flex; flex-direction: column; justify-content: center; color: #1f2620; background-color: #B7D8C8;
-background-image: url('https://imgur.com/KnYjMZ1.jpeg');
+background-image: url('/fond-lotus-relief.webp');
 background-size: cover;
 background-position: center;
 background-repeat: no-repeat; position: relative; isolation: isolate; }
@@ -196,7 +196,7 @@ h2 em {
 .service-strip { padding: 17px 5vw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; border-bottom: 1px solid rgba(255,255,255,.16); background: var(--forest-deep); color: #e4ead8; }.service-strip > div { display: flex; align-items: center; justify-content: center; gap: 11px; }.service-strip svg { color: #b7c58c; }.service-strip span { display: flex; flex-direction: column; gap: 3px; }.service-strip strong { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }.service-strip small { color: #99aa98; font-size: 9px; }
 
 .story-section { min-height: 485px; display: grid; grid-template-columns: 1.1fr .9fr; background-color: #B7D8C8;
-background-image: url('https://imgur.com/KnYjMZ1.jpeg');
+background-image: url('/fond-lotus-relief.webp');
 background-size: cover;
 background-position: center;
 background-repeat: no-repeat; color: #f5f4de; position: relative; isolation: isolate; overflow: hidden; }.story-section::after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(ellipse at 20% 30%, transparent 0 28%, #d5dbc0 29% 30%, transparent 31%), radial-gradient(ellipse at 80% 70%, transparent 0 28%, #d5dbc0 29% 30%, transparent 31%); background-size: 310px 250px, 270px 220px; opacity: .08; }
@@ -213,7 +213,7 @@ background-repeat: no-repeat; color: #f5f4de; position: relative; isolation: iso
   text-align: center;
   color: #6c3240;
 
-  background-image: url('https://imgur.com/NF9eSc5.jpeg');
+  background-image: url('/fond-aquarelle-rose.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -692,7 +692,7 @@ background-repeat: no-repeat; color: #f5f4de; position: relative; isolation: iso
   padding: 11px 10px 11px 16px;
   color: #6c3240;
   background-color: var(--pink);
-  background-image: url('https://imgur.com/NF9eSc5.jpeg');
+  background-image: url('/fond-aquarelle-rose.webp');
   background-size: cover;
   background-position: center;
   border: 1px solid rgba(108, 50, 64, .22);
@@ -731,7 +731,7 @@ background-repeat: no-repeat; color: #f5f4de; position: relative; isolation: iso
   text-align: center;
   color: #6c3240;
   background-color: var(--pink);
-  background-image: url('https://imgur.com/NF9eSc5.jpeg');
+  background-image: url('/fond-aquarelle-rose.webp');
   background-size: cover;
   background-position: center;
 }
@@ -887,7 +887,7 @@ html { background: var(--forest-deep); }
   isolation: isolate;
   padding: 90px 5vw 0;
   color: var(--ink);
-  background: #6f8a5c url('https://imgur.com/b8FFG6l.jpg') center 40% / cover no-repeat;
+  background: #6f8a5c url('/fond-jardin-papillons.webp') center 40% / cover no-repeat;
   overflow: hidden;
 }
 .site-footer::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(25, 56, 46, .05) 0%, rgba(25, 56, 46, .25) 100%); }

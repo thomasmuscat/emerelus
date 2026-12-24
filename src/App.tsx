@@ -219,8 +219,8 @@ function HomePage() {
               <figcaption>Créoles à chaînettes</figcaption>
             </figure>
             <figure className="collage-arche-gauche">
-              <img src="/collage-nacre-doree.webp" alt="Créoles dorées avec pastilles de nacre et perles suspendues" loading="lazy" decoding="async" />
-              <figcaption>Nacre dorée</figcaption>
+              <img src="/collage-nacre-doree.webp" alt="Créoles dorées avec pastilles et perles suspendues" loading="lazy" decoding="async" />
+              <figcaption>Créoles et perles suspendues</figcaption>
             </figure>
             <figure className="collage-detail">
               <img src="/sur-mesure-nacre.webp" alt="Gros plan d’une créole en nacre façonnée à la main" loading="lazy" decoding="async" />

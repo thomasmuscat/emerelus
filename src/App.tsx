@@ -203,16 +203,16 @@ function HomePage() {
               <h2>Des bijoux nés de <em>mes mains</em></h2>
               <p>Je crée chaque pièce en petite série ou en exemplaire unique, avec le temps nécessaire pour choisir les matières et révéler leur personnalité. Les véritables perles de culture sont au cœur de mon travail : chacune possède sa forme, sa lumière et son histoire.</p>
             </div>
-            <img className="collage-lotus collage-lotus-petit" src="/lotus-rose.svg" alt="" aria-hidden="true" loading="lazy" />
+            <img className="collage-lotus collage-lotus-petit" src="/lotus-aquarelle.webp" alt="" aria-hidden="true" loading="lazy" />
             <figure className="collage-perles">
               <img src="/collage-perles.webp" alt="Boucles d’oreilles dorées en perles d’eau douce" loading="lazy" decoding="async" />
               <figcaption>Perles d’eau douce</figcaption>
-              <img className="collage-lotus collage-lotus-grand" src="/lotus-rose.svg" alt="" aria-hidden="true" loading="lazy" />
+              <img className="collage-lotus collage-lotus-grand" src="/lotus-aquarelle.webp" alt="" aria-hidden="true" loading="lazy" />
             </figure>
             <figure className="collage-principale">
               <img src="/story-portee.webp" alt="Boucle d’oreille portée : créole dorée, disque de nacre, perles de culture et chaînes" loading="lazy" decoding="async" />
               <figcaption>Nacre et perles de culture</figcaption>
-              <img className="collage-lotus collage-lotus-mobile" src="/lotus-rose.svg" alt="" aria-hidden="true" loading="lazy" />
+              <img className="collage-lotus collage-lotus-mobile" src="/lotus-aquarelle.webp" alt="" aria-hidden="true" loading="lazy" />
             </figure>
             <figure className="collage-arche-droite">
               <img src="/collage-portees.webp" alt="Boucles d’oreilles créoles portées, avec chaînettes et perles" loading="lazy" decoding="async" />

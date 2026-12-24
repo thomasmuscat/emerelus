@@ -21,7 +21,7 @@
 .collage-principale { grid-column: 5 / 10; grid-row: 1 / 3; }
 .collage-principale img { flex: 1; min-height: 0; height: 0; }
 .collage-arche-droite { grid-column: 10 / 13; grid-row: 1 / 3; margin-top: 46px !important; align-self: start; }
-.collage-arche-droite img { aspect-ratio: 1 / 1.75; border-radius: 999px 999px 0 0; }
+.collage-arche-droite img { aspect-ratio: 1 / 1.75; border-radius: 0 60% 0 0 / 0 34.3% 0 0; }
 
 .collage-arche-gauche { grid-column: 1 / 4; grid-row: 3 / 6; margin-top: 44px !important; }
 .collage-arche-gauche img { aspect-ratio: 1 / 1.75; border-radius: 999px 999px 0 0; }

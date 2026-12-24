@@ -196,41 +196,17 @@ function HomePage() {
           <div><Mail size={17} /><span><strong>Une question ?</strong><small>Écrivez-moi, je serai ravie de vous répondre.</small></span></div>
         </section>
 
-        <section className="atelier-collage" id="story">
-          <div className="collage-panneau">
-            <div className="collage-texte">
-              <span className="eyebrow">L’histoire de l’atelier</span>
-              <h2>Des bijoux nés de <em>mes mains</em></h2>
-              <p>Je crée chaque pièce en petite série ou en exemplaire unique, avec le temps nécessaire pour choisir les matières et révéler leur personnalité. Les véritables perles de culture sont au cœur de mon travail : chacune possède sa forme, sa lumière et son histoire.</p>
-            </div>
-            <img className="collage-lotus collage-lotus-petit" src="/lotus-aquarelle.webp" alt="" aria-hidden="true" loading="lazy" />
-            <figure className="collage-perles">
-              <img src="/collage-perles.webp" alt="Boucles d’oreilles dorées en perles d’eau douce" loading="lazy" decoding="async" />
-              <figcaption>Perles d’eau douce</figcaption>
-              <img className="collage-lotus collage-lotus-grand" src="/lotus-aquarelle.webp" alt="" aria-hidden="true" loading="lazy" />
-            </figure>
-            <figure className="collage-principale">
-              <img src="/story-portee.webp" alt="Boucle d’oreille portée : créole dorée, disque de nacre, perles de culture et chaînes" loading="lazy" decoding="async" />
-              <figcaption>Nacre et perles de culture</figcaption>
-              <img className="collage-lotus collage-lotus-mobile" src="/lotus-aquarelle.webp" alt="" aria-hidden="true" loading="lazy" />
-            </figure>
-            <figure className="collage-arche-droite">
-              <img src="/collage-portees.webp" alt="Boucles d’oreilles créoles portées, avec chaînettes et perles" loading="lazy" decoding="async" />
-              <figcaption>Créoles à chaînettes</figcaption>
-            </figure>
-            <figure className="collage-arche-gauche">
-              <img src="/collage-nacre-doree.webp" alt="Créoles dorées avec pastilles et perles suspendues" loading="lazy" decoding="async" />
-              <figcaption>Créoles et perles suspendues</figcaption>
-            </figure>
-            <figure className="collage-detail">
-              <img src="/sur-mesure-nacre.webp" alt="Gros plan d’une créole en nacre façonnée à la main" loading="lazy" decoding="async" />
-              <figcaption>Fil enroulé à la main</figcaption>
-            </figure>
-            <Link className="collage-lien" to="/atelier">Découvrir mon univers <ArrowRight size={15} /></Link>
-            <figure className="collage-large">
-              <img src="/collage-chainettes.webp" alt="Boucles d’oreilles dorées à longues chaînettes et perles" loading="lazy" decoding="async" />
-              <figcaption>Chaînettes et perles</figcaption>
-            </figure>
+        <section className="story-section story-mosaic" id="story">
+          <div className="story-mosaic-copy">
+            <span className="eyebrow">L’histoire de l’atelier</span>
+            <h2>Des bijoux nés de <em>mes mains</em></h2>
+            <p>Je crée chaque pièce en petite série ou en exemplaire unique, avec le temps nécessaire pour choisir les matières et révéler leur personnalité. Les véritables perles de culture sont au cœur de mon travail : chacune possède sa forme, sa lumière et son histoire.</p>
+            <Link className="button button-light" to="/atelier">Découvrir mon univers <ArrowRight size={15} /></Link>
+          </div>
+          <div className="story-mosaic-photos">
+            <img className="story-mosaic-detail" src="/sur-mesure-nacre.webp" alt="Gros plan d’une créole en nacre façonnée à la main" loading="lazy" decoding="async" />
+            <img className="story-mosaic-main" src="/story-portee.webp" alt="Boucle d’oreille portée : créole dorée, disque de nacre, perles de culture et chaînes" loading="lazy" decoding="async" />
+            <img className="story-mosaic-light" src="/IMG_5693.webp" alt="Boucles d’oreilles dorées à chaînettes et perles d’eau douce, dans la lumière" loading="lazy" decoding="async" />
           </div>
         </section>
 

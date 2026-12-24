@@ -16,6 +16,7 @@ import '@fontsource/dm-sans/latin-400.css';
 import '@fontsource/dm-sans/latin-500.css';
 import '@fontsource/dm-sans/latin-600.css';
 import './index.css';
+import './atelier-collage.css'; // section « Des bijoux nés de mes mains »
 import './accents-logo.css'; // accents des titres dans la police du logo
 
 createRoot(document.getElementById('root')!).render(

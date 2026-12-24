@@ -58,3 +58,12 @@
   .collage-lotus-petit { display: none; }
   .atelier-collage figure .collage-lotus-mobile { display: block; position: absolute; right: 80%; top: 78%; width: 104px; height: auto; flex: none; aspect-ratio: auto; transform: translateY(-50%); }
 }
+
+/* Panneau vert de la marque, textes clairs. */
+.collage-panneau::before { background: #2a5f4f; }
+/* Accentue le relief du papier avant de le teinter, sinon il se perd dans le vert foncé. */
+.collage-panneau::after { content: ''; position: absolute; inset: 0; z-index: -1; -webkit-backdrop-filter: grayscale(1) brightness(.6) contrast(3); backdrop-filter: grayscale(1) brightness(.6) contrast(3); }
+@supports not ((backdrop-filter: contrast(3)) or (-webkit-backdrop-filter: contrast(3))) { .collage-panneau::before { background: #19382e; } }
+.collage-texte .eyebrow { color: #d9bd84; }
+.collage-texte h2, .collage-texte p, .atelier-collage figcaption { color: #f6efe3; }
+.collage-lien { color: #f6efe3; border-bottom-color: rgba(246, 239, 227, .5); }

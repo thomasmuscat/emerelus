@@ -199,7 +199,7 @@ function HomePage() {
         <section className="story-section story-mosaic" id="story">
           <div className="story-mosaic-copy">
             <span className="eyebrow">L’histoire de l’atelier</span>
-            <h2>Des bijoux nés de mes mains</h2>
+            <h2>Des bijoux nés de <em>mes mains</em></h2>
             <p>Je crée chaque pièce en petite série ou en exemplaire unique, avec le temps nécessaire pour choisir les matières et révéler leur personnalité. Les véritables perles de culture sont au cœur de mon travail : chacune possède sa forme, sa lumière et son histoire.</p>
             <Link className="button button-light" to="/atelier">Découvrir mon univers <ArrowRight size={15} /></Link>
           </div>

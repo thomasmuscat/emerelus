@@ -1,0 +1,27 @@
+/* Accents des titres dans la police du logo (Italianno).
+   Pour revenir aux italiques d'origine : supprimer l'import de ce fichier dans src/main.tsx. */
+@font-face {
+  font-family: 'Italianno';
+  src: url('/fonts/italianno-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Italianno est dessinée petite : on l'agrandit pour l'équilibrer avec Cormorant. */
+:is(h1, h2) em {
+  font-family: 'Italianno', 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 1.34em !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: .8 !important;
+  text-transform: none !important;
+}
+
+/* « uniques et sensibles » tient sur une seule ligne, sauf sur les très petits écrans. */
+.hero-copy h1 em { font-size: 1.24em !important; }
+@media (min-width: 375px) { .hero-copy h1 em { white-space: nowrap; } }
+
+/* « mes mains » et « votre projet » ne se coupent pas en deux. */
+.story-mosaic-copy h2 em, .custom-page h2 em { white-space: nowrap; }

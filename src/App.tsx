@@ -143,7 +143,7 @@ function HomePage() {
             {visibleCollections.slice(0, 4).map((category) => (
               <Link className="category-card" to={`/collections/${category.handle}`} key={category.id}>
                 <div className="category-image">{category.image && <img src={category.image.url} alt={category.title} />}</div>
-                <div className="category-meta"><strong>{category.title}</strong><span>{category.productCount > 0 ? `${category.productCount} créations` : 'Découvrir'}</span></div>
+                <div className="category-meta"><strong>{category.title}</strong><span>{category.productCount > 0 ? `${category.productCount} ${category.productCount > 1 ? 'créations' : 'création'}` : 'Découvrir'}</span></div>
               </Link>
             ))}
           </div>

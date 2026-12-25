@@ -42,7 +42,7 @@ export default function CollectionsPage() {
               <div className="collection-meta">
                 <div>
                   <strong>{collection.title}</strong>
-                  <span>{collection.productCount} création{collection.productCount > 1 ? 's' : ''}</span>
+                  <span>{collection.productCount > 0 ? `${collection.productCount} ${collection.productCount > 1 ? 'créations' : 'création'}` : 'Découvrir'}</span>
                 </div>
                 <ArrowRight size={16} />
               </div>

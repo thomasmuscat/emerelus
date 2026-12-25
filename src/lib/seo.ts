@@ -21,6 +21,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   '/admin/diagnostic': { title: 'Diagnostic | Emerelys', noindex: true },
   '/informations': { title: 'Informations pratiques | Emerelys', description: 'Livraison, retours, entretien de vos bijoux et contact.' },
   '/sur-mesure': { title: 'Bijoux sur mesure, sur devis | Emerelys', description: 'Un bijou pensé pour vous : demandez votre création sur mesure en perles et nacre, sur devis.' },
+  '/galerie': { title: 'La galerie de mes créations | Emerelys', description: 'Les bijoux Emerelys en photos : créoles, colliers et perles, portés et dans la lumière de l’atelier.' },
   '/mentions-legales': { title: 'Mentions légales | Emerelys' },
   '/cgv': { title: 'Conditions générales de vente | Emerelys' },
   '/confidentialite': { title: 'Politique de confidentialité | Emerelys' },

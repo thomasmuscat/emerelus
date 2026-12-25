@@ -30,16 +30,10 @@ import ConfidentialitePage from '@/pages/legal/ConfidentialitePage';
 import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
 import RetractationPage from '@/pages/legal/RetractationPage';
 import SurMesurePage from '@/pages/SurMesurePage';
+import GaleriePage from '@/pages/GaleriePage';
 import { DropBanner } from '@/components/DropBanner';
 import ParcoursPerle from '@/components/ParcoursPerle';
 import { applyPageMeta, NOT_FOUND_META, ROUTE_META } from '@/lib/seo';
-
-const editorialImages = {
-  hero: 'https://imgur.com/YsyAZJO.jpeg',
-  necklace: '/collier-ceremonie.webp',
-  greenPortrait: 'https://images.pexels.com/photos/35907399/pexels-photo-35907399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  pinkFlowers: 'https://images.pexels.com/photos/32103537/pexels-photo-32103537.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-};
 
 function BotanicalMark({ className = '' }: { className?: string }) {
   return (
@@ -172,10 +166,10 @@ function HomePage() {
         </section>
 
         <section className="feature-pair">
-          <Link className="feature-card feature-necklace" to="/boutique">
-            <img src={editorialImages.necklace} alt="Collier ras-de-cou en perles d’eau douce avec drapés de chaînes dorées et pendentif en goutte" />
+          <Link className="feature-card feature-galerie" to="/galerie">
+            <img src="/galerie-mains-regard.webp" alt="Main parée de créoles à longues chaînettes dorées et argentées, avec perles baroques" loading="lazy" decoding="async" />
             <div className="feature-overlay" />
-            <div className="feature-content"><span className="eyebrow light-eyebrow">Pour les jours précieux</span><h2>Colliers<br /><em>de cérémonie</em></h2><span className="feature-link">Découvrir la sélection <ArrowRight size={15} /></span></div>
+            <div className="feature-content"><span className="eyebrow light-eyebrow">Mes bijoux en images</span><h2>Galerie<br /><em>de mes créations</em></h2><span className="feature-link">Voir les photos <ArrowRight size={15} /></span></div>
           </Link>
           <Link className="feature-card feature-custom" to="/sur-mesure">
             <img src="/sur-mesure-perles.webp" alt="Petites boîtes de perles de culture blanches, roses et pêche, triées par forme et par taille" loading="lazy" decoding="async" />
@@ -273,6 +267,7 @@ function App() {
       <Route path="/livraison-retours" element={<Layout><LivraisonRetoursPage /></Layout>} />
       <Route path="/retractation" element={<Layout><RetractationPage /></Layout>} />
       <Route path="/sur-mesure" element={<Layout><SurMesurePage /></Layout>} />
+      <Route path="/galerie" element={<Layout><GaleriePage /></Layout>} />
       <Route path="*" element={<Layout>
         <div className="shop-page cart-empty">
           <h1>Page <em>introuvable</em></h1>

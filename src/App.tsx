@@ -31,6 +31,7 @@ import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
 import RetractationPage from '@/pages/legal/RetractationPage';
 import SurMesurePage from '@/pages/SurMesurePage';
 import { DropBanner } from '@/components/DropBanner';
+import ParcoursPerle from '@/components/ParcoursPerle';
 import { applyPageMeta, NOT_FOUND_META, ROUTE_META } from '@/lib/seo';
 
 const editorialImages = {
@@ -39,12 +40,6 @@ const editorialImages = {
   greenPortrait: 'https://images.pexels.com/photos/35907399/pexels-photo-35907399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   pinkFlowers: 'https://images.pexels.com/photos/32103537/pexels-photo-32103537.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
 };
-
-const savoirFaire = [
-  { number: '01', title: 'Je choisis chaque perle', text: 'Une à une, pour leur forme, leur lumière et leur histoire.', image: '/savoir-faire-perles.webp', alt: 'Perles d’eau douce d’un collier ras-de-cou' },
-  { number: '02', title: 'Je façonne à la main', text: 'Fil enroulé, chaînes ajustées : chaque bijou prend le temps qu’il lui faut.', image: '/savoir-faire-faconnage.webp', alt: 'Améthyste enroulée de fil doré et médaillon de nacre' },
-  { number: '03', title: 'Je l’emballe pour vous', text: 'Un écrin soigné, prêt à offrir : l’emballage cadeau est offert.', image: '/savoir-faire-piece.webp', alt: 'Créoles dorées portées avec perles d’eau douce' },
-];
 
 function BotanicalMark({ className = '' }: { className?: string }) {
   return (
@@ -242,16 +237,7 @@ function HomePage() {
 
         <section className="journal-section section-pad" id="journal">
           <div className="section-heading savoir-heading"><span className="eyebrow">Mon savoir-faire</span><h2>De la perle à l’écrin, <em>tout passe par mes mains</em></h2></div>
-          <div className="story-grid">
-            {savoirFaire.map((step) => (
-              <div className="journal-card savoir-card" key={step.number}>
-                <div className="journal-image"><img src={step.image} alt={step.alt} loading="lazy" /></div>
-                <span className="savoir-number">{step.number}</span>
-                <h3>{step.title}</h3>
-                <p className="savoir-text">{step.text}</p>
-              </div>
-            ))}
-          </div>
+          <ParcoursPerle />
         </section>
 
     </main>

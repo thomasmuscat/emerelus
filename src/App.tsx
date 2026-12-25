@@ -31,6 +31,7 @@ import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
 import RetractationPage from '@/pages/legal/RetractationPage';
 import SurMesurePage from '@/pages/SurMesurePage';
 import GaleriePage from '@/pages/GaleriePage';
+import AdminGaleriePage from '@/pages/AdminGaleriePage';
 import { DropBanner } from '@/components/DropBanner';
 import ParcoursPerle from '@/components/ParcoursPerle';
 import { applyPageMeta, NOT_FOUND_META, ROUTE_META } from '@/lib/seo';
@@ -258,6 +259,7 @@ function App() {
       <Route path="/compte" element={<Layout><AccountPage /></Layout>} />
       <Route path="/notifications" element={<Layout><NotificationSettingsPage /></Layout>} />
       <Route path="/admin/notifications" element={<Layout><AdminNotificationsPage /></Layout>} />
+      <Route path="/admin/galerie" element={<Layout><AdminGaleriePage /></Layout>} />
       <Route path="/admin/diagnostic" element={<Layout><PushDiagnosticsPage /></Layout>} />
       <Route path="/favoris" element={<Layout><FavoritesPage /></Layout>} />
       <Route path="/informations" element={<Layout><InformationsPage /></Layout>} />

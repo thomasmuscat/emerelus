@@ -7,3 +7,7 @@ verify_jwt = false
 # Shopify ne peut pas envoyer de jeton Supabase : la fonction vérifie elle-même
 # la signature HMAC des webhooks et le jeton secret des liens de téléchargement.
 verify_jwt = false
+
+[functions.galerie-admin]
+# Appelée depuis le site : la fonction vérifie elle-même ADMIN_PASSWORD.
+verify_jwt = false

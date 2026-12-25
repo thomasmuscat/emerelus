@@ -104,7 +104,6 @@ function HomePage() {
             <h1>Des bijoux<br /><em>uniques et sensibles</em></h1>
             <p>Chaque pièce est imaginée et façonnée à la main, avec de véritables perles de culture et une attention particulière portée aux détails.</p>
             <a className="button button-light" href="#shop">Découvrir les créations <ArrowRight size={15} /></a>
-            <div className="hero-signature">Emerelys <span>créations faites main</span></div>
           </div>
           <div className="hero-art">
             <img

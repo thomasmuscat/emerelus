@@ -1459,11 +1459,16 @@ html { background: var(--forest-deep); }
 .legal-section p .text-link:hover, .legal-section li .text-link:hover { color: var(--gold); }
 
 /* Accueil : carte « Vos bijoux sur mesure » */
-.feature-custom img { object-position: 60% 50%; filter: saturate(.75); }
-.feature-custom .feature-overlay { background: linear-gradient(0deg, rgba(23, 40, 33, .86), rgba(23, 40, 33, .25) 70%, rgba(23, 40, 33, .1)); }
+.feature-custom img { object-position: 50% 62%; filter: none; }
+.feature-custom .feature-overlay { background: linear-gradient(82deg, rgba(20, 34, 28, .93) 0%, rgba(20, 34, 28, .84) 36%, rgba(20, 34, 28, .42) 62%, rgba(20, 34, 28, 0) 88%); }
+.feature-card .light-eyebrow { color: #ecdcb4; }
 .feature-custom .feature-content { right: clamp(28px, 5vw, 72px); }
 .feature-text { max-width: 380px; margin: -6px 0 20px; font-size: 13px; line-height: 1.6; color: #e6ebe4; }
-@media (max-width: 820px) { .feature-text { font-size: 12px; margin-bottom: 16px; } }
+@media (max-width: 820px) {
+  .feature-text { font-size: 12px; margin-bottom: 16px; }
+  .feature-custom img { object-position: 50% 85%; }
+  .feature-custom .feature-overlay { background: linear-gradient(0deg, rgba(20, 34, 28, .94) 0%, rgba(20, 34, 28, .86) 48%, rgba(20, 34, 28, .3) 72%, rgba(20, 34, 28, 0) 90%); }
+}
 
 /* Page « Bijoux sur mesure » */
 .custom-page { color: var(--ink); }

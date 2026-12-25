@@ -178,7 +178,7 @@ function HomePage() {
             <div className="feature-content"><span className="eyebrow light-eyebrow">Pour les jours précieux</span><h2>Colliers<br /><em>de cérémonie</em></h2><span className="feature-link">Découvrir la sélection <ArrowRight size={15} /></span></div>
           </Link>
           <Link className="feature-card feature-custom" to="/sur-mesure">
-            <img src="/sur-mesure-nacre.webp" alt="Gros plan d’une créole en nacre façonnée à la main, fil doré enroulé autour d’une améthyste" loading="lazy" decoding="async" />
+            <img src="/sur-mesure-perles.webp" alt="Petites boîtes de perles de culture blanches, roses et pêche, triées par forme et par taille" loading="lazy" decoding="async" />
             <div className="feature-overlay" />
             <div className="feature-content"><span className="eyebrow light-eyebrow">Imaginé rien que pour vous</span><h2>Vos bijoux<br /><em>sur mesure</em></h2><p className="feature-text">Un mariage, une cérémonie, un cadeau qui a du sens : racontez-moi votre projet, je vous réponds avec un devis.</p><span className="feature-link">Raconter mon projet <ArrowRight size={15} /></span></div>
           </Link>

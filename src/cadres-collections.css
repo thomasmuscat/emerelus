@@ -1,0 +1,20 @@
+/* « Des histoires à porter » : photos en arche, ligne dorée décalée, cartes en quinconce. */
+.category-section .category-image { overflow: visible; width: calc(100% - 12px); background: none; border: 1px solid #ae9763; border-radius: 999px 999px 0 0; }
+.category-section .category-image img,
+.category-section .category-image:empty::before { position: absolute; inset: 11px -12px -12px 11px; width: 100%; height: 100%; border-radius: 999px 999px 0 0; }
+/* Collection sans photo : lotus doré en attendant. */
+.category-section .category-image:empty::before { content: ''; background: #f8f5ea url('/lotus-dore.svg') center / 30% auto no-repeat; }
+/* Au survol, la photo glisse légèrement vers sa ligne. */
+.category-section .category-card:hover .category-image img { transform: translate(-5px, -5px); }
+.category-section .category-meta { padding-top: 26px; }
+
+@media (min-width: 821px) {
+  .category-section .category-card:nth-child(even) { margin-top: 44px; }
+}
+@media (max-width: 820px) {
+  /* Dernière carte seule sur sa ligne : centrée. */
+  .category-section .category-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 6px); justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-section .category-card:hover .category-image img { transform: none; }
+}

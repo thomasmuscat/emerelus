@@ -18,6 +18,7 @@ import '@fontsource/dm-sans/latin-600.css';
 import './index.css';
 import './atelier-collage.css'; // section « Des bijoux nés de mes mains »
 import './cadres-collections.css'; // cadres de « Des histoires à porter »
+import './cartes-articles.css'; // couleur des cadres et étiquettes des articles
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

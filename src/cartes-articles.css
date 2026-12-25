@@ -1,0 +1,47 @@
+/* Cartes des articles : cadre aquarelle plus présent. */
+.product-card {
+  background:
+    radial-gradient(ellipse 95% 75% at 12% 8%, var(--cloud-a), transparent 74%),
+    radial-gradient(ellipse 85% 85% at 92% 96%, var(--cloud-b), transparent 76%),
+    var(--cadre, #e6ecdc);
+}
+.product-card:nth-child(4n+1) { --cadre: #e4ebda; --cloud-a: rgba(150, 178, 138, .47); --cloud-b: rgba(178, 198, 160, .46); }  /* sauge */
+.product-card:nth-child(4n+2) { --cadre: #f8e6e6; --cloud-a: rgba(228, 150, 160, .38); --cloud-b: rgba(238, 178, 184, .46); }   /* rose poudré */
+.product-card:nth-child(4n+3) { --cadre: #f1e8d4; --cloud-a: rgba(190, 158, 96, .32); --cloud-b: rgba(216, 190, 136, .42); }  /* sable doré */
+.product-card:nth-child(4n+4) { --cadre: #dde8e4; --cloud-a: rgba(122, 158, 148, .38); --cloud-b: rgba(160, 188, 180, .44); }  /* vert brume */
+
+/* « Épuisé », « Me prévenir », « Alerte activée » : petite étiquette fine, à la largeur du texte. */
+.product-card .product-image .quick-add.sold-out.notify-me {
+  right: auto;
+  width: auto;
+  max-width: calc(100% - 76px);
+  height: 24px;
+  padding: 0 10px;
+  gap: 5px;
+  overflow: visible;
+  color: #35483d;
+  background: rgba(252, 250, 244, .82);
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .13em;
+}
+.product-card .product-image .quick-add.sold-out.notify-me svg { width: 10px; height: 10px; stroke-width: 1.5; }
+/* Zone de clic plus large que l'étiquette. */
+.product-card .product-image .quick-add.sold-out.notify-me::before { content: ''; position: absolute; inset: -10px; }
+@media (hover: none), (max-width: 820px) {
+  .product-card .product-image .quick-add.sold-out.notify-me { max-width: calc(100% - 50px); height: 20px; padding: 0 7px; gap: 4px; font-size: 7px; letter-spacing: .1em; }
+  .product-card .product-image .quick-add.sold-out.notify-me svg { width: 8px; height: 8px; }
+}
+/* Lotus des favoris accordé à l'étiquette, sur la même ligne. */
+@media (hover: hover) and (min-width: 821px) {
+  .product-card .product-image:has(.sold-out) .favorite-button { width: 34px; height: 34px; }
+  .product-card .product-image:has(.sold-out) .favorite-button svg { width: 14px; height: 14px; }
+  .product-card .product-image .quick-add.sold-out.notify-me { top: 17px; }
+  .product-card:nth-child(even) .product-image .quick-add.sold-out.notify-me { top: auto; bottom: 17px; }
+}
+@media (hover: none), (max-width: 820px) {
+  .product-card .product-image .quick-add.sold-out.notify-me { top: 11px; }
+  .product-card:nth-child(even) .product-image .quick-add.sold-out.notify-me { top: auto; bottom: 11px; }
+}

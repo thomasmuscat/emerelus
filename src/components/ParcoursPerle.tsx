@@ -6,7 +6,7 @@ const ETAPES: Etape[] = [
   { titre: 'Le drop', texte: 'Les nouvelles pièces sortent en petite série, à une date annoncée.', image: '/collage-chainettes.webp', cadrage: '50% 50%', alt: 'Boucles d’oreilles dorées à longues chaînettes et perles' },
   { titre: 'Votre commande', texte: 'Vous trouvez votre coup de cœur, et son voyage vers vous commence.', dessin: 'commande' },
   { titre: 'L’écrin', texte: 'Je l’emballe avec soin, prêt à offrir : l’emballage cadeau est offert.', dessin: 'ecrin' },
-  { titre: 'Entre vos mains', texte: 'Vous ouvrez l’écrin, et son histoire devient la vôtre.', image: '/story-portee.webp', cadrage: '40% 62%', alt: 'Boucle d’oreille portée : créole dorée, disque de nacre et perles' },
+  { titre: 'Entre vos mains', texte: 'Vous ouvrez l’écrin, et son histoire devient la vôtre.', image: '/parcours-pochettes.webp', cadrage: '50% 50%', alt: 'Pochettes Emerelys rose et crème, avec le lotus doré' },
 ];
 
 /* Lotus du logo, dessiné au trait. */

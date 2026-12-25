@@ -97,7 +97,7 @@ export default function AboutPage() {
       <section className="about-atelier">
         <div className="about-atelier-photos">
           <img src="/IMG_6115.webp" loading="lazy" decoding="async" alt="Création en perles de culture de l’atelier" />
-          <img src="https://images.pexels.com/photos/35907399/pexels-photo-35907399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="L’atelier au quotidien" />
+          <img src="/atelier-mains-bijoux.webp" loading="lazy" decoding="async" alt="Mains parées de créoles Emerelys : chaînettes dorées et argentées, perles baroques et pierres fines" />
         </div>
         <div className="about-atelier-copy">
           <span className="eyebrow light-eyebrow">Le quotidien</span>

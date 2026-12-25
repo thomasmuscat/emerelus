@@ -18,6 +18,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   '/favoris': { title: 'Mes favoris | Emerelys', noindex: true },
   '/notifications': { title: 'Notifications | Emerelys', noindex: true },
   '/admin/notifications': { title: 'Administration | Emerelys', noindex: true },
+  '/admin/galerie': { title: 'Gérer la galerie | Emerelys', noindex: true },
   '/admin/diagnostic': { title: 'Diagnostic | Emerelys', noindex: true },
   '/informations': { title: 'Informations pratiques | Emerelys', description: 'Livraison, retours, entretien de vos bijoux et contact.' },
   '/sur-mesure': { title: 'Bijoux sur mesure, sur devis | Emerelys', description: 'Un bijou pensé pour vous : demandez votre création sur mesure en perles et nacre, sur devis.' },

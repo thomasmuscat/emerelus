@@ -20,6 +20,7 @@ import './atelier-collage.css'; // section « Des bijoux nés de mes mains »
 import './cadres-collections.css'; // arches des collections (accueil et page collections)
 import './cartes-articles.css'; // couleur des cadres et étiquettes des articles
 import './parcours-perle.css'; // chemin illustré « De la perle à l'écrin »
+import './galerie.css'; // page galerie et son bloc sur l'accueil
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

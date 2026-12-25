@@ -1,7 +1,7 @@
 type Etape = { titre: string; texte: string; image?: string; cadrage?: string; alt?: string; dessin?: 'commande' | 'ecrin' };
 
 const ETAPES: Etape[] = [
-  { titre: 'La recherche', texte: 'Je choisis chaque perle une à une, pour sa forme et sa lumière.', image: '/savoir-faire-perles.webp', cadrage: '50% 50%', alt: 'Perles d’eau douce d’un collier ras-de-cou' },
+  { titre: 'La recherche', texte: 'Je choisis chaque perle une à une, pour sa forme et sa lumière.', image: '/parcours-perles.webp', cadrage: '50% 50%', alt: 'Rangs de perles de culture roses et blanches, de formes variées' },
   { titre: 'L’assemblage', texte: 'Fil enroulé, chaînes ajustées : tout se fait à la main.', image: '/savoir-faire-faconnage.webp', cadrage: '78% 50%', alt: 'Améthyste enroulée de fil doré et médaillon de nacre' },
   { titre: 'Le drop', texte: 'Les nouvelles pièces sortent en petite série, à une date annoncée.', image: '/collage-chainettes.webp', cadrage: '50% 50%', alt: 'Boucles d’oreilles dorées à longues chaînettes et perles' },
   { titre: 'Votre commande', texte: 'Vous trouvez votre coup de cœur, et son voyage vers vous commence.', dessin: 'commande' },

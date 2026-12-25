@@ -118,10 +118,10 @@ function HomePage() {
           </div>
           <div className="hero-art">
             <img
-              src="/hero-boucles-nacre-1280.webp"
-              srcSet="/hero-boucles-nacre-640.webp 640w, /hero-boucles-nacre-1280.webp 1280w"
+              src="/hero-creoles-perles-1280.webp"
+              srcSet="/hero-creoles-perles-640.webp 640w, /hero-creoles-perles-1280.webp 1280w"
               sizes="(max-width: 820px) 100vw, 50vw"
-              alt="Boucles d’oreilles créoles dorées avec médaillons de nacre, chaînettes et améthystes"
+              alt="Boucles d’oreilles créoles dorées reliées par des chaînettes, avec perles, pierres vert pâle et perles à facettes roses et violettes"
               decoding="async"
               {...({ fetchpriority: 'high' } as Record<string, string>)}
             />

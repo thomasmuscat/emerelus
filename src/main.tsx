@@ -21,6 +21,7 @@ import './cadres-collections.css'; // arches des collections (accueil et page co
 import './cartes-articles.css'; // couleur des cadres et étiquettes des articles
 import './parcours-perle.css'; // chemin illustré « De la perle à l'écrin »
 import './galerie.css'; // page galerie et son bloc sur l'accueil
+import './attente.css'; // page « Coming soon » avant l'ouverture
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

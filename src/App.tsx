@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
@@ -32,6 +32,8 @@ import LivraisonRetoursPage from '@/pages/legal/LivraisonRetoursPage';
 import RetractationPage from '@/pages/legal/RetractationPage';
 import SurMesurePage from '@/pages/SurMesurePage';
 import GaleriePage from '@/pages/GaleriePage';
+import AttentePage from '@/pages/AttentePage';
+import { enAttente, siteCache } from '@/lib/ouverture';
 import AdminGaleriePage from '@/pages/AdminGaleriePage';
 import { DropBanner } from '@/components/DropBanner';
 import ParcoursPerle from '@/components/ParcoursPerle';
@@ -234,6 +236,28 @@ function HomePage() {
 }
 
 function App() {
+  const { pathname } = useLocation();
+  const [ouvert, setOuvert] = useState(false);
+  const ouvrir = useCallback(() => setOuvert(true), []);
+  if (!ouvert && siteCache(pathname)) {
+    return (
+      <>
+        <NotificationOnboarding attente />
+        <AttentePage onOuverture={ouvrir} />
+      </>
+    );
+  }
+  // Pages légales ouvertes depuis la page d'attente : sans menu, panier ni boutique.
+  if (!ouvert && enAttente() && !pathname.startsWith('/admin')) {
+    return (
+      <div className="attente-legal">
+        <ScrollManager />
+        <RouteMeta />
+        <Link to="/" className="attente-retour"><img src="/logo-emerelys-lotus.svg" alt="Emerelys, retour" /></Link>
+        {pathname.startsWith('/confidentialite') ? <ConfidentialitePage /> : <MentionsLegalesPage />}
+      </div>
+    );
+  }
   return (
     <>
       <NotificationOnboarding />

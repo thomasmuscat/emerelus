@@ -33,7 +33,7 @@ import RetractationPage from '@/pages/legal/RetractationPage';
 import SurMesurePage from '@/pages/SurMesurePage';
 import GaleriePage from '@/pages/GaleriePage';
 import AttentePage from '@/pages/AttentePage';
-import { siteCache } from '@/lib/ouverture';
+import { enAttente, siteCache } from '@/lib/ouverture';
 import AdminGaleriePage from '@/pages/AdminGaleriePage';
 import { DropBanner } from '@/components/DropBanner';
 import ParcoursPerle from '@/components/ParcoursPerle';
@@ -242,9 +242,20 @@ function App() {
   if (!ouvert && siteCache(pathname)) {
     return (
       <>
-        <NotificationOnboarding />
+        <NotificationOnboarding attente />
         <AttentePage onOuverture={ouvrir} />
       </>
+    );
+  }
+  // Pages légales ouvertes depuis la page d'attente : sans menu, panier ni boutique.
+  if (!ouvert && enAttente() && !pathname.startsWith('/admin')) {
+    return (
+      <div className="attente-legal">
+        <ScrollManager />
+        <RouteMeta />
+        <Link to="/" className="attente-retour"><img src="/logo-emerelys-lotus.svg" alt="Emerelys, retour" /></Link>
+        {pathname.startsWith('/confidentialite') ? <ConfidentialitePage /> : <MentionsLegalesPage />}
+      </div>
     );
   }
   return (

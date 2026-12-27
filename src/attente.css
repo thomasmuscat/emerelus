@@ -6,15 +6,18 @@
 .attente h1 em { display: block; color: #7a5a20; text-transform: none; }
 .attente .eyebrow { color: #6b4d17; }
 .attente-message p { max-width: 390px; text-wrap: balance; margin: 0 0 28px; font-size: 14.5px; line-height: 1.7; }
-.attente-contact { display: table; margin-top: 20px; padding: 6px 0; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .attente footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 11.5px; }
-.attente footer a, .attente footer button { padding: 8px 0; color: #35483d; background: none; border: 0; font-size: 11.5px; }
+.attente footer a, .attente footer button { padding: 8px 0; opacity: .85; color: #35483d; background: none; border: 0; font-size: 11.5px; }
 .attente footer form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .attente footer input { width: 150px; height: 38px; padding: 0 10px; color: var(--ink); background: #fbf9f1; border: 1px solid rgba(30, 43, 36, .3); border-radius: 0; font-size: 16px; }
 .attente footer form button { font-weight: 600; }
 .attente footer form span { flex-basis: 100%; color: #7d2430; }
 .attente-image { position: relative; overflow: hidden; background: #6b655b; }
 .attente-image .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Pages légales ouvertes avant l'ouverture : seulement le texte. */
+.attente-legal { min-height: 100vh; background: var(--cream); }
+.attente-retour { display: block; width: 150px; margin: 0 auto; padding-top: 30px; }
+.attente-legal .legal-nav { display: none; }
 /* Le bouton de la page remplace la petite fenêtre flottante. */
 .en-attente .push-pop { display: none; }
 

@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell } from 'lucide-react';
 import { HeroVideo } from '@/components/HeroVideo';
@@ -9,6 +9,14 @@ export default function AttentePage({ onOuverture }: { onOuverture: () => void }
   const [codeVisible, setCodeVisible] = useState(false);
   const [code, setCode] = useState('');
   const [erreur, setErreur] = useState(false);
+
+  // Entrée discrète pour l'atelier : cinq touches rapides sur le logo.
+  const touches = useRef<number[]>([]);
+  const toucherLogo = (): void => {
+    const maintenant = Date.now();
+    touches.current = [...touches.current.filter((moment) => maintenant - moment < 3000), maintenant];
+    if (touches.current.length >= 5) setCodeVisible(true);
+  };
 
   useEffect(() => {
     document.body.classList.add('en-attente');
@@ -32,7 +40,7 @@ export default function AttentePage({ onOuverture }: { onOuverture: () => void }
   return (
     <main className="attente">
       <section className="attente-texte">
-        <img className="attente-logo" src="/logo-emerelys-lotus.svg" alt="Emerelys" />
+        <img className="attente-logo" src="/logo-emerelys-lotus.svg" alt="Emerelys" onClick={toucherLogo} />
         <div className="attente-message">
           <span className="eyebrow">Bijoux faits main</span>
           <h1 lang="en">Coming <em>soon</em></h1>
@@ -40,12 +48,10 @@ export default function AttentePage({ onOuverture }: { onOuverture: () => void }
           <button className="button button-light" type="button" onClick={() => window.dispatchEvent(new Event('emerelys:avertir'))}>
             Être avertie de l’ouverture <Bell size={15} />
           </button>
-          <a className="attente-contact" href="mailto:contact@emerelys.fr">contact@emerelys.fr</a>
         </div>
         <footer>
           <Link to="/mentions-legales">Mentions légales</Link>
           <Link to="/confidentialite">Confidentialité</Link>
-          {!codeVisible && <button type="button" onClick={() => setCodeVisible(true)}>Accès atelier</button>}
           {codeVisible && (
             <form onSubmit={valider}>
               <input aria-label="Code d’accès" placeholder="Code" autoFocus autoCapitalize="none" autoCorrect="off" value={code} onChange={(event) => { setCode(event.target.value); setErreur(false); }} />

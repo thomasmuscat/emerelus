@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
-import { Check, Loader2, Plus, Share, Smartphone, X } from 'lucide-react';
+import { Bell, Check, Compass, Loader2, MoreHorizontal, Plus, Share, Smartphone, X } from 'lucide-react';
 import LotusIcon from '@/components/LotusIcon';
 import { useInstallFlow, useInstallPrompt } from '@/hooks/useInstallFlow';
 import { initOneSignal, isPushSubscribed, requestPushSubscription } from '@/lib/onesignal';
 import { useOnboardingStore } from '@/lib/onboardingStore';
-import { setSubscriberActive } from '@/lib/subscribers';
 
 const IOS_STEPS = [
-  { icon: Share, title: 'Touchez le bouton Partager', hint: 'En bas de Safari : le carré avec une flèche.' },
+  { icon: Share, title: 'Touchez le bouton Partager', hint: 'Dans Safari : le carré avec une flèche. S’il n’est pas visible, touchez d’abord les trois points.' },
   { icon: Plus, title: 'Choisissez « Sur l’écran d’accueil »', hint: '' },
   { icon: Smartphone, title: 'Ouvrez Emerelys depuis son icône', hint: 'Vous pourrez alors activer les notifications.' },
 ];
@@ -19,6 +18,15 @@ const ANDROID_STEPS = [
   { icon: Plus, title: 'Choisissez « Installer l’application »', hint: 'Ou « Ajouter à l’écran d’accueil ».' },
   { icon: Check, title: 'Ouvrez Emerelys depuis son icône', hint: 'Vous pourrez alors activer les notifications.' },
 ];
+
+const APPLI_STEPS = [
+  { icon: MoreHorizontal, title: 'Touchez les trois points en haut de l’écran', hint: '' },
+  { icon: Compass, title: 'Choisissez « Ouvrir dans le navigateur »', hint: 'Safari sur iPhone, Chrome sur Android.' },
+  { icon: Bell, title: 'Touchez de nouveau « Être avertie »', hint: 'Les étapes suivantes s’afficheront.' },
+];
+
+/** Instagram, Facebook, TikTok… ouvrent les liens dans leur propre navigateur, qui ne permet pas d'installer l'appli. */
+const dansUneAppli = (): boolean => /Instagram|FBAN|FBAV|FB_IAB|Messenger|musical_ly|BytedanceWebview|TikTok|Snapchat|Pinterest|LinkedInApp/i.test(navigator.userAgent);
 
 function Steps({ steps }: { steps: { icon: typeof Share; title: string; hint: string }[] }) {
   return (
@@ -37,9 +45,9 @@ function Steps({ steps }: { steps: { icon: typeof Share; title: string; hint: st
   );
 }
 
-type ModalView = 'closed' | 'ios' | 'android' | 'confirm' | 'success';
+type ModalView = 'closed' | 'appli' | 'ios' | 'android' | 'confirm' | 'success';
 
-export function PushModal({ view, onClose, onIosSteps, onAndroidSteps, canPrompt, promptInstall, onActivated }: {
+export function PushModal({ view, onClose, onIosSteps, onAndroidSteps, canPrompt, promptInstall, onActivated, attente = false }: {
   view: ModalView;
   onClose: () => void;
   onIosSteps: () => void;
@@ -47,11 +55,13 @@ export function PushModal({ view, onClose, onIosSteps, onAndroidSteps, canPrompt
   canPrompt: boolean;
   promptInstall: () => Promise<boolean>;
   onActivated?: () => void;
+  attente?: boolean;
 }) {
   const [activating, setActivating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   if (view === 'closed') return null;
+  const promesse = attente ? 'vous serez avertie dès l’ouverture de la boutique.' : 'vous serez avertie de mes prochaines sorties.';
 
   const handleActivate = async () => {
     setActivating(true);
@@ -83,11 +93,21 @@ export function PushModal({ view, onClose, onIosSteps, onAndroidSteps, canPrompt
       <div className="push-modal">
         <button className="push-modal-close" onClick={onClose} aria-label="Fermer"><X size={18} /></button>
 
+        {view === 'appli' && (
+          <>
+            <span className="push-modal-eyebrow">Avant de commencer</span>
+            <h3>Ouvrez cette page dans votre navigateur</h3>
+            <p className="push-modal-text">Vous êtes dans une application qui ne permet pas d’activer les alertes. C’est rapide à changer.</p>
+            <Steps steps={APPLI_STEPS} />
+            <button className="button push-cta" onClick={onClose}>J’ai compris</button>
+          </>
+        )}
+
         {view === 'ios' && (
           <>
             <span className="push-modal-eyebrow">Sur iPhone</span>
             <h3>Gardez l’atelier sur votre écran d’accueil</h3>
-            <p className="push-modal-text">Trois gestes dans Safari, et vous serez avertie de mes prochaines sorties.</p>
+            <p className="push-modal-text">Trois gestes dans Safari, et {promesse}</p>
             <Steps steps={IOS_STEPS} />
             <button className="button push-cta" onClick={onClose}>C’est fait</button>
           </>
@@ -105,7 +125,7 @@ export function PushModal({ view, onClose, onIosSteps, onAndroidSteps, canPrompt
               </>
             ) : (
               <>
-                <p className="push-modal-text">Trois gestes, et vous serez avertie de mes prochaines sorties.</p>
+                <p className="push-modal-text">Trois gestes, et {promesse}</p>
                 <Steps steps={ANDROID_STEPS} />
                 <button className="button push-cta" onClick={onClose}>C’est fait</button>
               </>
@@ -125,8 +145,8 @@ export function PushModal({ view, onClose, onIosSteps, onAndroidSteps, canPrompt
         {view === 'confirm' && (
           <>
             <span className="push-modal-eyebrow">Dernière étape</span>
-            <h3>Recevoir mes prochaines sorties</h3>
-            <p className="push-modal-text">Votre téléphone va vous demander de confirmer. Acceptez, et je vous préviens à chaque nouvelle création.</p>
+            <h3>{attente ? 'Être avertie de l’ouverture' : 'Recevoir mes prochaines sorties'}</h3>
+            <p className="push-modal-text">Votre téléphone va vous demander de confirmer. Acceptez, et je vous préviens {attente ? 'dès que la boutique ouvre' : 'à chaque nouvelle création'}.</p>
             {error && <p className="push-modal-error">{error}</p>}
             <button className="button push-cta" onClick={handleActivate} disabled={activating}>
               {activating ? <><Loader2 size={15} className="spinner" /> Activation…</> : <>J’active les notifications</>}
@@ -139,17 +159,17 @@ export function PushModal({ view, onClose, onIosSteps, onAndroidSteps, canPrompt
   );
 }
 
-function PushSuccessToast({ show }: { show: boolean }) {
+function PushSuccessToast({ show, attente }: { show: boolean; attente: boolean }) {
   if (!show) return null;
   return (
     <div className="push-success-toast">
       <span className="push-success-title">C’est activé</span>
-      <span>Vous serez désormais avertie dès qu’une nouvelle création rejoint la boutique.</span>
+      <span>{attente ? 'Vous serez avertie dès l’ouverture de la boutique. À très vite !' : 'Vous serez désormais avertie dès qu’une nouvelle création rejoint la boutique.'}</span>
     </div>
   );
 }
 
-export function NotificationOnboarding() {
+export function NotificationOnboarding({ attente = false }: { attente?: boolean }) {
   const { environment, shouldShowBanner, dismiss } = useInstallFlow();
   const { canPrompt, promptInstall } = useInstallPrompt();
   const { reset } = useOnboardingStore();
@@ -225,11 +245,12 @@ export function NotificationOnboarding() {
       const timer = setTimeout(() => setView('confirm'), 300);
       return () => clearTimeout(timer);
     }
-    if (!shouldShowBanner || autoShown.current) return;
+    // Page d'attente : la fenêtre ne s'ouvre qu'au clic, pour laisser voir l'image.
+    if (attente || !shouldShowBanner || autoShown.current) return;
     autoShown.current = true;
     const timer = setTimeout(() => setView(environment.platform === 'ios' ? 'ios' : 'android'), 12000);
     return () => clearTimeout(timer);
-  }, [checked, subscribed, sessionHidden, shouldShowBanner, environment.isStandalone, environment.platform]);
+  }, [checked, subscribed, sessionHidden, shouldShowBanner, environment.isStandalone, environment.platform, attente]);
 
   // Déjà abonnée : on ne montre rien. Le message de réussite n'apparaît qu'au moment de l'activation.
   useEffect(() => {
@@ -256,18 +277,20 @@ export function NotificationOnboarding() {
   useEffect(() => {
     const ouvrir = () => {
       if (subscribed) setShowSuccess(true);
-      else setView(environment.isStandalone ? 'confirm' : environment.platform === 'ios' ? 'ios' : 'android');
+      else if (environment.isStandalone || environment.platform === 'desktop') setView('confirm');
+      else if (dansUneAppli()) setView('appli');
+      else setView(environment.platform === 'ios' ? 'ios' : 'android');
     };
     window.addEventListener('emerelys:avertir', ouvrir);
     return () => window.removeEventListener('emerelys:avertir', ouvrir);
   }, [subscribed, environment.isStandalone, environment.platform]);
 
   if (subscribed) {
-    return <PushSuccessToast show={showSuccess} />;
+    return <PushSuccessToast show={showSuccess} attente={attente} />;
   }
 
   const showPush = checked && !subscribed && (shouldShowBanner || environment.isStandalone);
-  const openFlow = () => setView(environment.isStandalone ? 'confirm' : environment.platform === 'ios' ? 'ios' : 'android');
+  const openFlow = () => setView(environment.isStandalone ? 'confirm' : dansUneAppli() ? 'appli' : environment.platform === 'ios' ? 'ios' : 'android');
 
   return (
     <>
@@ -300,6 +323,7 @@ export function NotificationOnboarding() {
         onAndroidSteps={() => setView('android')}
         canPrompt={canPrompt}
         promptInstall={promptInstall}
+        attente={attente}
         onActivated={() => { setSubscribed(true); setShowSuccess(true); }}
       />
     </>

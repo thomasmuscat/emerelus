@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { LEGAL, formatSiren, fullAddress } from '@/lib/legal';
 import { Fill, LegalNav, LegalPage, LegalSection, SellerContact } from '@/components/LegalParts';
+import { SITE_OUVERT } from '@/lib/ouverture';
 
 export default function MentionsLegalesPage() {
   const s = LEGAL.seller;
@@ -35,17 +36,20 @@ export default function MentionsLegalesPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection title="Médiation de la consommation">
-        <p>
-          En cas de litige, et après une réclamation écrite adressée à Emerelys restée sans solution, vous pouvez recourir gratuitement
-          {' '}au médiateur de la consommation suivant :
-        </p>
-        <ul className="info-list">
-          <li><strong><Fill value={m.name} label="nom du médiateur" /></strong></li>
-          <li><Fill value={m.address} label="adresse du médiateur" /></li>
-          <li><Fill value={m.website} label="site internet du médiateur" /></li>
-        </ul>
-      </LegalSection>
+      {/* Affiché à l'ouverture : le nom du médiateur est à renseigner dans legal.ts avant de vendre. */}
+      {SITE_OUVERT && (
+        <LegalSection title="Médiation de la consommation">
+          <p>
+            En cas de litige, et après une réclamation écrite adressée à Emerelys restée sans solution, vous pouvez recourir gratuitement
+            {' '}au médiateur de la consommation suivant :
+          </p>
+          <ul className="info-list">
+            <li><strong><Fill value={m.name} label="nom du médiateur" /></strong></li>
+            <li><Fill value={m.address} label="adresse du médiateur" /></li>
+            <li><Fill value={m.website} label="site internet du médiateur" /></li>
+          </ul>
+        </LegalSection>
+      )}
 
       <LegalSection title="Propriété intellectuelle">
         <p>

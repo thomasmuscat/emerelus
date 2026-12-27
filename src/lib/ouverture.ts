@@ -1,5 +1,5 @@
 /**
- * Page « Coming soon » : tant que SITE_OUVERT vaut false, les visiteuses d'emerelys.fr ne voient que la page d'attente.
+ * Page « Coming soon » : tant que SITE_OUVERT vaut false, les visiteuses ne voient que la page d'attente.
  * Pour ouvrir le site à tout le monde : passer SITE_OUVERT à true, puis publier.
  * C'est un rideau, pas un coffre-fort : ne rien mettre de secret dans le site.
  */
@@ -10,7 +10,8 @@ const CLE_ACCES = 'emerelys_acces_atelier';
 /** Pages toujours accessibles : informations légales et espaces protégés par mot de passe. */
 const PAGES_LIBRES = ['/mentions-legales', '/confidentialite', '/admin/notifications', '/admin/galerie'];
 
-const surLeVraiSite = (): boolean => /(^|\.)emerelys\.fr$/.test(window.location.hostname);
+/** L'espace de travail de Bolt (et les essais en local) montre toujours le site complet. Toute adresse publiée affiche la page d'attente. */
+const espaceDeTravail = (): boolean => /(^localhost$|^127\.|webcontainer|staticblitz|stackblitz)/.test(window.location.hostname);
 /** « ?attente » affiche la page d'attente même dans l'aperçu Bolt. */
 const apercuDemande = (): boolean => new URLSearchParams(window.location.search).has('attente');
 
@@ -19,9 +20,13 @@ function accesEnregistre(): boolean {
 }
 
 export function siteCache(chemin: string): boolean {
+  return enAttente() && !PAGES_LIBRES.includes(chemin.replace(/\/+$/, ''));
+}
+
+/** Vrai pour une visiteuse sans accès, quelle que soit la page. */
+export function enAttente(): boolean {
   if (apercuDemande()) return true;
-  if (SITE_OUVERT || !surLeVraiSite() || accesEnregistre()) return false;
-  return !PAGES_LIBRES.includes(chemin.replace(/\/+$/, ''));
+  return !SITE_OUVERT && !espaceDeTravail() && !accesEnregistre();
 }
 
 /** Vérifie le code et s'en souvient sur cet appareil. */

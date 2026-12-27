@@ -252,6 +252,16 @@ export function NotificationOnboarding() {
     }
   };
 
+  // Bouton « Être avertie » de la page d'attente.
+  useEffect(() => {
+    const ouvrir = () => {
+      if (subscribed) setShowSuccess(true);
+      else setView(environment.isStandalone ? 'confirm' : environment.platform === 'ios' ? 'ios' : 'android');
+    };
+    window.addEventListener('emerelys:avertir', ouvrir);
+    return () => window.removeEventListener('emerelys:avertir', ouvrir);
+  }, [subscribed, environment.isStandalone, environment.platform]);
+
   if (subscribed) {
     return <PushSuccessToast show={showSuccess} />;
   }

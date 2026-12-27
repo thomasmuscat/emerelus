@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import Layout from '@/components/Layout';
+import { HeroVideo } from '@/components/HeroVideo';
 import { ProductCard } from '@/components/ProductCard';
 import { NotificationOnboarding } from '@/components/NotificationOnboarding';
 import { useShopifyData } from '@/hooks/useShopifyData';
@@ -106,14 +107,7 @@ function HomePage() {
             <a className="button button-light" href="#shop">Découvrir les créations <ArrowRight size={15} /></a>
           </div>
           <div className="hero-art">
-            <img
-              src="/hero-creoles-perles-1280.webp"
-              srcSet="/hero-creoles-perles-640.webp 640w, /hero-creoles-perles-1280.webp 1280w"
-              sizes="(max-width: 820px) 100vw, 50vw"
-              alt="Boucles d’oreilles créoles dorées reliées par des chaînettes, avec perles, pierres vert pâle et perles à facettes roses et violettes"
-              decoding="async"
-              {...({ fetchpriority: 'high' } as Record<string, string>)}
-            />
+            <HeroVideo label="Boucles d’oreilles créoles dorées qui tournent doucement au soleil, avec perles roses, longues chaînettes et pierre vert pâle" />
             <div className="hero-art-wash" />
             <BotanicalMark className="hero-botanical" />
             <div className="hero-stamp"><Leaf size={16} /><span>Faite pour<br />être gardée</span></div>

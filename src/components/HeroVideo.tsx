@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const POSTER = '/hero-boucles-perles.webp';
+const POSTER = '/hero-creoles-chainettes.webp';
 
 /** Vidéo du haut de page : muette, en boucle. Reste sur l'image fixe si l'appareil demande moins d'animations. */
 export function HeroVideo({ label }: { label: string }) {
@@ -21,7 +21,7 @@ export function HeroVideo({ label }: { label: string }) {
       }
       if (!video.getAttribute('src')) {
         const small = window.matchMedia('(max-width: 820px)').matches;
-        video.src = small ? '/hero-boucles-perles-mobile.mp4' : '/hero-boucles-perles.mp4';
+        video.src = small ? '/hero-creoles-chainettes-mobile.mp4' : '/hero-creoles-chainettes.mp4';
       }
       // En mode économie d'énergie, la lecture peut être refusée : l'image fixe reste affichée.
       video.play().catch(() => {});

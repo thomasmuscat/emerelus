@@ -4,7 +4,7 @@ import { Bell } from 'lucide-react';
 import { HeroVideo } from '@/components/HeroVideo';
 import { ouvrirAvecCode } from '@/lib/ouverture';
 
-/** Page « Bientôt », affichée à la place du site avant l'ouverture. */
+/** Page « Coming soon », affichée à la place du site avant l'ouverture. */
 export default function AttentePage({ onOuverture }: { onOuverture: () => void }) {
   const [codeVisible, setCodeVisible] = useState(false);
   const [code, setCode] = useState('');
@@ -35,7 +35,7 @@ export default function AttentePage({ onOuverture }: { onOuverture: () => void }
         <img className="attente-logo" src="/logo-emerelys-lotus.svg" alt="Emerelys" />
         <div className="attente-message">
           <span className="eyebrow">Bijoux faits main</span>
-          <h1>Bientôt <em>entre vos mains</em></h1>
+          <h1 lang="en">Coming <em>soon</em></h1>
           <p>La boutique ouvre très bientôt. En attendant, je termine les dernières créations, une perle après l’autre.</p>
           <button className="button button-light" type="button" onClick={() => window.dispatchEvent(new Event('emerelys:avertir'))}>
             Être avertie de l’ouverture <Bell size={15} />

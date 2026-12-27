@@ -1,5 +1,5 @@
 /**
- * Page « Bientôt » : tant que SITE_OUVERT vaut false, les visiteuses d'emerelys.fr ne voient que la page d'attente.
+ * Page « Coming soon » : tant que SITE_OUVERT vaut false, les visiteuses d'emerelys.fr ne voient que la page d'attente.
  * Pour ouvrir le site à tout le monde : passer SITE_OUVERT à true, puis publier.
  * C'est un rideau, pas un coffre-fort : ne rien mettre de secret dans le site.
  */

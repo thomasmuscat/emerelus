@@ -1,8 +1,8 @@
-/* Page « Bientôt » : reprend le haut de l'accueil. */
+/* Page « Coming soon » : reprend le haut de l'accueil. */
 .attente { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; min-height: 100dvh; }
 .attente-texte { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 48px 7vw 30px; color: var(--ink); background: #bbc8a9 url('/fond-lotus-relief.webp') right center / cover no-repeat; }
 .attente-logo { width: 205px; height: auto; }
-.attente h1 { margin: 16px 0 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(50px, 5.6vw, 86px); font-weight: 400; line-height: .92; letter-spacing: -.03em; text-transform: uppercase; }
+.attente h1 { margin: 16px 0 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(64px, 7.6vw, 122px); font-weight: 400; line-height: .86; letter-spacing: -.03em; text-transform: uppercase; }
 .attente h1 em { display: block; color: #7a5a20; text-transform: none; }
 .attente .eyebrow { color: #6b4d17; }
 .attente-message p { max-width: 390px; text-wrap: balance; margin: 0 0 28px; font-size: 14.5px; line-height: 1.7; }
@@ -24,6 +24,6 @@
   .attente-image .hero-video { object-position: 50% 12%; }
   .attente-texte { gap: 20px; padding: 20px 8vw calc(20px + env(safe-area-inset-bottom, 0px)); }
   .attente-logo { width: 158px; margin: 0 auto; }
-  .attente h1 { margin: 12px 0 14px; font-size: 50px; }
+  .attente h1 { margin: 12px 0 16px; font-size: 68px; }
   .attente-message p { margin-bottom: 22px; }
 }

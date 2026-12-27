@@ -164,7 +164,7 @@ function PushSuccessToast({ show, attente }: { show: boolean; attente: boolean }
   return (
     <div className="push-success-toast">
       <span className="push-success-title">C’est activé</span>
-      <span>{attente ? 'Vous serez avertie dès l’ouverture de la boutique. À très vite !' : 'Vous serez désormais avertie dès qu’une nouvelle création rejoint la boutique.'}</span>
+      <span>{attente ? 'Vous serez avertie dès l’ouverture du site, puis à chaque nouveau drop.' : 'Vous serez désormais avertie dès qu’une nouvelle création rejoint la boutique.'}</span>
     </div>
   );
 }

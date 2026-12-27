@@ -35,7 +35,8 @@
           var maintenant = Date.now();
           if (dejaVus[cle] && maintenant - dejaVus[cle] < 600000) return Promise.resolve();
           dejaVus[cle] = maintenant;
-          return afficher.apply(this, arguments);
+          // Sans titre, l'iPhone écrit « Emerelys » deux fois. Un titre réglé dans OneSignal reste prioritaire.
+          return afficher.call(this, titre || 'Bienvenue ✨', options);
         };
       })();
     </script>

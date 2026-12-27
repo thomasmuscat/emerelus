@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell } from 'lucide-react';
-import { HeroVideo } from '@/components/HeroVideo';
+import { HeroPhoto } from '@/components/HeroPhoto';
 import { ouvrirAvecCode } from '@/lib/ouverture';
 
 /** Page « Coming soon », affichée à la place du site avant l'ouverture. */
@@ -61,7 +61,7 @@ export default function AttentePage({ onOuverture }: { onOuverture: () => void }
           )}
         </footer>
       </section>
-      <div className="attente-image"><HeroVideo label="Créoles dorées à longues chaînettes et perles, façonnées à la main" /></div>
+      <div className="attente-image"><HeroPhoto label="Créoles dorées à longues chaînettes et perles, façonnées à la main" /></div>
     </main>
   );
 }

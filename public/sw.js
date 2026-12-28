@@ -1,7 +1,7 @@
 /* Service worker de la boutique Emerelys */
 importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP_SHELL = `/${VERSION}/shell`;
 
 self.addEventListener('install', (event) => {
